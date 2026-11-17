@@ -42,7 +42,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
                     if (stored === "dark" || stored === "light") choice = stored;
                 }
                 catch {
-                    // Storage can be blocked, when it is fallback to system preference
+                    // Storage can be blocked, which leaves the choice at System
                 }
                 const system = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
                 document.documentElement.dataset.theme = choice === "system" ? system : choice;

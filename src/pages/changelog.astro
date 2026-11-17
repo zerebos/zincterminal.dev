@@ -34,7 +34,7 @@ const toc: TocEntry[] = builds.map(build => ({
     tocSummary="Jump to a build"
 >
     <Fragment slot="intro">
-        <p class="lead">What changed in each build, newest first. Builds are numbered <code>0.1.0-dev.N</code>, where N counts the commits behind them.</p>
+        <p class="lead">What changed in each build, newest first. Builds named <code class="version">0.1.0-dev.N</code> are test builds from before the first release, where N counts the commits behind them.</p>
         <p class="meta"><span>Not using Zinc yet? <a href="/#install">Download the latest build</a>.</span></p>
     </Fragment>
     {full.map((build, i) => (
@@ -75,6 +75,11 @@ const toc: TocEntry[] = builds.map(build => ({
 </ReadingLayout>
 
 <style>
+    /* Don't break the version at its hyphen */
+    .version {
+        white-space: nowrap;
+    }
+
     .rel {
         margin-top: 56px;
         padding-top: 40px;
