@@ -9,7 +9,7 @@
     },
     {
         "name": ".NET",
-        "version": "10.0.13",
+        "version": "10.0.15",
         "use": "The runtime Zinc is written for, shipped with it",
         "license": "MIT",
         "url": "https://github.com/dotnet/runtime",
