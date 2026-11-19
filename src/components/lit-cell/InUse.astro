@@ -59,7 +59,7 @@ const rows: Row[] = [
         ],
         detail: "check src/glow.py",
         sample: diagnosticsSample,
-        label: name => `Type checker output in ${name}: an error, a warning, an info note and a hint, each with its own underline shape`
+        label: name => `Type checker output in ${name}: an error, a warning, an info note, and a hint, each with its own underline shape`
     }
 ];
 
@@ -69,7 +69,7 @@ const variants = [litCell.dark, litCell.light];
     <div class="head">
         <div class="intro">
             <SectionIntro eyebrow="In use" title="Color carries meaning, never alone" titleId="use-title" titleWidth="24ch" leadWidth="62ch">
-                Most text stays in the foreground color. Red, amber and green mean one thing each, and every one of them comes with a marker, a symbol or an underline shape, so nothing depends on telling red from green.
+                Most text stays in the foreground color. Red, amber, and green mean one thing each, and every one of them comes with a marker, a symbol, or an underline shape, so nothing depends on telling red from green.
             </SectionIntro>
         </div>
         <ViewSwitch client:visible target="in-use-rows" />

@@ -12,9 +12,9 @@ import "../../styles/zn/code.css";
 import "../../styles/zn/dot.css";
 
 const points = [
-    {title: "Workspaces, tabs and splits", text: "Group a project's tabs into a workspace, split them as you like, and find them where you left them next time."},
-    {title: "Shell integration, set up for you", text: "Zinc marks each command in the gutter, so a failure stands out before you read a line. Works with PowerShell, bash, zsh, fish, nushell, elvish and osh, and with cmd (fullest through Clink)."},
-    {title: "Attention, in words", text: "A dot on the tab or workspace, and a notification that says what happened."}
+    {title: "Workspaces, tabs, and splits", text: "Group a project's tabs into a workspace, split them as you like, and find them where you left them next time."},
+    {title: "Shell integration, set up for you", text: "Zinc marks each command in the gutter, so a failure stands out before you read a line. Shell integration works with PowerShell, bash, zsh, fish, nushell, elvish, and osh, and with cmd, most fully through Clink."},
+    {title: "Attention, in words", text: "A dot appears on the tab or workspace, and a notification says what happened."}
 ];
 
 // The api, docs and prod workspaces' marks in the sidebar.
@@ -49,7 +49,7 @@ const help: CodeLine[] = [
 ---
 <Section id="workflow" labelledby="flow-title">
     <SectionIntro eyebrow="Workflow" title="Every project in its place." titleId="flow-title" titleWidth="23ch">
-        A terminal that knows what your commands are doing: shell integration sets itself up, and when a command finishes, fails or needs you out of view, Zinc says which, and where. Workspaces reopen where you left them.
+        A terminal that knows what your commands are doing. Shell integration sets itself up, and when a command finishes, fails, or needs you out of view, Zinc says which and where. Workspaces reopen where you left them.
     </SectionIntro>
 
     <div class="layout">
@@ -76,8 +76,8 @@ const help: CodeLine[] = [
     <div class="zncard">
         <div class="zn-text">
             <h3>Script it with <code>zn</code></h3>
-            <p>Open, arrange and close windows, workspaces, panes and terminals in the running Zinc, type into a terminal and read it back. Set up a project's layout with one script. Turn it on in <b>Settings › Terminal › Command line</b>.</p>
-            <p>Inside a Zinc terminal, <code class="zn-inline">zn</code> acts on that terminal and its pane, workspace and window. Outside, it acts on the window you used last.</p>
+            <p>Open, arrange, and close windows, workspaces, panes, and terminals in the running Zinc, type into a terminal, and read it back. Set up a project's layout with one script. Turn it on in <b>Settings › Terminal › Command line</b>.</p>
+            <p>Inside a Zinc terminal, <code class="zn-inline">zn</code> acts on that terminal and its pane, workspace, and window. Outside, it acts on the window you used last.</p>
             <p class="docs-link"><a class="textlink" href={`${links.docs}#zn`}>The zn CLI in the docs</a></p>
         </div>
         <CodeBlock name="zn --help" lines={help} copy="zn --help" copyLabel="Copy command" copyDuration={1600} />

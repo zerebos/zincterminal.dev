@@ -8,10 +8,10 @@ import {links, release} from "../../data/site";
 
 const missing = [
     ["Limited accessibility", "No screen reader support for the terminal yet"],
-    ["Sixel images", "Not supported; kitty graphics show their current frame"],
+    ["Sixel images", "Not supported, but kitty graphics show their current frame"],
     ["English only", "No other languages supported"],
     ["Importing settings from other terminals", "No migration yet"],
-    // ["Very large colorful output from Git Bash and MSYS2", "Slow in any Windows terminal; native programs and WSL are fine"],
+    // ["Very large colorful output from Git Bash and MSYS2", "Slow in any Windows terminal, but native programs and WSL are fine"],
 ];
 ---
 <Section id="install" labelledby="install-title">
@@ -23,10 +23,10 @@ const missing = [
                 <Button href={links.downloadPortable} large>Portable zip</Button>
                 <a class="textlink" href={links.zincRepo}>Source on GitHub</a>
             </div>
-            <p class="cap">Zinc is in public alpha and free. The installer sets it up for your account only, with no administrator prompt, and keeps it up to date. Current build: <span class="version">{release.version}</span> · {release.requirements}</p>
-            <p class="cap">Alpha builds aren't signed yet, so Windows SmartScreen may ask first: choose <b>More info</b>, then <b>Run anyway</b>.</p>
+            <p class="cap">Zinc is in public alpha and free. The installer sets it up for your account only, with no administrator prompt, and keeps it up to date. The current build is <span class="version">{release.version}</span>, for {release.requirements}.</p>
+            <p class="cap">Alpha builds aren't signed yet, so Windows SmartScreen may ask first. If it does, choose <b>More info</b>, then <b>Run anyway</b>.</p>
             <InstallCommand command="winget" comment="# coming soon" />
-            <p class="cap">Found a bug or have an idea? <a class="textlink" href={links.zincIssues}>Open an issue on GitHub</a>, email <a class="textlink" href={links.feedback}>{links.feedbackEmail}</a> or join the <a class="textlink" href={links.discord}>Discord</a>.</p>
+            <p class="cap">Found a bug or have an idea? <a class="textlink" href={links.zincIssues}>Open an issue on GitHub</a>, email <a class="textlink" href={links.feedback}>{links.feedbackEmail}</a>, or join the <a class="textlink" href={links.discord}>Discord</a>.</p>
         </div>
         <div class="missing">
             <h3>Not there yet</h3>

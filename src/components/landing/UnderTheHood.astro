@@ -20,14 +20,14 @@ const glyphs: Line[] = [
 const prompt: Line[] = [[pl(["~\\src\\zinc", "blue"], ["main", "green"], ["+2", "yellow"])]];
 
 const fromLibghostty = [
-    {title: "The terminal core", text: "It reads what programs send, and keeps the screen, the scrollback and the selection."},
+    {title: "The terminal core", text: "The core reads what programs send, and keeps the screen, the scrollback, and the selection."},
     {title: "Box lines and Powerline shapes", text: "Ghostty's rasterizer draws them as cell geometry, not font glyphs, so they meet in any font at any line height."}
 ];
 
 const fromZinc = [
     {title: "A renderer for Windows", text: "Each glyph is drawn once, then placed exactly on its cell."},
     {title: "Ligatures that keep the grid", text: "Fonts that join => and != into one shape still give each character its own cell."},
-    {title: "Fallback for everything else", text: "CJK, emoji and symbols your font lacks come from DirectWrite, and stay on the grid too."},
+    {title: "Fallback for everything else", text: "CJK, emoji, and symbols your font lacks come from DirectWrite, and stay on the grid too."},
     {title: "Line height and thickness, yours to tune", text: "Add room between lines, or make the drawn lines heavier or lighter, and they still join."}
 ];
 ---

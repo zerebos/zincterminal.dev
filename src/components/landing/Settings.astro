@@ -9,19 +9,19 @@ import SectionIntro from "../site/SectionIntro.astro";
 
 const points = [
     {title: "Explained in plain words", text: "The config key sits underneath, for when you'd rather edit the file."},
-    {title: "Saved to config.toml and applied", text: "No Save button. Undo puts the file back as it was when Settings opened."},
+    {title: "Saved to config.toml and applied", text: "There's no Save button. Undo puts the file back as it was when Settings opened."},
     {title: "Inheritance you can see", text: "A profile shows where a value comes from until it has its own."},
-    {title: "A way back on every change", text: "The reset arrow appears only when a setting differs, and says where it goes back to."}
+    {title: "A way back on every change", text: "The reset arrow appears only when a setting differs, and says what the setting goes back to."}
 ];
 ---
 <Section id="settings" labelledby="tune-title">
     <div class="layout">
         <div class="copy">
             <SectionIntro eyebrow="Settings" title="Every setting says what it does" titleId="tune-title">
-                Plain words for each one, a live preview as you go, applied the moment you change it, one click from undo.
+                Each setting is explained in plain words, with a live preview as you go. Changes apply the moment you make them, and undo is one click away.
             </SectionIntro>
             <Points items={points} />
-            <p class="more">Hundreds of settings, each one explained like these.</p>
+            <p class="more">There are hundreds of settings, each one explained like these.</p>
         </div>
         <Screenshot
             class="tune-shot"
@@ -29,7 +29,7 @@ const points = [
             light={settingsLight}
             width={814}
             sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 1076px) calc(100vw - 80px), 680px"
-            alt="The Zinc Settings window on the Git Bash profile, with a live preview of the terminal above its font settings. Font is inherited from Appearance, Size and Weight are the profile's own with reset arrows, and a bar says the changes were saved to config.toml, with a button to undo 2 changes."
+            alt="The Zinc Settings window on the Git Bash profile, with a live preview of the terminal above its font settings. Font is inherited from Appearance, Size and Weight are the profile's own and have reset arrows, and a bar says the changes were saved to config.toml, with a button to undo 2 changes."
         />
     </div>
 </Section>

@@ -9,17 +9,17 @@ import SectionIntro from "../site/SectionIntro.astro";
 import {links} from "../../data/site";
 
 const principles = [
-    {title: "A phosphor screen, not a neon sign", text: "A dark, quiet ground. Most text stays in the foreground color."},
-    {title: "Green is the signature", text: "The cursor, the active thing and success. Where attention belongs, not everywhere."},
-    {title: "Status colors mean one thing", text: "Red is errors, amber is warnings, green is success. Never decoration."},
-    {title: "No new hues", text: "Need another shade? Mix palette colors by a set amount, never pick one by eye."}
+    {title: "A phosphor screen, not a neon sign", text: "The ground is dark and quiet, and most text stays in the foreground color."},
+    {title: "Green is the signature", text: "Green marks the cursor, the active thing, and success. It goes where attention belongs, not everywhere."},
+    {title: "Status colors mean one thing", text: "Red is errors, amber is warnings, and green is success. None of them is decoration."},
+    {title: "No new hues", text: "Need another shade? Mix palette colors by a set amount instead of picking one by eye."}
 ];
 ---
 <Section id="port" labelledby="port-title" padding={104}>
     <div class="layout">
         <div class="spec">
             <SectionIntro eyebrow="Port it" title="Bring Lit Cell to your editor" titleId="port-title" titleWidth="24ch" leadWidth="62ch">
-                The spec says what each color is for, so ports agree on meaning, not just hex values. It covers syntax, diagnostics, diffs, interface roles and how to derive anything a terminal palette leaves out.
+                The spec says what each color is for, so ports agree on meaning, not just hex values. It covers syntax, diagnostics, diffs, interface roles, and how to derive anything a terminal palette leaves out.
             </SectionIntro>
             <Points items={principles} class="princ" />
             <div class="buttons">
