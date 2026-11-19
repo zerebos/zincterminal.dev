@@ -1,7 +1,7 @@
 /*
  * Zinc site design tokens.
  *
- * Converted once from the brand tokens.json, and kept in sync by hand from now on.
+ * The source of truth for the site's tokens. Where a color is also in brand/BRAND.md §8, the brand guide wins.
  * The term-* colors aren't here, they come from the lit-cell package's W3C design tokens (see LitCellVars.astro).
  */
 

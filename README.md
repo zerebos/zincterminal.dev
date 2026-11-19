@@ -84,9 +84,16 @@ The filter is `src/components/reading/ConfigFilter.svelte`. Each setting carries
 
 The filter is `src/components/reading/KeysFilter.svelte`. Each action carries its searchable text in `data-text` and every default key in `data-keys`, including the Shift keys the page doesn't show. Typing matches the text, and typing a whole combination with a modifier, or pressing one in Press keys mode, matches the keys.
 
+## The brand
+
+`brand/` holds Zinc's brand: the guidelines in `brand/BRAND.md`, and the mark, lockups, icons, favicons and share images. Images are committed without C2PA provenance blocks.
+
+- **`public/brand/`** ships the files the site uses, copied from `brand/`. `src/brand.test.ts` checks that each one still matches its source and that no image carries a C2PA block. A new shipped file needs an entry in that test's map.
+- **The writing guides** in `brand/writing/` are copies of Zinc's `docs/ux-writing.md` and `docs/writing.md`. They're edited in Zinc's repo, so copy them again when they change there. The site's own copy follows `writing.md`.
+
 ## Writing the docs
 
-The docs are one MDX file, `src/content/docs/using-zinc.mdx`, in the `docs` content collection. Its frontmatter holds the title, description and lead, and the page builds its contents list from the headings.
+The docs are one MDX file, `src/content/docs/using-zinc.mdx`, in the `docs` content collection. Its frontmatter holds the title, description and lead, and the page builds its contents list from the headings. The voice follows `brand/writing/writing.md`.
 
 - **Settings paths:** inline code like `` `Settings > About > Updates` ``, or any chain of capitalized names joined by ` > `, renders as a bold path with `›`.
 - **Heading ids** come from the text. Give one explicitly with `## The zn CLI {#zn}`.
@@ -96,7 +103,7 @@ The docs are one MDX file, `src/content/docs/using-zinc.mdx`, in the `docs` cont
 
 ## Where the colors come from
 
-- **Site colors** (ground, ink, accent and the rest) are CSS custom properties in `src/styles/tokens.css`. They were converted once from the canvas design and are maintained by hand there. Components use the variables and never hex values.
+- **Site colors** (ground, ink, accent and the rest) are CSS custom properties in `src/styles/tokens.css`. That file is the source of truth for the site, and where a color is also in `brand/BRAND.md` §8, the brand guide wins. Components use the variables and never hex values.
 - **Lit Cell colors** come from the design tokens in the [lit-cell](https://github.com/zerebos/lit-cell) repository, which is a dependency pinned to a commit in `bun.lock`. At build time, `src/data/lit-cell.ts` reads them and `LitCellVars.astro` writes the `--term-*`, `.lc-dark` and `.lc-light` variables into each page. The same module computes the palette's contrast ratios.
 - **To update Lit Cell,** run `bun update lit-cell` to move to the repository's latest commit, then `bun test`. The tests check that every derived color still matches its mix recipe and that every role resolves.
 - **To try token changes before they're pushed,** run `bun link` in your lit-cell checkout, then `bun link lit-cell` here, so the site reads your local tokens. Run `bun install` to go back to the pinned commit.
@@ -122,4 +129,4 @@ Astro's client router swaps one page for the next without a reload, and the chan
 - `src/components/reading/` holds the reading pages' pieces (the docs list, contents list, section spy, filters, setting entries, and changelog and notice rows), and `src/components/prose/` holds the docs' MDX components. Their styles are `src/styles/reading.css` and `src/styles/prose.css`.
 - `src/assets/screenshots/` holds the screenshots of Zinc. In `src/components/site/`, `Screenshot.astro` shows one in a window frame and swaps in its light twin when the site is light, and `Shot.astro` puts a gallery screenshot on its dotted stage with a caption.
 - The precision close-ups keep their terminal content as data in `src/components/landing/term.ts`, drawn by `Lines.astro` and `CellZoom.astro` beside it.
-- `src/styles/zn/` holds the design system's component styles, ported as they were needed.
+- `src/styles/zn/` holds the shared component styles (the `zn-` classes).
