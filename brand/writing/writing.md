@@ -48,6 +48,7 @@ These keep the interface's tone, but their job is different. They explain what Z
 
 - **Specific over superlative.** Name the detail. "Box drawing meets without seams in any font" beats "beautiful rendering". The interface names the familiar thing instead, and that difference is deliberate.
 - **Calm.** No "blazing", "insanely", or "game-changing".
+- **Headlines can be phrases.** Taglines, page titles, and the lead under a page's main heading can be phrases instead of sentences, like "Every cell, exactly right." The copy under them follows the usual rules.
 - **Honest about limits.** Say plainly what isn't there yet. The interface leaves limits out, but the docs and release notes don't.
 - **Credit Ghostty accurately.** Say "built on libghostty", "uses Ghostty's terminal engine", or "the same core that powers Ghostty". Never say "Ghostty for Windows", "a Ghostty port", or anything that suggests an official Ghostty project.
 - **The name** follows ux-writing.md's [The product's name](ux-writing.md#the-products-name), so it's "Zinc" in prose, never "Zinc Terminal".

@@ -26,7 +26,7 @@ The name ties in quietly. Copper-doped zinc sulfide is the classic phosphor, and
 
 Claims come in a fixed order. Lead with the first; never lead with the last two.
 
-1. **Workflow: the headline.** Workspaces that reopen where you left them, automatic shell integration and the attention system. "A terminal that knows what your commands are doing." On the website, this section's heading is *Every project in its place.*
+1. **Workflow: the headline.** Workspaces that reopen where you left them, automatic shell integration and the attention system. "A terminal that knows what your commands are doing." On the website, this section's heading is *Every project in its place*.
 2. **Precise in how you tune it.** Hundreds of settings, each explained in plain words, applied the moment you change it, and one click from undo. Lead with the clarity; the depth is the supporting fact.
 3. **Native Windows polish: the proof of care.** WinUI 3, Mica, tray, global hotkey, per-DPI icons, automatic shell discovery.
 4. **Rendering: proof, credited.** Built on libghostty, with Ghostty's rasterizer for box drawing and Powerline shapes, and Zinc's own Windows renderer, ligatures that keep the grid, and font fallback. Always present it alongside the libghostty credit, never as Zinc's invention.
