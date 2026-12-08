@@ -179,14 +179,15 @@ Menus show the name, and everything else uses the id, so you can rename a profil
 | PowerShell 7, Windows PowerShell, cmd | `pwsh`, `powershell`, `cmd` |
 | Git for Windows | `git-bash` |
 | MSYS2 (UCRT64) | `msys2:ucrt64` |
-| Visual Studio developer shells | `vs:<instance>:pwsh`, `vs:<instance>:cmd` |
 | Hosts in `~/.ssh/config` | `ssh:<host>` |
+| Visual Studio developer shells, once you turn them on | `vs:<instance>:pwsh`, `vs:<instance>:cmd` |
 
-A `[profile]` section with a found profile's id changes it. `[discover]` turns a source off.
+A `[profile]` section with a found profile's id changes it. `[discover]` turns a source off. The Visual Studio developer shells start off, so turn them on with `visual-studio = true` or in `Settings > Profiles > Find shells on this PC`.
 
 ```toml title="config.toml"
 [discover]
-ssh = false                  # also wsl, powershell, cmd, git-bash, msys2, visual-studio
+ssh = false                  # also wsl, powershell, cmd, git-bash, msys2
+visual-studio = true
 
 [profile."wsl:Ubuntu"]
 colors.theme = "Ubuntu"
@@ -313,7 +314,7 @@ Web and mail links open in your browser and mail app. A file link shows the file
 
 ### Images {#images}
 
-Programs that draw images with the kitty graphics protocol, such as fastfetch or yazi's previews, show them in Zinc. A program in WSL or over SSH has to send the image itself rather than a file path, because Zinc reads files only on this PC. Sixel images aren't supported.
+Programs that draw images with the kitty graphics protocol, such as fastfetch or yazi's previews, show them in Zinc, and animated ones play. A program in WSL or over SSH has to send the image itself rather than a file path, because Zinc reads files only on this PC. Sixel images aren't supported.
 
 ### The command palette {#palette}
 
