@@ -1,0 +1,128 @@
+# Syncs the site from one of Zinc's GitHub releases and opens a PR with what changed. It runs by hand.
+# The release's files decide the generated JSON and the schema, and Zinc's `main` decides the writing guides.
+# Each run replaces the `sync/zinc` branch, so a fix pushed to an open sync PR is lost on the next run.
+#
+# The actions are pinned to full commit hashes, because a tag can be moved to other code, which would then run with
+# this workflow's write access. Bump a hash and its version comment together.
+
+name: Sync Zinc
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "A release tag, like v0.1.0-pre.1. Leave it empty for the newest stable release."
+        required: false
+        type: string
+
+permissions:
+  contents: write
+  pull-requests: write
+
+# One sync at a time, because every run pushes to the same branch
+concurrency:
+  group: sync-zinc
+
+defaults:
+  run:
+    # GitHub's `bash` shell stops on the first failed command, including one inside a pipe
+    shell: bash
+
+env:
+  SYNC_BRANCH: sync/zinc
+  SYNCED_PATHS: src/data/generated public/schema brand/writing
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: 1.4.3
+
+      - run: bun install --frozen-lockfile
+
+      - name: Sync
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          log="$RUNNER_TEMP/sync.log"
+          if ! bun run --silent sync:zinc --release ${TAG:+"$TAG"} > "$log" 2>&1; then
+            cat "$log"
+            { echo "## The sync failed"; echo; echo '```'; cat "$log"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+          cat "$log"
+
+      - name: Check for changes
+        id: changes
+        run: |
+          if [ -z "$(git status --porcelain -- $SYNCED_PATHS)" ]; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "Nothing to sync. The site already matches this release." | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Typecheck
+        if: steps.changes.outputs.changed == 'true'
+        run: bun run typecheck
+
+      - name: Test
+        if: steps.changes.outputs.changed == 'true'
+        run: bun test
+
+      - name: Build
+        if: steps.changes.outputs.changed == 'true'
+        run: bun run build
+
+      - name: Open or update the PR
+        if: steps.changes.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE: ${{ github.ref_name }}
+        run: |
+          log="$RUNNER_TEMP/sync.log"
+          body="$RUNNER_TEMP/pr-body.md"
+
+          # The sync's "Synced" line ends with "from release <tag> (<url>)"
+          release_url=$(sed -n 's/^Synced .* from release [^ ]* (\(.*\))$/\1/p' "$log")
+          version=$(bun -p 'require("./src/data/generated/zinc-release.json").version')
+
+          git add -- $SYNCED_PATHS
+          if git diff --cached --quiet -- . ':!brand/writing'; then
+            title="sync zinc's writing guides"
+          else
+            title="sync zinc $version"
+          fi
+
+          {
+            echo "Synced from [Zinc's release]($release_url) by the Sync Zinc workflow. The writing guides come from Zinc's \`main\`."
+            echo
+            echo "Changed files:"
+            echo
+            git diff --cached --name-only | sed 's/^/- `/; s/$/`/'
+            echo
+            echo '```'
+            cat "$log"
+            echo '```'
+          } > "$body"
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -C "$SYNC_BRANCH"
+          git commit --quiet -m "$title"
+          git push --force origin "$SYNC_BRANCH"
+
+          pr=$(gh pr list --head "$SYNC_BRANCH" --base "$BASE" --state open --json url --jq '.[0].url')
+          if [ -n "$pr" ]; then
+            gh pr edit "$pr" --title "$title" --body-file "$body"
+            echo "Updated $pr" | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            pr=$(gh pr create --base "$BASE" --head "$SYNC_BRANCH" --title "$title" --body-file "$body")
+            echo "Opened $pr" | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
