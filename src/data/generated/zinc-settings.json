@@ -311,7 +311,7 @@
             "section": "appearance",
             "group": "Colors",
             "label": "Color scheme",
-            "description": "About 650 schemes are included. Add your own to the themes folder next to config.toml.",
+            "description": "About 1,200 schemes are included. Add your own to the themes folder next to config.toml.",
             "kind": "scheme",
             "default": null,
             "choices": [],
@@ -323,7 +323,7 @@
             "nullLabel": null,
             "numbersAsNumbers": false,
             "example": null,
-            "defaultText": "Lit Cell",
+            "defaultText": "Lit Cell, or Lit Cell Light in light mode",
             "profileOverridable": true
         },
         {
@@ -493,7 +493,7 @@
             "label": "Pane headers",
             "description": "Colors the row behind pane titles and tabs. On cards, the border is a step stronger.",
             "kind": "color",
-            "default": null,
+            "default": "terminal",
             "choices": [
                 {
                     "label": "Same as the terminal",
@@ -507,7 +507,7 @@
                 },
                 {
                     "label": "Standard",
-                    "value": null,
+                    "value": "standard",
                     "detail": null
                 },
                 {
@@ -521,7 +521,7 @@
             "maximum": null,
             "step": 1,
             "placeholder": "From the background",
-            "nullLabel": "Standard",
+            "nullLabel": "Same as the terminal",
             "numbersAsNumbers": false,
             "example": null,
             "defaultText": null,
@@ -779,7 +779,7 @@
             "section": "appearance",
             "group": "Window",
             "label": "Light or dark",
-            "description": "Sets the look of Zinc's windows, menus, and dialogs. The terminal keeps its color scheme. Restart Zinc to apply.",
+            "description": "Sets the look of Zinc's windows, menus, and dialogs, and which scheme the terminal uses while \"Follow light and dark mode\" is on. The terminal changes right away, and the windows after you restart Zinc.",
             "kind": "choice",
             "default": "system",
             "choices": [
@@ -1060,7 +1060,7 @@
             "label": "Workspaces",
             "description": "Shows workspaces as tabs along the top, or as a list in a sidebar. Applies to windows opened from now on.",
             "kind": "choice",
-            "default": "top",
+            "default": "left",
             "choices": [
                 {
                     "label": "Along the top",
@@ -1296,7 +1296,7 @@
             "label": "Pane headers",
             "description": "The row above a pane shows its tabs, or its title when it has one tab.",
             "kind": "choice",
-            "default": "with-tabs",
+            "default": "always",
             "choices": [
                 {
                     "label": "Automatic",
@@ -1337,7 +1337,7 @@
             "label": "Header buttons",
             "description": "Shows split, maximize, and other buttons on the right of a pane's header, with a program's progress beside them.",
             "kind": "choice",
-            "default": "hide",
+            "default": "focused",
             "choices": [
                 {
                     "label": "Always",
@@ -1378,7 +1378,7 @@
             "label": "Gap between panes",
             "description": "Above 0, panes are rounded cards with space between them. At 0 they meet at a thin divider.",
             "kind": "number",
-            "default": 0,
+            "default": 6,
             "choices": [],
             "unit": "px",
             "minimum": 0,
@@ -1398,7 +1398,7 @@
             "label": "Gap at the workspace edges",
             "description": "Puts the same gap around the outside, split or not, so splitting never moves a pane's outer edges. Applies only when \"Gap between panes\" is above 0.",
             "kind": "toggle",
-            "default": false,
+            "default": true,
             "choices": [],
             "unit": null,
             "minimum": 0,
@@ -1418,7 +1418,7 @@
             "label": "Show focus with",
             "description": "How the focused pane stands out from the others.",
             "kind": "choice",
-            "default": "tab-accent",
+            "default": "ring",
             "choices": [
                 {
                     "label": "Ring",
@@ -1715,7 +1715,7 @@
             "section": "terminal",
             "group": "Shell",
             "label": "Shell integration",
-            "description": "Marks prompts and commands in PowerShell, bash, and zsh (WSL too), so you can jump between prompts, copy a command's output, and see which commands failed.",
+            "description": "Marks prompts and commands in PowerShell, bash, zsh, cmd, and elvish (WSL too), so you can jump between prompts, copy a command's output, and see which commands failed.",
             "kind": "choice",
             "default": "auto",
             "choices": [
@@ -2944,9 +2944,9 @@
             "section": "profiles",
             "group": "Find shells on this PC",
             "label": "Visual Studio developer shells",
-            "description": "",
+            "description": "Adds Developer PowerShell and Developer Command Prompt for each Visual Studio install, Build Tools included.",
             "kind": "toggle",
-            "default": true,
+            "default": false,
             "choices": [],
             "unit": null,
             "minimum": 0,
@@ -3036,7 +3036,7 @@
             "section": "profiles",
             "group": "General",
             "label": "Starting folder",
-            "description": "The profile's tabs start in this folder. Write `~` for your home folder, or a path, which can use `%VARIABLES%`.",
+            "description": "The profile's tabs start in this folder. Write `~` for your home folder, or a path, which can use `%VARIABLES%`. In a WSL profile, `~` is your home folder in Linux, and a path that starts with `/` is a folder in the distro.",
             "kind": "text",
             "default": null,
             "choices": [],
