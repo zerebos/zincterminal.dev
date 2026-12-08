@@ -1,14 +1,14 @@
 // Runs the sync on small sources shaped like Zinc's, writing to a temp folder, and checks the committed
-// files with the guard. The parsing cases are in the parsers' own tests. None of it reads ../zinc or the network.
+// files with the guard. The parsing cases are in the parsers' own tests. None of it reads `../zinc` or the network.
 
 import {afterEach, describe, expect, test} from "bun:test";
 import {existsSync} from "node:fs";
 import {mkdir, mkdtemp, readFile, rm, writeFile} from "node:fs/promises";
 import {tmpdir} from "node:os";
 import {join} from "node:path";
-import {crlf, fakeChangelog, fakeReference, fakeSchema} from "./fixtures";
+import {crlf, fakeChangelog, fakeGuides, fakeReference, fakeSchema} from "./fixtures";
 import {actionTexts, changelogTexts, findBannedNames, hasUnclosedCode, noticeTexts, schemaTexts, settingsTexts} from "./guard";
-import {checkoutFiles, outputs, readCheckout, readRelease, syncZinc, type ZincSources} from "./sync";
+import {checkoutFiles, guideFileText, outputs, readCheckout, readRelease, syncZinc, writingGuides, type ZincSources} from "./sync";
 import type {ActionsFile, ChangelogEntry, Notice, SettingsCatalog, ZincReference} from "./types";
 
 
@@ -30,12 +30,12 @@ async function tempDir() {
 function sources(changeReference: (reference: ZincReference) => void = () => {}): ZincSources {
     const reference = fakeReference();
     changeReference(reference);
-    return {changelog: fakeChangelog, reference: crlf(reference), schema: crlf(fakeSchema())};
+    return {changelog: fakeChangelog, reference: crlf(reference), schema: crlf(fakeSchema()), guides: fakeGuides()};
 }
 
 async function targets() {
     const dir = await tempDir();
-    return {dataDir: join(dir, "data"), schemaFile: join(dir, "public/schema/config.json")};
+    return {dataDir: join(dir, "data"), schemaFile: join(dir, "public/schema/config.json"), guidesDir: join(dir, "brand/writing")};
 }
 
 async function failure(promise: Promise<unknown>) {
@@ -142,6 +142,16 @@ describe("syncZinc", () => {
         expect(existsSync(to.dataDir)).toBeFalse();
     });
 
+    test("writes the writing guides, each with a comment that says where it comes from", async () => {
+        const to = await targets();
+        await syncZinc(sources(), to);
+
+        const ux = await readFile(join(to.guidesDir, writingGuides.uxWriting), "utf8");
+        expect(ux).toBe("<!-- Synced from docs/ux-writing.md in Zinc's repo (zerebos/zinc, main). Edit it there, not here. -->\n\n# Writing Zinc's interface\n\nThe docs follow [writing.md](writing.md). See [State](#state).\n");
+        const writing = await readFile(join(to.guidesDir, writingGuides.writing), "utf8");
+        expect(writing).toStartWith("<!-- Synced from docs/writing.md in Zinc's repo (zerebos/zinc, main). Edit it there, not here. -->\n\n# Writing docs\n");
+    });
+
     test("writes nothing when the reference has a format it doesn't know", async () => {
         const to = await targets();
         expect(await failure(syncZinc(sources(r => r.format = 2), to))).toMatch(/format 2/);
@@ -156,6 +166,9 @@ describe("readCheckout", () => {
         await mkdir(join(repo, referenceDir), {recursive: true});
         await writeFile(join(repo, referenceDir, checkoutFiles.reference), crlf(fakeReference()));
         await writeFile(join(repo, referenceDir, checkoutFiles.schema), crlf(fakeSchema()));
+        await mkdir(join(repo, checkoutFiles.guidesDir));
+        await writeFile(join(repo, checkoutFiles.guidesDir, writingGuides.uxWriting), fakeGuides().uxWriting);
+        await writeFile(join(repo, checkoutFiles.guidesDir, writingGuides.writing), fakeGuides().writing);
         return repo;
     }
 
@@ -163,6 +176,7 @@ describe("readCheckout", () => {
         const read = await readCheckout(await fakeCheckout());
         expect(read.changelog).toBe(fakeChangelog);
         expect((JSON.parse(read.reference) as ZincReference).zinc.version).toBe("0.1.0-dev+abc1234");
+        expect(read.guides).toEqual(fakeGuides());
     });
 
     test("reads the export from another folder when it's given", async () => {
@@ -214,6 +228,8 @@ describe("readRelease", () => {
             [`https://raw.githubusercontent.com/zerebos/zinc/${tag}/CHANGELOG.md`]: fakeChangelog,
             [`https://github.com/zerebos/zinc/releases/download/${tag}/zinc-reference.json`]: crlf(fakeReference()),
             [`https://github.com/zerebos/zinc/releases/download/${tag}/config.schema.json`]: crlf(fakeSchema()),
+            "https://raw.githubusercontent.com/zerebos/zinc/main/docs/ux-writing.md": fakeGuides().uxWriting,
+            "https://raw.githubusercontent.com/zerebos/zinc/main/docs/writing.md": fakeGuides().writing,
         };
     }
 
@@ -230,7 +246,10 @@ describe("readRelease", () => {
             "https://raw.githubusercontent.com/zerebos/zinc/v0.2.0/CHANGELOG.md",
             `${assets}/zinc-reference.json`,
             `${assets}/config.schema.json`,
+            "https://raw.githubusercontent.com/zerebos/zinc/main/docs/ux-writing.md",
+            "https://raw.githubusercontent.com/zerebos/zinc/main/docs/writing.md",
         ]);
+        expect(release.sources.guides).toEqual(fakeGuides());
     });
 
     test("reads a pre-release by its tag", async () => {
@@ -239,6 +258,10 @@ describe("readRelease", () => {
 
         expect(release.tag).toBe("v0.1.0-pre.1");
         expect(calls[1]?.url).toBe("https://raw.githubusercontent.com/zerebos/zinc/v0.1.0-pre.1/CHANGELOG.md");
+        expect(calls.slice(4).map(c => c.url)).toEqual([
+            "https://raw.githubusercontent.com/zerebos/zinc/main/docs/ux-writing.md",
+            "https://raw.githubusercontent.com/zerebos/zinc/main/docs/writing.md",
+        ]);
     });
 
     test("sends the token to the API only", async () => {
@@ -246,7 +269,7 @@ describe("readRelease", () => {
         await readRelease({fetch, token: "secret"});
 
         expect(calls[0]?.headers.Authorization).toBe("Bearer secret");
-        expect(calls.slice(1).map(c => c.headers.Authorization)).toEqual([undefined, undefined, undefined]);
+        expect(calls.slice(1).map(c => c.headers.Authorization)).toEqual([undefined, undefined, undefined, undefined, undefined]);
     });
 
     test("says when there's no stable release yet", async () => {
@@ -277,6 +300,27 @@ describe("readRelease", () => {
     test("names a host it can't reach", async () => {
         const fetch = () => Promise.reject(new Error("getaddrinfo ENOTFOUND"));
         expect(await failure(readRelease({fetch}))).toBe(`Can't reach ${api}/latest: getaddrinfo ENOTFOUND`);
+    });
+});
+
+describe("guideFileText", () => {
+    test.each([
+        ["a link to the other guide", "[writing.md](writing.md)", "[writing.md](writing.md)"],
+        ["a link to a heading in the other guide", "[x](ux-writing.md#punctuation)", "[x](ux-writing.md#punctuation)"],
+        ["a link within the page", "[State](#state)", "[State](#state)"],
+        ["a web address", "[site](https://zincterminal.dev/docs)", "[site](https://zincterminal.dev/docs)"],
+        ["a file beside the guides", "[development.md](development.md#code-style)", "[development.md](https://github.com/zerebos/zinc/blob/main/docs/development.md#code-style)"],
+        ["a file at the repo's root", "[CONTRIBUTING.md](../CONTRIBUTING.md)", "[CONTRIBUTING.md](https://github.com/zerebos/zinc/blob/main/CONTRIBUTING.md)"],
+        ["a reference definition", "[dev]: development.md", "[dev]: https://github.com/zerebos/zinc/blob/main/docs/development.md"],
+    ])("leaves or rewrites %s", (_, link, expected) => {
+        expect(guideFileText("writing.md", link)).toEndWith(`\n\n${expected}`);
+    });
+
+    test("keeps the committed guides as the sync writes them", async () => {
+        for (const name of Object.values(writingGuides)) {
+            const committed = await readFile(join(root, "brand/writing", name), "utf8");
+            expect(committed).toStartWith(`<!-- Synced from docs/${name} in Zinc's repo (zerebos/zinc, main). Edit it there, not here. -->\n\n`);
+        }
     });
 });
 

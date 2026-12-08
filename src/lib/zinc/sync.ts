@@ -1,8 +1,8 @@
-// Turns Zinc's changelog, reference export and config schema into the files the site builds from.
-// Nothing is written unless every source parses and passes the guard.
+// Turns Zinc's changelog, reference export, and config schema into the files the site builds from, and copies the
+// app's writing guides into `brand/writing`. Nothing is written unless every source parses and passes the guard.
 
 import {mkdir, readFile, writeFile} from "node:fs/promises";
-import {dirname, join} from "node:path";
+import {dirname, join, posix} from "node:path";
 import {latestRelease, parseChangelog} from "./changelog";
 import {actionTexts, changelogTexts, findBannedNames, hasUnclosedCode, noticeTexts, schemaTexts, settingsTexts} from "./guard";
 import {keyNamesWithCodes} from "./keys";
@@ -10,19 +10,29 @@ import {parseReference, parseSchema, schemaFileText} from "./reference";
 import type {ActionsFile, SettingsCatalog} from "./types";
 
 
+/** The app's writing guides, which sit in the `docs` folder of Zinc's repo */
+export const writingGuides = {
+    uxWriting: "ux-writing.md",
+    writing: "writing.md",
+};
+
+export type WritingGuides = Record<keyof typeof writingGuides, string>;
+
 /** The text of each source the sync reads */
 export interface ZincSources {
     changelog: string;
     reference: string;
     schema: string;
+    guides: WritingGuides;
 }
 
-/** Where the sources sit in a Zinc checkout. The export script writes the last two. */
+/** Where the sources sit in a Zinc checkout. The export script writes the reference and the schema. */
 export const checkoutFiles = {
     changelog: "CHANGELOG.md",
     referenceDir: "dist/reference",
     reference: "zinc-reference.json",
     schema: "config.schema.json",
+    guidesDir: "docs",
 };
 
 export const outputs = {
@@ -40,6 +50,9 @@ export interface SyncTargets {
 
     /** The schema file the site serves */
     schemaFile: string;
+
+    /** The folder for the writing guides */
+    guidesDir: string;
 }
 
 async function read(path: string, hint = "") {
@@ -58,6 +71,10 @@ export async function readCheckout(repo: string, referenceDir = join(repo, check
         changelog: await read(join(repo, checkoutFiles.changelog)),
         reference: await read(join(referenceDir, checkoutFiles.reference), hint),
         schema: await read(join(referenceDir, checkoutFiles.schema), hint),
+        guides: {
+            uxWriting: await read(join(repo, checkoutFiles.guidesDir, writingGuides.uxWriting)),
+            writing: await read(join(repo, checkoutFiles.guidesDir, writingGuides.writing)),
+        },
     };
 }
 
@@ -91,7 +108,8 @@ interface ApiRelease {
 
 /**
  * Reads the sources from a GitHub release. The export's two files come from the release's assets, and the
- * changelog comes from the release's tag, so all three describe the same build.
+ * changelog comes from the release's tag, so all three describe the same build. The writing guides come from
+ * `main` whatever the tag, because they don't describe a build, and a tag's copy is older than `main`'s.
  */
 export async function readRelease({tag, fetch = globalThis.fetch, token}: ReleaseOptions = {}): Promise<ReleaseSources> {
     async function get(url: string, headers: Record<string, string> = {}) {
@@ -151,8 +169,39 @@ export async function readRelease({tag, fetch = globalThis.fetch, token}: Releas
     const referenceUrl = asset(checkoutFiles.reference);
     const schemaUrl = asset(checkoutFiles.schema);
     const changelogUrl = `https://raw.githubusercontent.com/${releaseRepo}/${encodeURIComponent(release.tag_name)}/${checkoutFiles.changelog}`;
-    const [changelog, reference, schema] = await Promise.all([text(changelogUrl), text(referenceUrl), text(schemaUrl)]);
-    return {tag: release.tag_name, url: release.html_url, sources: {changelog, reference, schema}};
+    const guideUrl = (name: string) => `https://raw.githubusercontent.com/${releaseRepo}/main/${checkoutFiles.guidesDir}/${name}`;
+    const [changelog, reference, schema, uxWriting, writing] = await Promise.all([
+        text(changelogUrl),
+        text(referenceUrl),
+        text(schemaUrl),
+        text(guideUrl(writingGuides.uxWriting)),
+        text(guideUrl(writingGuides.writing)),
+    ]);
+    return {tag: release.tag_name, url: release.html_url, sources: {changelog, reference, schema, guides: {uxWriting, writing}}};
+}
+
+/** Points a relative link at Zinc's repo on GitHub, unless it goes to one of the guides or within the page */
+function linkIntoZinc(target: string) {
+    const [path = "", anchor] = target.split("#", 2);
+    const guides: string[] = Object.values(writingGuides);
+    if (!path || /^[a-z][a-z0-9+.-]*:/i.test(path) || path.startsWith("/") || guides.includes(path)) {
+        return target;
+    }
+
+    const inRepo = posix.normalize(posix.join(checkoutFiles.guidesDir, path));
+    return inRepo.startsWith("..") ? target : `https://github.com/${releaseRepo}/blob/main/${inRepo}${anchor === undefined ? "" : `#${anchor}`}`;
+}
+
+/**
+ * A guide as `brand/writing` keeps it: LF line ends, a comment that says where it comes from, and links that point at
+ * Zinc's repo on GitHub when the file they go to is only there
+ */
+export function guideFileText(name: string, text: string) {
+    const linked = text
+        .replace(/\r\n/g, "\n")
+        .replace(/(\]\()([^)\s]+)/g, (_, open: string, target: string) => open + linkIntoZinc(target))
+        .replace(/^(\[[^\]]+\]:[ \t]*)(\S+)/gm, (_, label: string, target: string) => label + linkIntoZinc(target));
+    return `<!-- Synced from ${checkoutFiles.guidesDir}/${name} in Zinc's repo (${releaseRepo}, main). Edit it there, not here. -->\n\n${linked}`;
 }
 
 function listed(texts: Array<{where: string, text: string}>) {
@@ -165,7 +214,7 @@ export async function syncZinc(sources: ZincSources, targets: SyncTargets) {
     const reference = parseReference(sources.reference);
     const schema = parseSchema(sources.schema);
 
-    // A dev build has no release. A release's reference has to be the build the changelog shows.
+    // A dev build's export has no release, so only a release's export has to match the changelog's newest build
     const {zinc} = reference;
     if (zinc.release !== null && (zinc.release !== release.version || (zinc.date !== null && zinc.date !== release.date))) {
         throw new Error(`The reference export is from Zinc ${zinc.release} (${zinc.date ?? "no date"}), but the changelog's newest build is ${release.version} (${release.date}). Sync from the same release.`);
@@ -215,6 +264,12 @@ export async function syncZinc(sources: ZincSources, targets: SyncTargets) {
 
     await mkdir(dirname(targets.schemaFile), {recursive: true});
     await writeFile(targets.schemaFile, schemaFileText(sources.schema));
+
+    // The guides aren't published on the site, and the UX guide names another terminal on purpose, so they skip the guard
+    await mkdir(targets.guidesDir, {recursive: true});
+    for (const [key, name] of Object.entries(writingGuides)) {
+        await writeFile(join(targets.guidesDir, name), guideFileText(name, sources.guides[key as keyof WritingGuides]));
+    }
 
     return {actions, changelog, notices, reference, release, settings};
 }
