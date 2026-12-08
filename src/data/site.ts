@@ -1,4 +1,4 @@
-import {downloadLinks, releaseStage} from "../lib/zinc/release";
+import {downloadLinks} from "../lib/zinc/release";
 import type {Release} from "../lib/zinc/types";
 import zincRelease from "./generated/zinc-release.json";
 
@@ -10,9 +10,6 @@ export const release = {
 
     /** `YYYY-MM-DD` */
     date: latest.date,
-
-    /** Decides whether the pages show their alpha copy, so syncing the first stable release switches that copy off */
-    stage: releaseStage(latest.version),
     requirements: "Windows 10 version 2004 or later, or Windows 11"
 } as const;
 

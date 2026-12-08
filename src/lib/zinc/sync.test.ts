@@ -8,7 +8,7 @@ import {tmpdir} from "node:os";
 import {join} from "node:path";
 import {crlf, fakeChangelog, fakeGuides, fakeReference, fakeSchema} from "./fixtures";
 import {actionTexts, changelogTexts, findBannedNames, hasUnclosedCode, noticeTexts, schemaTexts, settingsTexts} from "./guard";
-import {downloadFiles, releaseStage, stageDownloads} from "./release";
+import {downloadFiles} from "./release";
 import {checkoutFiles, guideFileText, outputs, readCheckout, readRelease, syncZinc, writingGuides, type ZincSources} from "./sync";
 import type {ActionsFile, ChangelogEntry, Notice, SettingsCatalog, ZincReference} from "./types";
 
@@ -197,7 +197,7 @@ describe("readRelease", () => {
     const api = "https://api.github.com/repos/zerebos/zinc/releases";
     const assets = "https://github.com/zerebos/zinc/releases/download/v0.2.0";
 
-    function apiRelease(tag: string, names = [...stageDownloads(releaseStage(tag)), checkoutFiles.reference, checkoutFiles.schema]) {
+    function apiRelease(tag: string, names = [...Object.values(downloadFiles), checkoutFiles.reference, checkoutFiles.schema]) {
         return {
             tag_name: tag,
             html_url: `https://github.com/zerebos/zinc/releases/tag/${tag}`,
@@ -284,26 +284,16 @@ describe("readRelease", () => {
     });
 
     test("says which file the release doesn't have", async () => {
-        const {fetch, calls} = fakeFetch({[`${api}/latest`]: apiRelease("v0.2.0", [...stageDownloads("stable"), checkoutFiles.reference])});
+        const {fetch, calls} = fakeFetch({[`${api}/latest`]: apiRelease("v0.2.0", [...Object.values(downloadFiles), checkoutFiles.reference])});
         expect(await failure(readRelease({fetch}))).toMatch(/^Zinc's release v0\.2\.0 has no config\.schema\.json attached\./);
         expect(calls).toHaveLength(1);
     });
 
-    test("needs a stable release's ARM64 downloads", async () => {
+    test("needs every download the buttons link to", async () => {
         const x64Only = [downloadFiles.setup, downloadFiles.portable, checkoutFiles.reference, checkoutFiles.schema];
         const {fetch, calls} = fakeFetch({[`${api}/latest`]: apiRelease("v0.2.0", x64Only)});
         expect(await failure(readRelease({fetch}))).toMatch(/^Zinc's release v0\.2\.0 has no Zinc-win-arm64-Setup\.exe attached\./);
         expect(calls).toHaveLength(1);
-    });
-
-    test("needs only the x64 downloads from a pre-release", async () => {
-        const routes: Record<string, unknown> = releaseRoutes("v0.1.0-pre.1", `${api}/tags/v0.1.0-pre.1`);
-        const x64Only = [downloadFiles.setup, downloadFiles.portable, checkoutFiles.reference, checkoutFiles.schema];
-        routes[`${api}/tags/v0.1.0-pre.1`] = apiRelease("v0.1.0-pre.1", x64Only);
-        expect((await readRelease({tag: "v0.1.0-pre.1", fetch: fakeFetch(routes).fetch})).tag).toBe("v0.1.0-pre.1");
-
-        routes[`${api}/tags/v0.1.0-pre.1`] = apiRelease("v0.1.0-pre.1", [downloadFiles.setup, checkoutFiles.reference, checkoutFiles.schema]);
-        expect(await failure(readRelease({tag: "v0.1.0-pre.1", fetch: fakeFetch(routes).fetch}))).toMatch(/has no Zinc-win-Portable\.zip attached\./);
     });
 
     test("names the request that failed and its status", async () => {

@@ -7,7 +7,7 @@ import {latestRelease, parseChangelog} from "./changelog";
 import {actionTexts, changelogTexts, findBannedNames, hasUnclosedCode, noticeTexts, schemaTexts, settingsTexts} from "./guard";
 import {keyNamesWithCodes} from "./keys";
 import {parseReference, parseSchema, schemaFileText} from "./reference";
-import {releaseRepo, releaseStage, stageDownloads} from "./release";
+import {downloadFiles, releaseRepo} from "./release";
 import type {ActionsFile, SettingsCatalog} from "./types";
 
 
@@ -165,7 +165,7 @@ export async function readRelease({tag, fetch = globalThis.fetch, token}: Releas
     };
 
     // The site's download buttons link to these files, so a sync can't point the buttons at a file that isn't there
-    for (const name of stageDownloads(releaseStage(release.tag_name))) {
+    for (const name of Object.values(downloadFiles)) {
         asset(name);
     }
 

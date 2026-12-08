@@ -13,21 +13,19 @@ const missing = [
     ["Importing settings from other terminals", "No migration yet"],
     // ["Very large colorful output from Git Bash and MSYS2", "Slow in any Windows terminal, but native programs and WSL are fine"],
 ];
-
-const alpha = release.stage === "alpha";
 ---
 <Section id="install" labelledby="install-title">
     <div class="layout">
-        <div class="head"><SectionIntro eyebrow={alpha ? "Alpha" : "Install"} title={alpha ? "Try the alpha" : "Get Zinc"} titleId="install-title" /></div>
+        <div class="head"><SectionIntro eyebrow="Install" title="Get Zinc" titleId="install-title" /></div>
         <div class="get">
             <div class="buttons">
                 <Button href={links.download} primary large>Download for Windows</Button>
                 <Button href={links.downloadPortable} large>Portable zip</Button>
                 <a class="textlink" href={links.zincRepo}>Source on GitHub</a>
             </div>
-            {links.downloadArm64 && <p class="cap">On an ARM64 PC, use <a class="textlink" href={links.downloadArm64}>the ARM64 installer</a> or <a class="textlink" href={links.downloadArm64Portable}>portable zip</a> instead.</p>}
-            <p class="cap">{alpha ? "Zinc is in public alpha and free." : "Zinc is free and open source."} The installer sets it up for your account only, with no administrator prompt, and keeps it up to date. The current build is <span class="version">{release.version}</span>, for {release.requirements}.</p>
-            <p class="cap">{alpha ? "Alpha builds aren't signed yet" : "Zinc isn't signed yet"}, so Windows SmartScreen may ask first. If it does, choose <b>More info</b>, then <b>Run anyway</b>.</p>
+            <p class="cap">On an ARM64 PC, use <a class="textlink" href={links.downloadArm64}>the ARM64 installer</a> or <a class="textlink" href={links.downloadArm64Portable}>portable zip</a> instead.</p>
+            <p class="cap">Zinc is free and open source. The installer sets it up for your account only, with no administrator prompt, and keeps it up to date. The current build is <span class="version">{release.version}</span>, for {release.requirements}.</p>
+            <p class="cap">Zinc isn't signed yet, so Windows SmartScreen may ask first. If it does, choose <b>More info</b>, then <b>Run anyway</b>.</p>
             <InstallCommand command="winget" comment="# coming soon" />
             <p class="cap">Found a bug or have an idea? <a class="textlink" href={links.zincIssues}>Open an issue on GitHub</a>, email <a class="textlink" href={links.feedback}>{links.feedbackEmail}</a>, or join the <a class="textlink" href={links.discord}>Discord</a>.</p>
         </div>
