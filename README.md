@@ -34,7 +34,7 @@ The site is static Astro with a few Svelte islands, built with Bun.
 
 ## Downloads and short links
 
-Every download button links to a file attached to the synced release on GitHub (`releases/download/v<version>/…`), so the button gives the build that the docs describe. Syncing the next release moves the buttons to its files. `links` in `src/data/site.ts` gets the addresses from `downloadLinks` in `src/lib/zinc/release.ts`. The ARM64 links are `null` until the synced release is stable, because the first stable release is the first with ARM64 builds.
+Every download button links to a file attached to the synced release on GitHub (`releases/download/v<version>/…`), so the button gives the build that the docs describe. Syncing the next release moves the buttons to its files. `links` in `src/data/site.ts` gets the addresses from `downloadLinks` in `src/lib/zinc/release.ts`.
 
 For links to share, `public/_redirects` sends `/download` to the installer and `/download/portable` to the zip in Zinc's latest release on GitHub (`releases/latest/download/…`), as temporary (302) redirects so the targets can change. A new release reaches the short links right away, so they can give a newer build than the buttons do until its sync PR merges.
 
@@ -46,11 +46,11 @@ A path with nothing behind it answers 404 with the built `404.html`, because `wr
 
 The changelog, the settings, the actions, the third-party notices, the config schema, and the site-wide version come from the Zinc repository. The build doesn't read that repository, so a committed snapshot stands in. The site follows Zinc's stable releases, so the docs describe the build the Download button gives.
 
-- **`bun run sync:zinc --release`** reads Zinc's newest stable release on GitHub, and `bun run sync:zinc --release v0.1.0-pre.1` reads the release with that tag, pre-releases included. The reference export (`zinc-reference.json` and `config.schema.json`) comes from the files attached to the release, and the changelog comes from `CHANGELOG.md` at the release's tag, so all three describe the same build. The release also has to have the installer and portable zip that the download buttons link to, and a stable release needs the ARM64 ones too. The sync needs no token, but when `GITHUB_TOKEN` is set, it sends the token to GitHub's API to raise the rate limit.
+- **`bun run sync:zinc --release`** reads Zinc's newest stable release on GitHub, and `bun run sync:zinc --release v0.1.0` reads the release with that tag, pre-releases included. The reference export (`zinc-reference.json` and `config.schema.json`) comes from the files attached to the release, and the changelog comes from `CHANGELOG.md` at the release's tag, so all three describe the same build. The release also has to have the x64 and ARM64 installers and portable zips that the download buttons link to. The sync needs no token, but when `GITHUB_TOKEN` is set, it sends the token to GitHub's API to raise the rate limit.
 - **`bun run sync:zinc`** reads a Zinc checkout (`../zinc`, or the path in `ZINC_REPO`) instead. The changelog comes from `CHANGELOG.md`, and the reference export comes from `dist/reference/`, which `dotnet run scripts/dev/export-reference.cs` writes in the Zinc repo. Set `ZINC_REFERENCE` to read the export from another folder. A checkout sync is for trying an unreleased build, so commit only what a release sync writes.
 - The sync writes JSON to `src/data/generated/`:
   - `zinc-changelog.json` holds every released build from `CHANGELOG.md`, skipping `## Unreleased`.
-  - `zinc-release.json` holds the newest build's version and date, which the hero, the install section, the docs, and the notices show. A version with a pre-release part (`0.1.0-pre.1`) makes `release.stage` in `src/data/site.ts` `"alpha"`, which picks the copy that says alpha, and a stable version switches it.
+  - `zinc-release.json` holds the newest build's version and date, which the hero, the install section, the docs, and the notices show.
   - `zinc-settings.json` holds the Settings window's sections, its settings followed by the shells it looks for, the keys only `config.toml` sets, the profile fields, the keys at the top of the file, and what Settings calls a custom color. Each setting carries its default in words when its value can't say it, and an example when its placeholder is only one.
   - `zinc-actions.json` holds every action a key can be bound to with its default keys, the categories in Settings › Keyboard's order, what each kind of argument takes, and how `[keys]` writes keys. Zinc gives each key name a Windows virtual-key code, and the sync turns it into the browser's `KeyboardEvent.code` with the table in `src/lib/zinc/keys.ts`.
   - `zinc-notices.json` holds the notices with their license texts. Zinc's own notice is among them, and the notices page leaves it out because the page lists third-party software.
@@ -74,7 +74,7 @@ The changelog, the settings, the actions, the third-party notices, the config sc
 `.github/workflows/sync-zinc.yml` runs `bun run sync:zinc --release` on GitHub and opens a PR with what changed. It runs every day at 11:17 UTC for the newest stable release, so a new release reaches a PR within a day. To sync sooner, or to sync a pre-release by its tag, run it from the Actions tab (Sync Zinc › Run workflow) or with `gh`:
 
 ```sh
-gh workflow run sync-zinc.yml -f tag=v0.1.0-pre.1
+gh workflow run sync-zinc.yml -f tag=v0.1.0
 ```
 
 - Leave the tag empty for the newest stable release.

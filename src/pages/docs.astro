@@ -31,7 +31,7 @@ for (const heading of headings) {
     docs="guide"
 >
     <Fragment slot="intro">
-        <p class="lead">{docs.data.lead}{release.stage === "alpha" && " Written for the alpha, so details can change between builds."}</p>
+        <p class="lead">{docs.data.lead}</p>
         <p class="meta"><span>For <code>{release.version}</code></span><span>Updated {formatDate(release.date)}</span></p>
     </Fragment>
     <MdxContent content={Content} />
