@@ -10,13 +10,13 @@ import {links, release} from "../../data/site";
 
 ### What you need {#requirements}
 
-You need Windows 10 version 2004 or later, or Windows 11, on an x64 PC. ARM64 builds aren't available yet.
+You need Windows 10 version 2004 or later, or Windows 11, {links.downloadArm64 ? "on an x64 or ARM64 PC. The ARM64 build is new and has had less testing than x64." : "on an x64 PC. ARM64 builds aren't available yet."}
 
 ### Install
 
 <Steps>
 
-1. Download <a href={links.download}><code>Zinc-win-Setup.exe</code></a>, the latest build.
+1. Download <a href={links.download}><code>Zinc-win-Setup.exe</code></a>, the latest build.{links.downloadArm64 && <> On an ARM64 PC, download <a href={links.downloadArm64}><code>Zinc-win-arm64-Setup.exe</code></a> instead.</>}
 2. Run the installer. It installs Zinc for your user only, so it doesn't ask for administrator rights.
 3. If Windows SmartScreen stops it, choose **More info**, then **Run anyway**.
 
@@ -26,7 +26,7 @@ You need Windows 10 version 2004 or later, or Windows 11, on an x64 PC. ARM64 bu
 That's why SmartScreen asks. Signing is coming, and once signed builds have earned SmartScreen's trust, it stops asking.
 </Warning>
 
-Rather not install? <a href={links.downloadPortable}><code>Zinc-win-Portable.zip</code></a> holds the same build in a folder you can run from anywhere.
+Rather not install? <a href={links.downloadPortable}><code>Zinc-win-Portable.zip</code></a> holds the same build in a folder you can run from anywhere.{links.downloadArm64Portable && <> On an ARM64 PC, use <a href={links.downloadArm64Portable}><code>Zinc-win-arm64-Portable.zip</code></a> instead.</>}
 
 ### Updates
 
@@ -110,7 +110,7 @@ Your editor can complete keys and catch mistakes as you type, from the file's JS
 
 ### Color schemes
 
-[Lit Cell and Lit Cell Light](/lit-cell) come with Zinc, along with about 650 schemes from iTerm2-Color-Schemes. Browse them in `Settings > Appearance > Color scheme`, where each one shows in its own colors and a click tries it in the preview. Your own go in `%APPDATA%\Zinc\themes\`, one file per scheme in Ghostty's theme format.
+[Lit Cell and Lit Cell Light](/lit-cell) come with Zinc, along with about {release.stage === "alpha" ? "650" : "1,200"} schemes from iTerm2-Color-Schemes. Browse them in `Settings > Appearance > Color scheme`, where each one shows in its own colors and a click tries it in the preview. Your own go in `%APPDATA%\Zinc\themes\`, one file per scheme in Ghostty's theme format.
 
 To change a scheme's colors, use the pencil on its card. Editing a bundled scheme changes a copy in your `themes` folder, and **Restore the original** goes back to Zinc's.
 
