@@ -1,16 +1,15 @@
 import {describe, expect, test} from "bun:test";
 import {inlineMarkdown} from "../markdown/inline";
-import {buildId, countSummary, shortVersion, toBuild} from "./builds";
+import {buildId, countSummary, toBuild} from "./builds";
 
 
 describe("build labels", () => {
     test.each([
-        ["0.1.0-dev.393", "v0-1-0-dev-393", "dev.393"],
-        ["1.0.0", "v1-0-0", "1.0.0"],
-        ["1.2.0-beta.4", "v1-2-0-beta-4", "beta.4"],
-    ])("%s", (version, id, short) => {
+        ["0.1.0-dev.393", "v0-1-0-dev-393"],
+        ["0.1.0", "v0-1-0"],
+        ["1.2.0-beta.4", "v1-2-0-beta-4"],
+    ])("%s has the anchor %s", (version, id) => {
         expect(buildId(version)).toBe(id);
-        expect(shortVersion(version)).toBe(short);
     });
 
     test("count summaries are lowercase, in the source's order", () => {
@@ -42,7 +41,6 @@ test("toBuild renders every text and keeps the order", () => {
     expect(build).toEqual({
         version: "0.1.0-dev.5",
         id: "v0-1-0-dev-5",
-        short: "dev.5",
         date: "2026-01-02",
         summary: "1 new",
         notes: ["The <em>first</em> one."],

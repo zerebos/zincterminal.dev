@@ -38,11 +38,22 @@ export const links = {
 // The newest build in Zinc's changelog, from `bun run sync:zinc`
 const latest: Release = zincRelease;
 
+export type ReleaseStage = "alpha" | "stable";
+
+/**
+ * Returns `"alpha"` while the version has a pre-release part (`0.1.0-pre.1`), and `"stable"` from Zinc's first stable
+ * release on. The site syncs only stable releases after that, so the stage shouldn't go back.
+ */
+export const releaseStage = (version: string): ReleaseStage => version.includes("-") ? "alpha" : "stable";
+
 export const release = {
     version: latest.version,
 
     /** `YYYY-MM-DD` */
     date: latest.date,
+
+    /** Decides whether the pages show their alpha copy, so syncing the first stable release switches that copy off */
+    stage: releaseStage(latest.version),
     requirements: "Windows 10 version 2004 or later, or Windows 11"
 } as const;
 

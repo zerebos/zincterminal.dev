@@ -15,11 +15,13 @@ const builds = changelog.map(toBuild);
 const full = builds.slice(0, fullCount);
 const older = builds.slice(fullCount);
 
+// A date in the contents leaves out the newest build's year, so the list doesn't change with the day it's built
+const newestYear = new Date(builds[0]?.date ?? 0).getUTCFullYear();
 const toc: TocEntry[] = builds.map(build => ({
-    label: build.short,
+    label: build.version,
     href: `#${build.id}`,
     mono: true,
-    detail: formatDay(build.date)
+    detail: formatDay(build.date, newestYear)
 }));
 ---
 
