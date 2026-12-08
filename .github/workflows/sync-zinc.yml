@@ -1,6 +1,7 @@
-# Syncs the site from one of Zinc's GitHub releases and opens a PR with what changed. It runs by hand.
+# Syncs the site from one of Zinc's GitHub releases and opens a PR with what changed. It runs every day and by hand.
 # The release's files decide the generated JSON and the schema, and Zinc's `main` decides the writing guides.
-# Each run replaces the `sync/zinc` branch, so a fix pushed to an open sync PR is lost on the next run.
+# A run with new changes replaces the `sync/zinc` branch, so a fix pushed to an open sync PR is lost the next time a
+# run finds new changes.
 #
 # The actions are pinned to full commit hashes, because a tag can be moved to other code, which would then run with
 # this workflow's write access. Bump a hash and its version comment together.
@@ -8,6 +9,10 @@
 name: Sync Zinc
 
 on:
+  # Every day at 11:17 UTC, off the hour because GitHub's scheduled runs bunch up there.
+  # A scheduled run has no tag, so it reads the newest stable release.
+  schedule:
+    - cron: "17 11 * * *"
   workflow_dispatch:
     inputs:
       tag:
@@ -60,10 +65,22 @@ jobs:
 
       - name: Check for changes
         id: changes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE: ${{ github.ref_name }}
         run: |
           if [ -z "$(git status --porcelain -- $SYNCED_PATHS)" ]; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "Nothing to sync. The site already matches this release." | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+
+          # Until the sync PR merges, each run finds the same changes again, so leave the PR alone when it has them
+          git add -- $SYNCED_PATHS
+          pr=$(gh pr list --head "$SYNC_BRANCH" --base "$BASE" --state open --json url --jq '.[0].url')
+          if [ -n "$pr" ] && git fetch --quiet --depth 1 origin "$SYNC_BRANCH" && git diff --cached --quiet FETCH_HEAD -- $SYNCED_PATHS; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "Nothing new to sync. $pr already has these changes." | tee -a "$GITHUB_STEP_SUMMARY"
           else
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
@@ -93,7 +110,6 @@ jobs:
           release_url=$(sed -n 's/^Synced .* from release [^ ]* (\(.*\))$/\1/p' "$log")
           version=$(bun -p 'require("./src/data/generated/zinc-release.json").version')
 
-          git add -- $SYNCED_PATHS
           if git diff --cached --quiet -- . ':!brand/writing'; then
             title="sync zinc's writing guides"
           else
