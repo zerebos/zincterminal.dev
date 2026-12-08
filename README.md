@@ -71,17 +71,18 @@ The changelog, the settings, the actions, the third-party notices, the config sc
 
 ### The Sync Zinc workflow
 
-`.github/workflows/sync-zinc.yml` runs `bun run sync:zinc --release` on GitHub and opens a PR with what changed. It runs by hand, from the Actions tab (Sync Zinc › Run workflow) or with `gh`:
+`.github/workflows/sync-zinc.yml` runs `bun run sync:zinc --release` on GitHub and opens a PR with what changed. It runs every day at 11:17 UTC for the newest stable release, so a new release reaches a PR within a day. To sync sooner, or to sync a pre-release by its tag, run it from the Actions tab (Sync Zinc › Run workflow) or with `gh`:
 
 ```sh
 gh workflow run sync-zinc.yml -f tag=v0.1.0-pre.1
 ```
 
 - Leave the tag empty for the newest stable release.
-- When nothing changed, the run ends with "Nothing to sync" in its summary.
+- When nothing changed, the run ends with "Nothing to sync" in its summary. When the open sync PR already has the changes, the run ends with "Nothing new to sync" and leaves the PR alone.
 - Otherwise it runs the typecheck, the tests, and the build, commits the synced files to the `sync/zinc` branch, and opens a PR to the branch it ran on, or updates the one that's open. The PR is titled `sync zinc <version>`, or `sync zinc's writing guides` when only the guides changed, and its body lists the changed files and links the release.
-- **Each run replaces `sync/zinc`,** so a fix pushed to an open sync PR is lost on the next run. Fix the source in Zinc instead.
-- A failed sync, typecheck, test, or build fails the run, and the sync's message is in the run's summary. GitHub emails the failure to whoever started the run.
+- **A run with new changes replaces `sync/zinc`,** so a fix pushed to an open sync PR is lost the next time a run finds new changes. Fix the source in Zinc instead.
+- A failed sync, typecheck, test, or build fails the run, and the sync's message is in the run's summary. GitHub emails the failure to whoever started the run, or, for a scheduled run, to whoever last changed the schedule.
+- **GitHub turns the schedule off after 60 days with no activity in the repo,** and emails about it. Turn it back on from the Actions tab (Sync Zinc › Enable workflow).
 - **It needs "Allow GitHub Actions to create and approve pull requests"** turned on in Settings › Actions › General. A PR it opens doesn't start other workflows, which is why the run checks the synced files before opening it.
 - Its actions are pinned to commit hashes, with the version in a comment, so an update means bumping both together.
 
