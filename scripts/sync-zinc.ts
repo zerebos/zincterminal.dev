@@ -49,6 +49,7 @@ try {
         schemaFile: resolve(root, "public/schema/config.json"),
         guidesDir: resolve(root, "brand/writing"),
     });
+    // The Sync Zinc workflow reads the release's link from the end of this line
     console.log(`Synced ${release.version} (${release.date}) from ${from}`);
     console.log(`  The reference export is from Zinc ${reference.zinc.version}`);
     console.log(`  ${changelog.length} builds, ${notices.length} notices, ${settings.settings.length} settings, ${settings.profileFields.length} profile fields, ${settings.topLevel.length} top-level keys`);
