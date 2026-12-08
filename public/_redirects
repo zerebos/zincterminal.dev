@@ -1,6 +1,7 @@
-# Short links to share. Temporary (302), because the targets can move.
+# Short links to share, to the files in Zinc's latest release on GitHub.
+# Temporary (302), because browsers keep a permanent redirect and the targets may still change.
 # A trailing slash doesn't match on its own, so each has both forms.
-/download https://downloads.zincterminal.dev/Zinc-win-Setup.exe 302
-/download/ https://downloads.zincterminal.dev/Zinc-win-Setup.exe 302
-/download/portable https://downloads.zincterminal.dev/Zinc-win-Portable.zip 302
-/download/portable/ https://downloads.zincterminal.dev/Zinc-win-Portable.zip 302
+/download https://github.com/zerebos/zinc/releases/latest/download/Zinc-win-Setup.exe 302
+/download/ https://github.com/zerebos/zinc/releases/latest/download/Zinc-win-Setup.exe 302
+/download/portable https://github.com/zerebos/zinc/releases/latest/download/Zinc-win-Portable.zip 302
+/download/portable/ https://github.com/zerebos/zinc/releases/latest/download/Zinc-win-Portable.zip 302
