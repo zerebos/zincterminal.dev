@@ -1,5 +1,5 @@
 // Runs the sync on small sources shaped like Zinc's, writing to a temp folder, and checks the committed
-// files with the guard. The parsing cases are in the parsers' own tests. None of it reads ../zinc.
+// files with the guard. The parsing cases are in the parsers' own tests. None of it reads ../zinc or the network.
 
 import {afterEach, describe, expect, test} from "bun:test";
 import {existsSync} from "node:fs";
@@ -8,7 +8,7 @@ import {tmpdir} from "node:os";
 import {join} from "node:path";
 import {crlf, fakeChangelog, fakeReference, fakeSchema} from "./fixtures";
 import {actionTexts, changelogTexts, findBannedNames, hasUnclosedCode, noticeTexts, schemaTexts, settingsTexts} from "./guard";
-import {checkoutFiles, outputs, readCheckout, syncZinc, type ZincSources} from "./sync";
+import {checkoutFiles, outputs, readCheckout, readRelease, syncZinc, type ZincSources} from "./sync";
 import type {ActionsFile, ChangelogEntry, Notice, SettingsCatalog, ZincReference} from "./types";
 
 
@@ -175,6 +175,108 @@ describe("readCheckout", () => {
         const repo = await fakeCheckout();
         await rm(join(repo, checkoutFiles.referenceDir), {recursive: true});
         expect(await failure(readCheckout(repo))).toMatch(/Can't read .*zinc-reference\.json\. Run `dotnet run scripts\/dev\/export-reference\.cs`/);
+    });
+});
+
+describe("readRelease", () => {
+    const api = "https://api.github.com/repos/zerebos/zinc/releases";
+    const assets = "https://github.com/zerebos/zinc/releases/download/v0.2.0";
+
+    function apiRelease(tag: string, names = [checkoutFiles.reference, checkoutFiles.schema]) {
+        return {
+            tag_name: tag,
+            html_url: `https://github.com/zerebos/zinc/releases/tag/${tag}`,
+            assets: names.map(name => ({name, browser_download_url: `https://github.com/zerebos/zinc/releases/download/${tag}/${name}`})),
+        };
+    }
+
+    /** Serves each URL's body (a `Response` as is, a string as text, and anything else as JSON), and 404 for the rest */
+    function fakeFetch(routes: Record<string, unknown>) {
+        const calls: Array<{url: string; headers: Record<string, string>;}> = [];
+        const respond = (url: string) => {
+            if (!(url in routes)) {
+                return new Response("Not Found", {status: 404, statusText: "Not Found"});
+            }
+
+            const body = routes[url];
+            return body instanceof Response ? body : new Response(typeof body === "string" ? body : JSON.stringify(body));
+        };
+        const fetch = (url: string, init?: RequestInit) => {
+            calls.push({url, headers: {...init?.headers as Record<string, string>}});
+            return Promise.resolve(respond(url));
+        };
+        return {fetch, calls};
+    }
+
+    function releaseRoutes(tag: string, apiUrl: string) {
+        return {
+            [apiUrl]: apiRelease(tag),
+            [`https://raw.githubusercontent.com/zerebos/zinc/${tag}/CHANGELOG.md`]: fakeChangelog,
+            [`https://github.com/zerebos/zinc/releases/download/${tag}/zinc-reference.json`]: crlf(fakeReference()),
+            [`https://github.com/zerebos/zinc/releases/download/${tag}/config.schema.json`]: crlf(fakeSchema()),
+        };
+    }
+
+    test("reads the newest stable release, with the changelog at its tag", async () => {
+        const {fetch, calls} = fakeFetch(releaseRoutes("v0.2.0", `${api}/latest`));
+        const release = await readRelease({fetch});
+
+        expect(release.tag).toBe("v0.2.0");
+        expect(release.url).toBe("https://github.com/zerebos/zinc/releases/tag/v0.2.0");
+        expect(release.sources.changelog).toBe(fakeChangelog);
+        expect((JSON.parse(release.sources.schema) as {$id: string;}).$id).toBe(fakeSchema().$id);
+        expect(calls.map(c => c.url)).toEqual([
+            `${api}/latest`,
+            "https://raw.githubusercontent.com/zerebos/zinc/v0.2.0/CHANGELOG.md",
+            `${assets}/zinc-reference.json`,
+            `${assets}/config.schema.json`,
+        ]);
+    });
+
+    test("reads a pre-release by its tag", async () => {
+        const {fetch, calls} = fakeFetch(releaseRoutes("v0.1.0-pre.1", `${api}/tags/v0.1.0-pre.1`));
+        const release = await readRelease({tag: "v0.1.0-pre.1", fetch});
+
+        expect(release.tag).toBe("v0.1.0-pre.1");
+        expect(calls[1]?.url).toBe("https://raw.githubusercontent.com/zerebos/zinc/v0.1.0-pre.1/CHANGELOG.md");
+    });
+
+    test("sends the token to the API only", async () => {
+        const {fetch, calls} = fakeFetch(releaseRoutes("v0.2.0", `${api}/latest`));
+        await readRelease({fetch, token: "secret"});
+
+        expect(calls[0]?.headers.Authorization).toBe("Bearer secret");
+        expect(calls.slice(1).map(c => c.headers.Authorization)).toEqual([undefined, undefined, undefined]);
+    });
+
+    test("says when there's no stable release yet", async () => {
+        const {fetch} = fakeFetch({});
+        expect(await failure(readRelease({fetch}))).toBe("Zinc has no stable release yet. Pass a tag to sync a pre-release.");
+    });
+
+    test("says when no release has the tag", async () => {
+        const {fetch} = fakeFetch({});
+        expect(await failure(readRelease({tag: "v9", fetch}))).toMatch(/^Zinc has no release tagged v9\. Check the tag on https:\/\/github\.com\/zerebos\/zinc\/releases\.$/);
+    });
+
+    test("says which file the release doesn't have", async () => {
+        const {fetch, calls} = fakeFetch({[`${api}/latest`]: apiRelease("v0.2.0", [checkoutFiles.reference])});
+        expect(await failure(readRelease({fetch}))).toMatch(/^Zinc's release v0\.2\.0 has no config\.schema\.json attached\./);
+        expect(calls).toHaveLength(1);
+    });
+
+    test("names the request that failed and its status", async () => {
+        const routes: Record<string, unknown> = releaseRoutes("v0.2.0", `${api}/latest`);
+        routes[`${assets}/config.schema.json`] = new Response("", {status: 502, statusText: "Bad Gateway"});
+        expect(await failure(readRelease({fetch: fakeFetch(routes).fetch}))).toBe(`GitHub answered 502 Bad Gateway for ${assets}/config.schema.json. Try again later.`);
+
+        const limited = {[`${api}/latest`]: new Response("", {status: 403, statusText: "Forbidden"})};
+        expect(await failure(readRelease({fetch: fakeFetch(limited).fetch}))).toMatch(/403 Forbidden .*set GITHUB_TOKEN/);
+    });
+
+    test("names a host it can't reach", async () => {
+        const fetch = () => Promise.reject(new Error("getaddrinfo ENOTFOUND"));
+        expect(await failure(readRelease({fetch}))).toBe(`Can't reach ${api}/latest: getaddrinfo ENOTFOUND`);
     });
 });
 

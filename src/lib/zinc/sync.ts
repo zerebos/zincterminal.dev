@@ -61,6 +61,100 @@ export async function readCheckout(repo: string, referenceDir = join(repo, check
     };
 }
 
+/** Where Zinc's releases are read from */
+export const releaseRepo = "zerebos/zinc";
+
+export interface ReleaseOptions {
+
+    /** The release's tag. Without one, the newest stable release is read. */
+    tag?: string;
+
+    /** Defaults to the global `fetch`. The tests pass a fake one. */
+    fetch?: (url: string, init?: RequestInit) => Promise<Response>;
+
+    /** Raises the API's rate limit. It's only sent to the API, never to the download hosts. */
+    token?: string;
+}
+
+/** A release's sources, with its tag and page so the caller can name them */
+export interface ReleaseSources {
+    tag: string;
+    url: string;
+    sources: ZincSources;
+}
+
+interface ApiRelease {
+    tag_name: string;
+    html_url: string;
+    assets: Array<{name: string; browser_download_url: string;}>;
+}
+
+/**
+ * Reads the sources from a GitHub release. The export's two files come from the release's assets, and the
+ * changelog comes from the release's tag, so all three describe the same build.
+ */
+export async function readRelease({tag, fetch = globalThis.fetch, token}: ReleaseOptions = {}): Promise<ReleaseSources> {
+    async function get(url: string, headers: Record<string, string> = {}) {
+        let response: Response;
+        try {
+            response = await fetch(url, {headers});
+        }
+        catch (error) {
+            throw new Error(`Can't reach ${url}: ${error instanceof Error ? error.message : String(error)}`, {cause: error});
+        }
+
+        return response;
+    }
+
+    function failed(url: string, response: Response) {
+        const limited = response.status === 403 || response.status === 429;
+        const hint = limited ? " GitHub's rate limit may be used up, so set GITHUB_TOKEN or wait an hour." : " Try again later.";
+        return new Error(`GitHub answered ${response.status} ${response.statusText} for ${url}.${hint}`);
+    }
+
+    async function text(url: string, headers?: Record<string, string>) {
+        const response = await get(url, headers);
+        if (!response.ok) {
+            throw failed(url, response);
+        }
+
+        return response.text();
+    }
+
+    const api = `https://api.github.com/repos/${releaseRepo}/releases/${tag ? `tags/${encodeURIComponent(tag)}` : "latest"}`;
+    const headers: Record<string, string> = {"Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"};
+    if (token) {
+        headers.Authorization = `Bearer ${token}`;
+    }
+
+    const response = await get(api, headers);
+    if (response.status === 404) {
+        throw new Error(tag
+            ? `Zinc has no release tagged ${tag}. Check the tag on https://github.com/${releaseRepo}/releases.`
+            : "Zinc has no stable release yet. Pass a tag to sync a pre-release.");
+    }
+
+    if (!response.ok) {
+        throw failed(api, response);
+    }
+
+    const release = await response.json() as ApiRelease;
+    const asset = (name: string) => {
+        const found = release.assets.find(a => a.name === name);
+        if (!found) {
+            throw new Error(`Zinc's release ${release.tag_name} has no ${name} attached. Attach it to the release, or sync from a checkout.`);
+        }
+
+        return found.browser_download_url;
+    };
+
+    const referenceUrl = asset(checkoutFiles.reference);
+    const schemaUrl = asset(checkoutFiles.schema);
+    const changelogUrl = `https://raw.githubusercontent.com/${releaseRepo}/${encodeURIComponent(release.tag_name)}/${checkoutFiles.changelog}`;
+    const [changelog, reference, schema] = await Promise.all([text(changelogUrl), text(referenceUrl), text(schemaUrl)]);
+    return {tag: release.tag_name, url: release.html_url, sources: {changelog, reference, schema}};
+}
+
 function listed(texts: Array<{where: string, text: string}>) {
     return texts.map(t => `  ${t.where}: ${t.text}`).join("\n");
 }
