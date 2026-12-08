@@ -171,13 +171,6 @@ font.size = 12               # anything in [font], [colors], [terminal], or [sha
 
 Menus show the name, and everything else uses the id, so you can rename a profile without breaking anything. Without a `command`, a profile runs PowerShell.
 
-New tabs start with `default-profile`, or else the first profile in the menu. `profile-order` sets the menu's order, and dragging profiles in `Settings > Profiles` writes it for you. Both go at the top of the file.
-
-```toml title="config.toml"
-default-profile = "wsl:Ubuntu"
-profile-order = ["wsl:Ubuntu", "pwsh", "nu"]
-```
-
 ### Shells Zinc finds {#found-profiles}
 
 | Found | Profile id |
@@ -203,6 +196,15 @@ hidden = true
 ```
 
 If a shell you changed goes away, Settings keeps your changes and marks the profile as one that can't open.
+
+### The default profile {#default-profile}
+
+New tabs start with `default-profile`, or else the first profile in the menu. `profile-order` sets the menu's order, and dragging profiles in `Settings > Profiles` writes it for you. Both take any profile's id, yours or a found shell's, and go at the top of the file.
+
+```toml title="config.toml"
+default-profile = "wsl:Ubuntu"
+profile-order = ["wsl:Ubuntu", "pwsh", "nu"]
+```
 
 ### Starting Zinc {#starting-zinc}
 
