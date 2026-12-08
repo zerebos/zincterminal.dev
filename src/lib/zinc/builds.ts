@@ -10,8 +10,6 @@ export interface Build {
     /** Its anchor, such as `v0-1-0-dev-393` */
     id: string;
 
-    /** The sidebar label, such as `dev.393` */
-    short: string;
     date: string;
 
     /** Counts per group, such as "5 new · 1 changed · 2 fixed" */
@@ -24,16 +22,12 @@ export interface Build {
 
 export const buildId = (version: string) => `v${version.replace(/\W+/g, "-")}`;
 
-/** A prerelease build's label without its release number: `0.1.0-dev.393` is `dev.393` */
-export const shortVersion = (version: string) => version.replace(/^\d+\.\d+\.\d+-/, "");
-
 export const countSummary = (groups: ChangelogGroup[]) => groups.map(g => `${g.items.length} ${g.name.toLowerCase()}`).join(" · ");
 
 export function toBuild(entry: ChangelogEntry): Build {
     return {
         version: entry.version,
         id: buildId(entry.version),
-        short: shortVersion(entry.version),
         date: entry.date,
         summary: countSummary(entry.groups),
         notes: entry.notes.map(inlineMarkdown),
