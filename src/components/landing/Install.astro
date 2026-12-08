@@ -25,6 +25,7 @@ const alpha = release.stage === "alpha";
                 <Button href={links.downloadPortable} large>Portable zip</Button>
                 <a class="textlink" href={links.zincRepo}>Source on GitHub</a>
             </div>
+            {links.downloadArm64 && <p class="cap">On an ARM64 PC, use <a class="textlink" href={links.downloadArm64}>the ARM64 installer</a> or <a class="textlink" href={links.downloadArm64Portable}>portable zip</a> instead.</p>}
             <p class="cap">{alpha ? "Zinc is in public alpha and free." : "Zinc is free and open source."} The installer sets it up for your account only, with no administrator prompt, and keeps it up to date. The current build is <span class="version">{release.version}</span>, for {release.requirements}.</p>
             <p class="cap">{alpha ? "Alpha builds aren't signed yet" : "Zinc isn't signed yet"}, so Windows SmartScreen may ask first. If it does, choose <b>More info</b>, then <b>Run anyway</b>.</p>
             <InstallCommand command="winget" comment="# coming soon" />

@@ -34,7 +34,9 @@ The site is static Astro with a few Svelte islands, built with Bun.
 
 ## Downloads and short links
 
-Every download button links straight to `downloads.zincterminal.dev`, which always holds the latest build. For links to share, `public/_redirects` sends `/download` to the installer and `/download/portable` to the zip, as temporary (302) redirects so the targets can change.
+Every download button links to a file attached to the synced release on GitHub (`releases/download/v<version>/…`), so the button gives the build that the docs describe. Syncing the next release moves the buttons to its files. `links` in `src/data/site.ts` gets the addresses from `downloadLinks` in `src/lib/zinc/release.ts`. The ARM64 links are `null` until the synced release is stable, because the first stable release is the first with ARM64 builds.
+
+For links to share, `public/_redirects` sends `/download` to the installer and `/download/portable` to the zip, as temporary (302) redirects so the targets can change.
 
 The site is a Worker with only static assets (`wrangler.jsonc`), and Cloudflare reads `_redirects` from the assets folder, so the redirects need no other setup. Each rule needs its trailing-slash form too, because `/download/` doesn't match `/download`. `bunx wrangler dev` serves `dist/` locally with the redirects applied, and its log says how many rules it parsed.
 
@@ -44,7 +46,7 @@ A path with nothing behind it answers 404 with the built `404.html`, because `wr
 
 The changelog, the settings, the actions, the third-party notices, the config schema, and the site-wide version come from the Zinc repository. The build doesn't read that repository, so a committed snapshot stands in. The site follows Zinc's stable releases, so the docs describe the build the Download button gives.
 
-- **`bun run sync:zinc --release`** reads Zinc's newest stable release on GitHub, and `bun run sync:zinc --release v0.1.0-pre.1` reads the release with that tag, pre-releases included. The reference export (`zinc-reference.json` and `config.schema.json`) comes from the files attached to the release, and the changelog comes from `CHANGELOG.md` at the release's tag, so all three describe the same build. The sync needs no token, but when `GITHUB_TOKEN` is set, it sends the token to GitHub's API to raise the rate limit.
+- **`bun run sync:zinc --release`** reads Zinc's newest stable release on GitHub, and `bun run sync:zinc --release v0.1.0-pre.1` reads the release with that tag, pre-releases included. The reference export (`zinc-reference.json` and `config.schema.json`) comes from the files attached to the release, and the changelog comes from `CHANGELOG.md` at the release's tag, so all three describe the same build. The release also has to have the installer and portable zip that the download buttons link to, and a stable release needs the ARM64 ones too. The sync needs no token, but when `GITHUB_TOKEN` is set, it sends the token to GitHub's API to raise the rate limit.
 - **`bun run sync:zinc`** reads a Zinc checkout (`../zinc`, or the path in `ZINC_REPO`) instead. The changelog comes from `CHANGELOG.md`, and the reference export comes from `dist/reference/`, which `dotnet run scripts/dev/export-reference.cs` writes in the Zinc repo. Set `ZINC_REFERENCE` to read the export from another folder. A checkout sync is for trying an unreleased build, so commit only what a release sync writes.
 - The sync writes JSON to `src/data/generated/`:
   - `zinc-changelog.json` holds every released build from `CHANGELOG.md`, skipping `## Unreleased`.
@@ -55,7 +57,7 @@ The changelog, the settings, the actions, the third-party notices, the config sc
 - It also writes `public/schema/config.json`, the config's JSON Schema, which editors fetch from `/schema/config.json`. That URL is the schema's `$id`, and the guide gives it in a `#:schema` line. `public/_headers` lets other sites fetch it too.
 - It also copies the writing guides into `brand/writing/` (see "The brand").
 - Sync after each stable Zinc release, and commit what it writes, usually through the Sync Zinc workflow below. The build reads only those files.
-- A release sync stops before it downloads anything when Zinc has no stable release yet, when no release has the tag, or when the release is missing one of the export's two files. Its message says which.
+- A release sync stops before it downloads anything when Zinc has no stable release yet, when no release has the tag, or when the release is missing one of the export's two files or a download file. Its message says which.
 - The sync stops and writes nothing in these cases. Fix the source in Zinc, then sync again.
   - The export's `format` isn't one the sync reads, or a field it reads is missing or has the wrong type.
   - An action's category or argument isn't listed, or a default key uses a key name, modifier, or argument value that `[keys]` doesn't accept.
