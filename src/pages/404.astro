@@ -3,12 +3,12 @@
 import Base from "../layouts/Base.astro";
 import Footer from "../components/site/Footer.astro";
 import Header from "../components/site/Header.astro";
-import {footer, links} from "../data/site";
+import {footer, links, release} from "../data/site";
 
 const lead = "Nothing lives at this address. It may have moved, or the link has a typo.";
 
 const ways = [
-    {title: "Download Zinc", detail: "The latest alpha installer for Windows", href: links.download},
+    {title: "Download Zinc", detail: release.stage === "alpha" ? "The latest alpha installer for Windows" : "The latest installer for Windows", href: links.download},
     {title: "Docs", detail: "Install, set up, and script Zinc", href: links.docs},
     {title: "Config reference", detail: "Every setting in config.toml", href: links.config},
     {title: "Changelog", detail: "What changed in each build", href: links.changelog},

@@ -1,10 +1,10 @@
 ---
 title: Using Zinc
 description: How to install Zinc, set it up the way you work, and script it.
-lead: How to install Zinc, set it up the way you work, and script it. Written for the alpha, so details can change between builds.
+lead: How to install Zinc, set it up the way you work, and script it.
 ---
 
-import {links} from "../../data/site";
+import {links, release} from "../../data/site";
 
 ## Getting started
 
@@ -22,7 +22,7 @@ You need Windows 10 version 2004 or later, or Windows 11, on an x64 PC. ARM64 bu
 
 </Steps>
 
-<Warning title="Alpha builds aren't signed yet">
+<Warning title={release.stage === "alpha" ? "Alpha builds aren't signed yet" : "Zinc isn't signed yet"}>
 That's why SmartScreen asks. Signing is coming, and once signed builds have earned SmartScreen's trust, it stops asking.
 </Warning>
 
