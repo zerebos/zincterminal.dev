@@ -79,5 +79,13 @@ export function fakeSchema() {
     };
 }
 
+/** The writing guides, with a link between them, one within the page, and one to a file only Zinc's repo has */
+export function fakeGuides() {
+    return {
+        uxWriting: "# Writing Zinc's interface\r\n\r\nThe docs follow [writing.md](writing.md). See [State](#state).\r\n",
+        writing: "# Writing docs\n\nSee [ux-writing.md](ux-writing.md#punctuation), [development.md](development.md#code-style), and [CONTRIBUTING.md](../CONTRIBUTING.md).\n",
+    };
+}
+
 /** Zinc writes its files with CRLF line ends */
 export const crlf = (data: unknown) => JSON.stringify(data, null, 2).replace(/\n/g, "\r\n");
