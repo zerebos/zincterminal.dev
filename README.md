@@ -36,7 +36,7 @@ The site is static Astro with a few Svelte islands, built with Bun.
 
 Every download button links to a file attached to the synced release on GitHub (`releases/download/v<version>/…`), so the button gives the build that the docs describe. Syncing the next release moves the buttons to its files. `links` in `src/data/site.ts` gets the addresses from `downloadLinks` in `src/lib/zinc/release.ts`. The ARM64 links are `null` until the synced release is stable, because the first stable release is the first with ARM64 builds.
 
-For links to share, `public/_redirects` sends `/download` to the installer and `/download/portable` to the zip, as temporary (302) redirects so the targets can change.
+For links to share, `public/_redirects` sends `/download` to the installer and `/download/portable` to the zip in Zinc's latest release on GitHub (`releases/latest/download/…`), as temporary (302) redirects so the targets can change. A new release reaches the short links right away, so they can give a newer build than the buttons do until its sync PR merges.
 
 The site is a Worker with only static assets (`wrangler.jsonc`), and Cloudflare reads `_redirects` from the assets folder, so the redirects need no other setup. Each rule needs its trailing-slash form too, because `/download/` doesn't match `/download`. `bunx wrangler dev` serves `dist/` locally with the redirects applied, and its log says how many rules it parsed.
 
