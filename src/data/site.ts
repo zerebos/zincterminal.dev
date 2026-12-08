@@ -1,5 +1,20 @@
+import {downloadLinks, releaseStage} from "../lib/zinc/release";
 import type {Release} from "../lib/zinc/types";
 import zincRelease from "./generated/zinc-release.json";
+
+// The newest build in Zinc's changelog, from `bun run sync:zinc`
+const latest: Release = zincRelease;
+
+export const release = {
+    version: latest.version,
+
+    /** `YYYY-MM-DD` */
+    date: latest.date,
+
+    /** Decides whether the pages show their alpha copy, so syncing the first stable release switches that copy off */
+    stage: releaseStage(latest.version),
+    requirements: "Windows 10 version 2004 or later, or Windows 11"
+} as const;
 
 // Zinc's roadmap link is null, and left out wherever it appears, until it has an address
 
@@ -7,9 +22,8 @@ const zincRepo = "https://github.com/zerebos/zinc";
 const feedbackEmail = "feedback@zincterminal.dev";
 
 export const links = {
-    // Always the latest build
-    download: "https://downloads.zincterminal.dev/Zinc-win-Setup.exe",
-    downloadPortable: "https://downloads.zincterminal.dev/Zinc-win-Portable.zip",
+    // The synced release's installers and portable zips, so they're the build the docs describe
+    ...downloadLinks(release.version),
 
     feedbackEmail,
     feedback: `mailto:${feedbackEmail}`,
@@ -34,28 +48,6 @@ export const links = {
     // Hidden until it has an address
     zincRoadmap: null as string | null
 };
-
-// The newest build in Zinc's changelog, from `bun run sync:zinc`
-const latest: Release = zincRelease;
-
-export type ReleaseStage = "alpha" | "stable";
-
-/**
- * Returns `"alpha"` while the version has a pre-release part (`0.1.0-pre.1`), and `"stable"` from Zinc's first stable
- * release on. The site syncs only stable releases after that, so the stage shouldn't go back.
- */
-export const releaseStage = (version: string): ReleaseStage => version.includes("-") ? "alpha" : "stable";
-
-export const release = {
-    version: latest.version,
-
-    /** `YYYY-MM-DD` */
-    date: latest.date,
-
-    /** Decides whether the pages show their alpha copy, so syncing the first stable release switches that copy off */
-    stage: releaseStage(latest.version),
-    requirements: "Windows 10 version 2004 or later, or Windows 11"
-} as const;
 
 export interface NavLink {
     label: string;

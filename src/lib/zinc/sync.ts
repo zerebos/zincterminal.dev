@@ -7,6 +7,7 @@ import {latestRelease, parseChangelog} from "./changelog";
 import {actionTexts, changelogTexts, findBannedNames, hasUnclosedCode, noticeTexts, schemaTexts, settingsTexts} from "./guard";
 import {keyNamesWithCodes} from "./keys";
 import {parseReference, parseSchema, schemaFileText} from "./reference";
+import {releaseRepo, releaseStage, stageDownloads} from "./release";
 import type {ActionsFile, SettingsCatalog} from "./types";
 
 
@@ -77,9 +78,6 @@ export async function readCheckout(repo: string, referenceDir = join(repo, check
         },
     };
 }
-
-/** Where Zinc's releases are read from */
-export const releaseRepo = "zerebos/zinc";
 
 export interface ReleaseOptions {
 
@@ -165,6 +163,11 @@ export async function readRelease({tag, fetch = globalThis.fetch, token}: Releas
 
         return found.browser_download_url;
     };
+
+    // The site's download buttons link to these files, so a sync can't point the buttons at a file that isn't there
+    for (const name of stageDownloads(releaseStage(release.tag_name))) {
+        asset(name);
+    }
 
     const referenceUrl = asset(checkoutFiles.reference);
     const schemaUrl = asset(checkoutFiles.schema);
