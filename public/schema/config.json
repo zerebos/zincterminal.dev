@@ -98,7 +98,8 @@
         "visual-studio": {
           "type": "boolean",
           "title": "Visual Studio developer shells",
-          "default": true
+          "description": "Adds Developer PowerShell and Developer Command Prompt for each Visual Studio install, Build Tools included.",
+          "default": false
         },
         "ssh": {
           "type": "boolean",
@@ -252,7 +253,7 @@
         "theme": {
           "type": "string",
           "title": "Color scheme",
-          "description": "About 650 schemes are included. Add your own to the themes folder next to config.toml."
+          "description": "About 1,200 schemes are included. Add your own to the themes folder next to config.toml."
         },
         "palette-generate": {
           "type": "boolean",
@@ -305,6 +306,7 @@
               "enum": [
                 "terminal",
                 "subtle",
+                "standard",
                 "strong"
               ]
             },
@@ -318,7 +320,8 @@
             }
           ],
           "title": "Pane headers",
-          "description": "Colors the row behind pane titles and tabs. On cards, the border is a step stronger."
+          "description": "Colors the row behind pane titles and tabs. On cards, the border is a step stronger.",
+          "default": "terminal"
         },
         "minimum-contrast": {
           "type": "number",
@@ -490,7 +493,7 @@
             "off"
           ],
           "title": "Shell integration",
-          "description": "Marks prompts and commands in PowerShell, bash, and zsh (WSL too), so you can jump between prompts, copy a command's output, and see which commands failed.",
+          "description": "Marks prompts and commands in PowerShell, bash, zsh, cmd, and elvish (WSL too), so you can jump between prompts, copy a command's output, and see which commands failed.",
           "default": "auto"
         },
         "command-marks": {
@@ -668,7 +671,7 @@
             "dark"
           ],
           "title": "Light or dark",
-          "description": "Sets the look of Zinc's windows, menus, and dialogs. The terminal keeps its color scheme. Restart Zinc to apply.",
+          "description": "Sets the look of Zinc's windows, menus, and dialogs, and which scheme the terminal uses while \"Follow light and dark mode\" is on. The terminal changes right away, and the windows after you restart Zinc.",
           "default": "system"
         },
         "accent": {
@@ -711,7 +714,7 @@
           ],
           "title": "Workspaces",
           "description": "Shows workspaces as tabs along the top, or as a list in a sidebar. Applies to windows opened from now on.",
-          "default": "top"
+          "default": "left"
         },
         "sidebar": {
           "enum": [
@@ -781,7 +784,7 @@
           ],
           "title": "Pane headers",
           "description": "The row above a pane shows its tabs, or its title when it has one tab.",
-          "default": "with-tabs"
+          "default": "always"
         },
         "pane-header-buttons": {
           "enum": [
@@ -792,7 +795,7 @@
           ],
           "title": "Header buttons",
           "description": "Shows split, maximize, and other buttons on the right of a pane's header, with a program's progress beside them.",
-          "default": "hide"
+          "default": "focused"
         },
         "pane-gap": {
           "type": "integer",
@@ -800,13 +803,13 @@
           "maximum": 32,
           "title": "Gap between panes",
           "description": "Above 0, panes are rounded cards with space between them. At 0 they meet at a thin divider.",
-          "default": 0
+          "default": 6
         },
         "pane-gap-edges": {
           "type": "boolean",
           "title": "Gap at the workspace edges",
           "description": "Puts the same gap around the outside, split or not, so splitting never moves a pane's outer edges. Applies only when \"Gap between panes\" is above 0.",
-          "default": false
+          "default": true
         },
         "pane-focus": {
           "enum": [
@@ -816,7 +819,7 @@
           ],
           "title": "Show focus with",
           "description": "How the focused pane stands out from the others.",
-          "default": "tab-accent"
+          "default": "ring"
         },
         "pane-animations": {
           "type": "boolean",
@@ -1196,8 +1199,8 @@
         "working-directory": {
           "type": "string",
           "title": "Starting folder",
-          "description": "The profile's tabs start in this folder. Write ~ for your home folder, or a path, which can use %VARIABLES%.",
-          "markdownDescription": "The profile's tabs start in this folder. Write `~` for your home folder, or a path, which can use `%VARIABLES%`."
+          "description": "The profile's tabs start in this folder. Write ~ for your home folder, or a path, which can use %VARIABLES%. In a WSL profile, ~ is your home folder in Linux, and a path that starts with / is a folder in the distro.",
+          "markdownDescription": "The profile's tabs start in this folder. Write `~` for your home folder, or a path, which can use `%VARIABLES%`. In a WSL profile, `~` is your home folder in Linux, and a path that starts with `/` is a folder in the distro."
         },
         "icon": {
           "type": "string",
