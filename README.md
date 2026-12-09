@@ -154,3 +154,7 @@ Astro's client router swaps one page for the next without a reload, and the chan
 - `src/assets/screenshots/` holds the screenshots of Zinc. In `src/components/site/`, `Screenshot.astro` shows one in a window frame and swaps in its light twin when the site is light, and `Shot.astro` puts a gallery screenshot on its dotted stage with a caption.
 - The precision close-ups keep their terminal content as data in `src/components/landing/term.ts`, drawn by `Lines.astro` and `CellZoom.astro` beside it.
 - `src/styles/zn/` holds the shared component styles (the `zn-` classes).
+
+## License
+
+Copyright 2026 Zerebos. The Zinc name, icon, and logos in `public/brand` aren't licensed for reuse, so a fork of this site needs its own. Using them to link to or write about Zinc is fine.
