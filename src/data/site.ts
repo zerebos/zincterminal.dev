@@ -13,8 +13,6 @@ export const release = {
     requirements: "Windows 10 version 2004 or later, or Windows 11"
 } as const;
 
-// Zinc's roadmap link is null, and left out wherever it appears, until it has an address
-
 const zincRepo = "https://github.com/zerebos/zinc";
 const feedbackEmail = "feedback@zincterminal.dev";
 
@@ -41,9 +39,7 @@ export const links = {
     zincIssues: `${zincRepo}/issues`,
     zincReleases: `${zincRepo}/releases`,
     zincLicense: `${zincRepo}/blob/main/LICENSE`,
-
-    // Hidden until it has an address
-    zincRoadmap: null as string | null
+    zincRoadmap: `${zincRepo}/blob/main/ROADMAP.md`
 };
 
 export interface NavLink {
@@ -102,6 +98,7 @@ export const footerProject: FooterColumn = {
     title: "Project",
     links: [
         {label: "Source on GitHub", href: links.zincRepo},
+        {label: "Roadmap", href: links.zincRoadmap},
         {label: "Report an issue", href: links.zincIssues},
         {label: "Send feedback", href: links.feedback},
         {label: "Discord", href: links.discord}

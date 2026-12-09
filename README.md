@@ -147,7 +147,7 @@ Astro's client router swaps one page for the next without a reload, and the chan
 ## Layout
 
 - `src/pages/` holds the seven pages. `src/layouts/Base.astro` holds the shared document shell and the no-flash theme script, and `src/layouts/ReadingLayout.astro` holds the sidebar layout for docs, changelog, and notices.
-- `src/data/site.ts` holds the links (the downloads, the feedback address, and the Discord among them), the release info, the header's links, and the shared footer. Every page has the same header. Zinc's roadmap link is `null` and left out until it has an address.
+- `src/data/site.ts` holds the links (the downloads, the feedback address, and the Discord among them), the release info, the header's links, and the shared footer. Every page has the same header.
 - `src/components/site/` holds the shared pieces: header, footer, theme switch, page transitions, buttons, sections, and copy buttons.
 - `src/components/landing/` and `src/components/lit-cell/` hold each page's sections.
 - `src/components/reading/` holds the reading pages' pieces (the docs list, contents list, section spy, filters, setting entries, and changelog and notice rows), and `src/components/prose/` holds the docs' MDX components. Their styles are `src/styles/reading.css` and `src/styles/prose.css`.
