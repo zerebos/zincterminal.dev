@@ -1,5 +1,62 @@
 [
     {
+        "version": "0.1.1",
+        "date": "2026-12-14",
+        "notes": [],
+        "groups": [
+            {
+                "name": "Changed",
+                "items": [
+                    {
+                        "text": "The memory details that `Settings > About > Memory` copies now describe the setup they were measured in. They name the display adapter and how much of its memory Zinc uses, each window's size and scale, and how long Zinc has been running. They also list each program under the program that started it. So a shell that starts through a launcher, as WSL and Git Bash do, shows under its launcher instead of being counted with it as \"bash.exe x2\".",
+                        "children": []
+                    },
+                    {
+                        "text": "`Settings > About > Memory` now also says how much memory Zinc used before Settings opened, because the reading includes the Settings window.",
+                        "children": []
+                    },
+                    {
+                        "text": "The debug log now records Zinc's memory. While the log is on, Zinc writes a line with its memory a few seconds after a window, a pane, or Settings opens or closes, and every ten minutes when the memory has changed by 5 MB or more. Each line says how far the memory moved since the line before, so a log shows when Zinc's memory grew and what happened just before it grew.",
+                        "children": []
+                    }
+                ]
+            },
+            {
+                "name": "Fixed",
+                "items": [
+                    {
+                        "text": "When Zinc is the default terminal, a console program started outside Zinc now opens in front of your other windows. Before, a command run from the Run box or a script you double-clicked opened as a new workspace behind the window you were in.",
+                        "children": []
+                    },
+                    {
+                        "text": "`Settings > Layout > Default terminal app` now updates when you change the default terminal in Windows Settings. Before, after you chose Windows Terminal there, the switch stayed off and couldn't be turned on until you went to another page and back.",
+                        "children": []
+                    },
+                    {
+                        "text": "Searching Settings now finds the switches under `Settings > Profiles > Find shells on this PC`, like \"SSH hosts\" and \"WSL distributions\".",
+                        "children": []
+                    },
+                    {
+                        "text": "Searching Settings now also finds \"Default terminal app\", \"Default profile\", \"Environment variables\", and the About page's cards, like \"Settings backup\", \"Debug log file\", and \"Memory\".",
+                        "children": []
+                    },
+                    {
+                        "text": "Settings search results no longer repeat the \"Profiles\" heading above every profile they find.",
+                        "children": []
+                    },
+                    {
+                        "text": "Zinc no longer keeps closed windows and panes in memory until it quits. Before, every Settings window, main window, and pane you closed stayed, so each time you opened Settings, Zinc used about 20 MB more. Zinc's memory use still grows a little the first few times Settings opens.",
+                        "children": []
+                    },
+                    {
+                        "text": "When Windows refuses Zinc's jump list, Zinc no longer tries to write the list again every two seconds. Windows can refuse the jump list while \"Show recently opened items in Start, Jump Lists, and File Explorer\" is off in Windows Settings.",
+                        "children": []
+                    }
+                ]
+            }
+        ]
+    },
+    {
         "version": "0.1.0",
         "date": "2026-12-08",
         "notes": [],
