@@ -207,7 +207,7 @@ export function guideFileText(name: string, text: string) {
     return `<!-- Synced from ${checkoutFiles.guidesDir}/${name} in Zinc's repo (${releaseRepo}, main). Edit it there, not here. -->\n\n${linked}`;
 }
 
-function listed(texts: Array<{where: string, text: string}>) {
+function listed(texts: Array<{where: string, text: string;}>) {
     return texts.map(t => `  ${t.where}: ${t.text}`).join("\n");
 }
 
@@ -224,7 +224,7 @@ export async function syncZinc(sources: ZincSources, targets: SyncTargets) {
     }
 
     // The site doesn't show old names, so they stay out of the committed JSON
-    const strip = <T extends {oldNames: string[]}>({oldNames: _, ...rest}: T) => rest;
+    const strip = <T extends {oldNames: string[];}>({oldNames: _, ...rest}: T) => rest;
     const settings: SettingsCatalog = {
         sections: reference.sections,
         settings: [...reference.settings, ...reference.discovery].map(strip),
@@ -249,7 +249,7 @@ export async function syncZinc(sources: ZincSources, targets: SyncTargets) {
         ...schemaTexts(schema),
     ]);
     if (named.length) {
-        throw new Error(`These texts name Windows Terminal. Change them in the Zinc repo, then sync again.\n${listed(named)}`);
+        throw new Error(`These texts name Windows Terminal. Change them in the Zinc repo, then sync again. A changelog section that names an option in Windows the reader has to pick can go in \`allowedSections\` in src/lib/zinc/guard.ts instead.\n${listed(named)}`);
     }
 
     const unclosed = changelogTexts(changelog).filter(t => hasUnclosedCode(t.text));

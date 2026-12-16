@@ -6,6 +6,15 @@ import type {ActionsFile, ChangelogEntry, Notice, Setting, SettingsCatalog} from
 
 const banned = /windows\s+terminal/i;
 
+/**
+ * Changelog sections whose texts may name it, because they name an option in Windows that the reader has to pick, so
+ * the wording is Windows' and not ours. Each entry is a build's version and group, as `changelogTexts` labels them.
+ */
+export const allowedSections = new Set([
+    // The default terminal choice in Windows Settings
+    "0.1.1 Fixed",
+]);
+
 export interface GuardedText {
 
     /** Where the text came from, for the error */
@@ -69,9 +78,9 @@ export function schemaTexts(schema: unknown, where = "schema"): GuardedText[] {
         .flatMap(([key, value]) => schemaTexts(value, `${where}.${key}`));
 }
 
-/** The texts that name it, empty when all is well */
+/** The texts that name it and aren't allowed, empty when all is well */
 export function findBannedNames(texts: GuardedText[]) {
-    return texts.filter(t => banned.test(t.text));
+    return texts.filter(t => banned.test(t.text) && !allowedSections.has(t.where));
 }
 
 /**

@@ -7,7 +7,7 @@ import {mkdir, mkdtemp, readFile, rm, writeFile} from "node:fs/promises";
 import {tmpdir} from "node:os";
 import {join} from "node:path";
 import {crlf, fakeChangelog, fakeGuides, fakeReference, fakeSchema} from "./fixtures";
-import {actionTexts, changelogTexts, findBannedNames, hasUnclosedCode, noticeTexts, schemaTexts, settingsTexts} from "./guard";
+import {actionTexts, allowedSections, changelogTexts, findBannedNames, hasUnclosedCode, noticeTexts, schemaTexts, settingsTexts} from "./guard";
 import {downloadFiles} from "./release";
 import {checkoutFiles, guideFileText, outputs, readCheckout, readRelease, syncZinc, writingGuides, type ZincSources} from "./sync";
 import type {ActionsFile, ChangelogEntry, Notice, SettingsCatalog, ZincReference} from "./types";
@@ -341,6 +341,12 @@ describe("the guard", () => {
     test("checks changelog notes, groups, items and nested items", () => {
         const entry: ChangelogEntry = {version: "1", date: "2026-01-01", notes: ["Windows Terminal"], groups: [{name: "Windows Terminal", items: [{text: "Windows Terminal", children: ["Windows Terminal"]}]}]};
         expect(findBannedNames(changelogTexts([entry]))).toHaveLength(4);
+    });
+
+    test("passes any wording in an allowed changelog section, and nothing elsewhere", () => {
+        const [allowed = ""] = allowedSections;
+        const texts = [{where: allowed, text: "Once you'd picked Windows Terminal there"}, {where: "0.0.1 Fixed", text: "Once you'd picked Windows Terminal there"}];
+        expect(findBannedNames(texts).map(t => t.where)).toEqual(["0.0.1 Fixed"]);
     });
 
     test("skips the schema's ids, references and patterns", () => {
