@@ -39,20 +39,21 @@ The tagline stays *Every cell, exactly right.* It reads as a promise of care, no
 
 ## 4. Voice
 
-**Calm and precise. Zinc gets out of your way, but notices things for you.**
+Zinc is a serious tool built by someone who enjoys working on it. Both should come through.
 
-The writing guides hold the rules, so this guide doesn't repeat them:
+In the app, Zinc is calm and precise. It gets out of your way, but notices things for you. When a command fails, tell people which workspace and tab to check.
 
-- Interface text follows `writing/ux-writing.md`.
-- The README, docs, changelog, release notes, and the website follow `writing/writing.md`.
+There's more room for the person behind Zinc in the README and release notes. Explain why you gave each pane its own tabs. Thank the people who tested a preview. When the first stable release ships, it's fine to be excited about it.
 
-Both are synced from Zinc's own repository, which is where they're edited.
+The homepage gives people a reason to try Zinc. Show them what changes when they switch tabs in one pane and what stays visible in the other. Let them decide whether that would make their day easier.
+
+For examples and wording conventions, follow [the writing guide](writing/writing.md) for the website, README, docs, and releases, and [the interface guide](writing/ux-writing.md) for the app and mockups. Edit both guides in Zinc's repository. The website sync copies them here.
 
 **Ghostty lineage**
 - Say: "built on libghostty", "uses Ghostty's terminal engine", "the same core that powers Ghostty". Credit it in the About page, README and docs.
 - Never say "Ghostty for Windows", "a Ghostty port", or anything implying an official Ghostty project.
 - Never borrow Ghostty's visuals: no ghosts, its icon style or its colors.
-- In the interface, don't compare Zinc to other terminals at all (see `writing/ux-writing.md`).
+- In the interface, don't compare Zinc to other terminals at all (see [the interface guide](writing/ux-writing.md)).
 
 ## 5. The mark: Quadrant
 
