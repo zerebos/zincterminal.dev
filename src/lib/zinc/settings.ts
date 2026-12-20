@@ -95,7 +95,7 @@ export function perProfileText(table: string, settings: Setting[]) {
     if (perProfile < settings.length) {
         throw new Error(`Only some of [${table}]'s settings are per profile, so its opening line can't say whether a profile can set them. Give [${table}] its own wording in src/pages/docs/config.astro.`);
     }
-    return `A profile can set its own, under \`[profile.<id>.${table}]\`.`;
+    return `To override these settings for a single profile, use \`[profile.<id>.${table}]\`.`;
 }
 
 /** Where a setting is in the Settings window, step by step: Settings, Appearance, Font */

@@ -86,7 +86,7 @@ describe("exampleText", () => {
 
 describe("perProfileText", () => {
     test("says where a profile sets the table's settings when they're all per profile", () => {
-        expect(perProfileText("font", [setting("font.size", {profileOverridable: true}), setting("font.family", {profileOverridable: true})])).toBe("A profile can set its own, under `[profile.<id>.font]`.");
+        expect(perProfileText("font", [setting("font.size", {profileOverridable: true}), setting("font.family", {profileOverridable: true})])).toBe("To override these settings for a single profile, use `[profile.<id>.font]`.");
     });
 
     test("says nothing when none are", () => {
