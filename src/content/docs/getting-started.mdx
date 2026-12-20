@@ -1,0 +1,74 @@
+---
+title: Getting started with Zinc
+description: Set up your first workspace in Zinc and try out panes and tabs with a simple PowerShell exercise.
+lead: Say you're working on a website. You've got a dev server running in one tab, and you want to keep an eye on it while you run tests or check something in Git.
+---
+
+import {links} from "../../data/site";
+
+Let's set up a workspace for that. You won't *actually* need a website (or dev server) to follow along though.
+
+## Install Zinc
+
+Already using Zinc? Skip ahead to [Your first workspace](#your-first-workspace). We'll use the default layout with **Tabs inside panes** turned on.
+
+Download the <a href={links.download}>Windows installer</a> for most PCs or the <a href={links.downloadArm64}>ARM64 installer</a> for Windows on Arm. Run the installer and open Zinc.
+
+The first time you open Zinc, you'll see **Welcome to Zinc**. Choose **Workspaces** and **In a sidebar**. On the next page, pick **Cards** so it's easy to see where one pane ends and the next begins.
+
+Feel free to play around with the colors and font. On the last page, choose your default shell and notification preferences, then click **Get started**.
+
+## Your first workspace
+
+Press <kbd>Ctrl+Alt+T</kbd> to open the new workspace page.
+
+<Steps>
+
+1. Under **Profile**, pick **Windows PowerShell**.
+2. Under **Folder**, click **Browse** and choose a project folder. Your Documents folder works just as well.
+3. Leave the layout at one pane and enter `Website` under **Name**.
+4. Click **Open workspace**.
+
+</Steps>
+
+You should see **Website** in the sidebar and a PowerShell prompt in the folder you picked.
+
+## Something to keep an eye on
+
+In PowerShell, run this command.
+
+```powershell
+ping -t 127.0.0.1
+```
+
+That's your own PC answering once a second. We'll let it stand in for the dev server so you have something to watch.
+
+Press <kbd>Alt+Shift+Plus</kbd> to split the workspace. You should still see replies coming in on the left, with a fresh PowerShell prompt on the right.
+
+## Adding a tab
+
+Click the pane on the right and run `dir` to list the files in your folder. Now press <kbd>Ctrl+Shift+T</kbd>.
+
+See where the new tab opened?
+
+Switch back to the tab with the file listing, then over to the new one again. The replies on the left were there the whole time.
+
+Each pane has its own tabs. So when you're working on an actual website, you can leave the server running on the left and switch between Git, your tests, and whatever else you need on the right.
+
+Try switching to your original workspace in the sidebar, then click **Website** again. Both panes and all three tabs come back together.
+
+Click the pane on the left and press <kbd>Ctrl+C</kbd> to stop `ping`.
+
+## Picking up where you left off
+
+By default, Zinc remembers your layout when you quit. If you have other work running in Zinc, save this part for later. Quitting closes every window.
+
+Press <kbd>Ctrl+Shift+P</kbd>, choose **Quit Zinc**, then open Zinc again.
+
+Look for **Website** in the sidebar. The panes and tabs are back, but the directory listing and ping replies are gone. Each tab starts a fresh shell, so you'll need to start your dev server again.
+
+## Where to go next
+
+- [Move a pane or give it a window of its own](/docs#panes).
+- [Choose a different default shell](/docs#default-profile).
+- [Explore the keyboard shortcuts](/docs/keys).
