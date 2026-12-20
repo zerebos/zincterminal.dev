@@ -114,6 +114,7 @@ Choose **Select output** to see what you'll be copying. If the shell reported th
 
 | To do this | Use |
 | --- | --- |
+| Move the cursor in a command you're typing | Click where you want to edit (requires [shell integration](#shell-integration)) |
 | Select text | Drag to select, double-click a word, or triple-click a line |
 | Copy a selection | <kbd>Ctrl+C</kbd> or <kbd>Ctrl+Shift+C</kbd> |
 | Paste | <kbd>Ctrl+V</kbd>, <kbd>Ctrl+Shift+V</kbd>, or <kbd>Shift+Insert</kbd> |
@@ -248,15 +249,15 @@ If you omit `command` from a custom profile in the file, Zinc tries PowerShell 7
 
 ### Starting Zinc {#starting-zinc}
 
-To open a PowerShell 7 workspace, run this command or use it in a shortcut.
+To open a PowerShell 7 workspace, run this from the folder containing `zinc.exe`.
 
-```sh title="Any shell"
-zinc.exe --profile pwsh
+```powershell title="PowerShell"
+.\zinc.exe --profile pwsh
 ```
 
-If Zinc is already running, the workspace opens in the window you used last.
+If Zinc is already running, the workspace opens in the window you used last. For a Windows shortcut, add `--profile pwsh` after the path to `zinc.exe` in the **Target** field.
 
-You can also run a shell directly with a command like `zinc.exe nu` or by setting `ZINC_SHELL`. Either way, Zinc opens a new window and skips restoring your saved windows for that launch.
+You can also run a shell directly with a command like `.\zinc.exe nu` or by setting `ZINC_SHELL`. Either way, Zinc opens a new window and skips restoring your saved windows for that launch.
 
 | Flag | What it does |
 | --- | --- |
@@ -691,7 +692,7 @@ set "ZINC_CONFIG=%TEMP%\zinc-test-%RANDOM%.toml"
 zinc.exe
 ```
 
-This copy of Zinc uses a separate config file and doesn't save its windows. If the problem goes away, try adding settings from [your config file](#config-file) a few at a time to the test file.
+This copy of Zinc uses a separate config file and doesn't save its windows. If the problem goes away, open `Settings > About > Config file` in the test window and click **Open in editor**. Copy a few settings at a time from [your usual config file](#config-file) until the problem comes back.
 
 ### The debug log {#debug-log}
 
