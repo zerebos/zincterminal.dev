@@ -170,35 +170,45 @@ Some actions ask for a little more information right in the palette.
 
 ## Profiles and shells {#profiles}
 
-A profile is a shell with its own name, folder, font, and colors. Zinc finds the shells on your PC each time it reads your settings, and lists them after your own.
+A profile tells Zinc what to run and how to set up the terminal. You can have two PowerShell profiles, for example, each with its own starting folder and color scheme.
+
+Press <kbd>Ctrl+Shift+Space</kbd> to pick a profile from the new tab menu.
 
 ### The default profile {#default-profile}
 
-New tabs start with `default-profile`, or else the first profile in the menu. `profile-order` sets the menu's order, and dragging profiles in `Settings > Profiles` writes it for you. Both take any profile's id, yours or a found shell's, and go at the top of the file.
+Choose a default in `Settings > Profiles > Default profile`. That's the profile you get when you press <kbd>Enter</kbd> on the new workspace page.
+
+Already in a Git Bash tab? With **Tabs inside panes** on, <kbd>Ctrl+Shift+T</kbd> opens another Git Bash tab, even if your default is PowerShell.
+
+Drag profiles in `Settings > Profiles` to change their order in the menu. Zinc keeps your default when you rearrange them.
+
+In `config.toml`, put both settings before the first section and use profile IDs. Your default doesn't have to come first in the menu.
 
 ```toml title="config.toml"
 default-profile = "wsl:Ubuntu"
-profile-order = ["wsl:Ubuntu", "pwsh", "nu"]
+profile-order = ["pwsh", "wsl:Ubuntu", "cmd"]
 ```
+
+If you leave out `default-profile`, Zinc uses the first visible profile.
 
 ### Shells Zinc finds {#found-profiles}
 
-| Found | Profile id |
-|---|---|
-| WSL distros | `wsl:<distro>` |
-| PowerShell 7, Windows PowerShell, cmd | `pwsh`, `powershell`, `cmd` |
-| Git for Windows | `git-bash` |
-| MSYS2 (UCRT64) | `msys2:ucrt64` |
-| Hosts in `~/.ssh/config` | `ssh:<host>` |
-| Visual Studio developer shells, once you turn them on | `vs:<instance>:pwsh`, `vs:<instance>:cmd` |
+Zinc looks for shells each time it reads your settings. Under `Settings > Profiles > Find shells on this PC`, you can turn off sources you don't use or enable **Visual Studio developer shells** (including Build Tools).
 
-A `[profile]` section with a found profile's id changes it. `[discover]` turns a source off. The Visual Studio developer shells start off, so turn them on with `visual-studio = true` or in `Settings > Profiles > Find shells on this PC`.
+| Profile | ID |
+| --- | --- |
+| PowerShell 7 | `pwsh` |
+| Windows PowerShell | `powershell` |
+| Command Prompt | `cmd` |
+| WSL distribution | `wsl:<distro>` |
+| Git Bash | `git-bash` |
+| MSYS2 UCRT64 | `msys2:ucrt64` |
+| Host in `~/.ssh/config` | `ssh:<host>` |
+| Visual Studio developer shells | `vs:<instance>:pwsh`, `vs:<instance>:cmd` |
+
+To customize a profile Zinc found, open it in `Settings > Profiles` or use its ID in `config.toml`. Put quotes around IDs that contain a colon.
 
 ```toml title="config.toml"
-[discover]
-ssh = false                  # also wsl, powershell, cmd, git-bash, msys2
-visual-studio = true
-
 [profile."wsl:Ubuntu"]
 colors.theme = "Ubuntu"
 
@@ -206,34 +216,50 @@ colors.theme = "Ubuntu"
 hidden = true
 ```
 
-If a shell you changed goes away, Settings keeps your changes and marks the profile as one that can't open.
+Hiding a profile removes just that entry from the menu. To skip a whole group (like all your SSH hosts), change what Zinc looks for under `[discover]`.
+
+```toml title="config.toml"
+[discover]
+ssh = false
+visual-studio = true
+```
+
+If a shell goes missing, Zinc keeps your changes and marks the profile as unavailable in Settings.
 
 ### Your own profiles {#own-profiles}
 
-Each profile is a `[profile.<id>]` section, with an id you choose:
+Choose **New profile** in `Settings > Profiles`. Zinc starts you off with the command from your default profile. Give the new profile a name and change the command, starting folder, or appearance to suit it.
+
+If you have Nushell installed, here's how to give it a profile in `config.toml`.
 
 ```toml title="config.toml"
-[profile.nu]
+[profile.projects]
 name = "Nushell"
 command = "nu"
 working-directory = "~/src"
-font.size = 12               # anything in [font], [colors], [terminal], or [shaders]
+font.size = 12
 ```
 
-Menus show the name, and everything else uses the id, so you can rename a profile without breaking anything. Without a `command`, a profile runs PowerShell.
+Shortcuts use the profile ID (`projects`), so you can rename **Nushell** in the menu without breaking them.
+
+You can override settings from `[font]`, `[colors]`, `[terminal]`, and `[shaders]` for each profile.
+
+If you omit `command` from a custom profile in the file, Zinc tries PowerShell 7, Windows PowerShell, then Command Prompt.
 
 ### Starting Zinc {#starting-zinc}
 
-To start Zinc with a particular shell from a shortcut or a launcher, put the shell's command after `zinc.exe`, as in `zinc.exe nu`. Setting `ZINC_SHELL` to a command does the same. Either way, Zinc opens a window running that shell instead of reopening your saved windows.
-
-Zinc's own flags open other things. A new workspace opens in the window you used last.
+To open a PowerShell 7 workspace, run this command or use it in a shortcut.
 
 ```sh title="Any shell"
 zinc.exe --profile pwsh
 ```
 
+If Zinc is already running, the workspace opens in the window you used last.
+
+You can also run a shell directly with a command like `zinc.exe nu` or by setting `ZINC_SHELL`. Either way, Zinc opens a new window and skips restoring your saved windows for that launch.
+
 | Flag | What it does |
-|---|---|
+| --- | --- |
 | `--profile <id>` | Opens a new workspace with that profile |
 | `--folder <path>` | Opens a new workspace in that folder |
 | `--new-window` | Opens a new window |
@@ -241,22 +267,24 @@ zinc.exe --profile pwsh
 | `--settings` | Opens Settings |
 | `--reopen-workspace`, `--reopen-window` | Reopens the workspace or window you closed last |
 
-Programs can tell they're in Zinc from `TERM_PROGRAM=zinc`, and `COLORTERM=truecolor` tells them Zinc shows 24-bit color.
-
 ### Environment variables {#environment}
 
-`[environment]` sets variables for every program Zinc starts, and a profile can add its own. `%NAME%` uses a variable's current value, and an empty value removes a variable.
+Set environment variables for all profiles in `Settings > Terminal > Shell > Environment variables`. For a single profile, open its settings under `Settings > Profiles`.
+
+In `config.toml`, use `%NAME%` for a variable's current value. That way you can add a folder to `PATH` without losing the others.
 
 ```toml title="config.toml"
 [environment]
-PATH = '%PATH%;C:\tools'     # single quotes, so \t stays as typed
-NO_COLOR = ""
+PATH = '%PATH%;C:\tools'  # Single quotes keep TOML from treating \t as a tab.
+NO_COLOR = ""             # An empty value removes the variable.
 
 [profile.pwsh.environment]
 POWERSHELL_TELEMETRY_OPTOUT = "1"
 ```
 
-WSL passes on only the variables that `WSLENV` names, so add yours to `WSLENV` to use them in Linux.
+To pass a variable to WSL, add its name to `WSLENV`.
+
+Zinc sets `TERM_PROGRAM=zinc` so programs can identify it and `COLORTERM=truecolor` to indicate 24-bit color support.
 
 ## Shell integration
 
