@@ -351,48 +351,43 @@ Shells like fish and Nushell can still send their own marks.
 
 ## Configuration
 
-Change settings in the Settings window or in `config.toml`. They're the same settings, so a change in one shows in the other and applies straight away, in every open window.
+Press <kbd>Ctrl+,</kbd> to open Settings, or edit `config.toml` directly. You can mix and match, too. Zinc saves changes you make in Settings to the same file and leaves your comments in place.
+
+Most changes take effect right away. A few, like moving workspaces from the sidebar to the top, only apply to new windows.
 
 ### The Settings window {#settings-window}
 
-Open it with <kbd>Ctrl+,</kbd>, from the command palette, or from the tray icon. Each change is saved as you make it, and each setting shows its key in the file.
+Press <kbd>Ctrl+F</kbd> to search by setting, config key, or profile name. If you have an Ubuntu profile, try `font size ubuntu` to go straight to its font size.
 
-- **Find a setting** (<kbd>Ctrl+F</kbd>) searches settings, keys, and profiles, so "font size ubuntu" finds the font size in your Ubuntu profile.
-- **The preview** at the top of Appearance and each profile's page shows your font, colors, and padding as you change them.
-- **The reset arrow** beside a changed setting puts it back to its default. On a profile's page, it goes back to what the profile inherits.
-- **Undo changes**, at the bottom, puts the file back as it was when you opened the window.
+The preview at the top of **Appearance** and each profile's page shows how your font, colors, and padding look together.
+
+Use the reset arrow beside a setting to go back to its default. Reset a profile's font size, for example, and it'll follow the size you choose in **Appearance** again.
+
+<Note title="Undo applies to the whole file">
+The **Undo** button at the bottom of Settings restores `config.toml` to the way it was when you opened Settings. That can undo changes you made in your text editor, too.
+</Note>
 
 ### The config file {#config-file}
 
-Your settings live in `%APPDATA%\Zinc\config.toml`. It's [TOML](https://toml.io), which groups settings into sections and allows `#` comments. Changes apply when you save.
+Open `Settings > About > Config file` and click **Open in editor**. By default, the file is at `%APPDATA%\Zinc\config.toml`.
+
+Zinc uses [TOML](https://toml.io). The [config reference](/docs/config) lists the keys you can use. Here's how to set the font size for all your terminals and give Ubuntu a larger font.
 
 ```toml title="config.toml"
-default-profile = "wsl:Fedora"
-
 [font]
-family = "JetBrainsMono NF"
-size = 11                    # points
+size = 12
 
-[colors]
-theme = "Dracula"            # a bundled scheme, or one of yours
-background = "#181818"       # single colors override the scheme
-
-[window]
-workspace-tabs = "left"
-
-[profile."wsl:Fedora"]
-name = "Fedora"
-command = 'wsl.exe -d Fedora --cd ~'
-colors.theme = "0x96f"
+[profile."wsl:Ubuntu"]
+font.size = 14
 ```
 
-<Note title="A mistake doesn't stop the rest">
-Zinc shows a bar with the file and line of anything it can't read, and applies everything else. If the file isn't valid TOML at all, Zinc keeps the settings it had. Until you fix it, the Settings window doesn't save. Single-quoted strings are literal, so Windows paths need no escaping: `'C:\msys64\ucrt64.ico'`.
-</Note>
+If you already have a `[font]` section, edit it instead of adding a second one. Use single quotes for Windows paths like `'C:\tools'` so TOML treats the backslashes literally.
 
-Files you `include` and your own color schemes reload when you save them too. To read everything again yourself, run **Reload config** from the command palette.
+Zinc reloads your config when you save it. It also watches files you `include` and your custom color schemes. To reload everything yourself, press <kbd>Ctrl+Shift+P</kbd> and choose **Reload config**.
 
-Your editor can complete keys and catch mistakes as you type, from the file's JSON Schema. Make sure the first line of `config.toml` looks like this, and editors that read schema lines (such as VS Code with Even Better TOML) pick it up:
+If Zinc doesn't recognize a setting, it points you to the file and line and applies the rest. If the TOML itself is invalid, Zinc keeps your previous settings. Fix the error and save the file before making changes in Settings.
+
+New config files start with this line so editors like VS Code with Even Better TOML can suggest keys and flag mistakes as you type. If yours is missing it, add it at the very top.
 
 ```toml title="config.toml"
 #:schema https://zincterminal.dev/schema/config.json
@@ -400,48 +395,62 @@ Your editor can complete keys and catch mistakes as you type, from the file's JS
 
 ### Color schemes
 
-[Lit Cell and Lit Cell Light](/lit-cell) come with Zinc, along with about 1,200 schemes from iTerm2-Color-Schemes. Browse them in `Settings > Appearance > Color scheme`, where each one shows in its own colors and a click tries it in the preview. Your own go in `%APPDATA%\Zinc\themes\`, one file per scheme in Ghostty's theme format.
+Open `Settings > Appearance > Colors > Color scheme` to browse [Lit Cell and Lit Cell Light](/lit-cell) and about 1,200 schemes from iTerm2-Color-Schemes. Click a scheme to preview it, then click **Use** to keep it.
 
-To change a scheme's colors, use the pencil on its card. Editing a bundled scheme changes a copy in your `themes` folder, and **Restore the original** goes back to Zinc's.
+Like a scheme but wish the background were a little darker? Click the pencil on its card. For a bundled scheme, Zinc saves your edits to a copy. Choose **Restore the original** to go back.
 
-To follow Windows' light and dark mode, give a pair:
+You can also override individual colors in `config.toml` without editing the scheme.
+
+```toml title="config.toml"
+[colors]
+theme = "Dracula"
+background = "#181818"
+```
+
+Turn on **Follow light and dark mode** to pick a pair of schemes. Zinc uses the mode you chose in `Settings > Appearance > Window > Light or dark`. Choose **Same as Windows** to follow your system settings.
+
+To use a pair in `config.toml`, replace the `theme` line. Remove any `background` override if you want each scheme's own background.
 
 ```toml title="config.toml"
 [colors]
 theme = "light:Lit Cell Light,dark:Lit Cell"
 ```
 
-Neovim and other programs that support mode 2031 hear about each switch, so they can change their own colors too.
+Programs that support mode 2031, like Neovim, can follow along when Zinc switches modes.
+
+To add your own schemes, save each one as a separate file in Ghostty's theme format in the `themes` folder next to `config.toml`.
 
 ### Shaders
 
-Shaders are effects drawn over the terminal. Zinc runs GLSL shaders in Shadertoy's form, such as those written for Ghostty, and comes with six, which you use by name:
+Shaders add visual effects to the terminal. Open `Settings > Appearance > Shaders` and choose **Edit shaders**. Click a shader to preview it, then click **Add** to keep it.
+
+| Shader | Effect | Animated |
+| --- | --- | --- |
+| `scanlines` | Soft dark lines and a light vignette | |
+| `crt` | Curved glass and a faint flicker, like an old monitor | <Yes /> |
+| `glow` | A soft glow around bright text | |
+| `phosphor` | A monochrome display in Lit Cell green | |
+| `cursor-glow` | A halo around the cursor | |
+| `cursor-trail` | A streak behind the cursor when it moves | <Yes /> |
+
+You can combine shaders, too. Zinc runs them in the order you list them.
 
 ```toml title="config.toml"
 [shaders]
-files = ["crt", "cursor-trail"]    # run in this order
+files = ["crt", "cursor-trail"]
 ```
 
-| Shader | What it draws | Animated |
-|---|---|---|
-| `scanlines` | Soft dark lines and a light vignette | |
-| `crt` | An old monitor, with curved glass and a faint flicker | <Yes /> |
-| `glow` | A soft light around bright text | |
-| `phosphor` | A one-color screen in Lit Cell's green | |
-| `cursor-glow` | A halo around the cursor | |
-| `cursor-trail` | A streak behind the cursor when it jumps | <Yes /> |
+Zinc supports GLSL shaders written in Shadertoy's format, including shaders made for Ghostty. Choose **Add a file** or **Add a folder** from the shader library's dropdown to browse your own collection.
 
-**Edit shaders**, in `Settings > Appearance > Shaders`, lists these and your own, and a click tries one in the preview. From the dropdown, **Add a file…** and **Add a folder…** can bring in shaders from anywhere.
-
-Shaders in a `shaders` folder next to `config.toml` need no adding, and you use them by name, like Zinc's. To change one of Zinc's, save a copy there under the same name, like `crt.glsl`. The copy takes the place of Zinc's version, and its settings are at the top of the file.
-
-A shader that doesn't compile is left out, and a notice says which line is wrong.
+Zinc finds shaders in the `shaders` folder next to `config.toml` automatically. A file there named `crt.glsl` takes the place of the bundled `crt` shader. If a shader doesn't compile, Zinc skips it and tells you which line caused the problem.
 
 ### Backing up your settings {#backup}
 
-**Export settings**, in `Settings > About`, saves your settings, color schemes, shaders, and open windows in one zip file. **Import settings** puts them in place on another PC, and first saves the settings it replaces in a `backups` folder next to `config.toml`.
+Choose **Export settings** in `Settings > About > Settings backup` to save your settings, color schemes, shaders, and window layouts in a ZIP file.
 
-Files from outside Zinc's folder, such as a file you `include` from somewhere else, aren't in the zip. The export lists them, so you can copy them yourself.
+If you use files outside your settings folder, like a shared config you `include`, Zinc lists them after the export. Copy those files separately.
+
+On the other PC, choose **Import settings** on the same page. Zinc saves a copy of your current settings in the `backups` folder next to `config.toml` before replacing them. If the backup includes a window layout and **Reopen windows** is on, Zinc restores the layout the next time it starts.
 
 ## Zinc in Windows {#windows}
 
