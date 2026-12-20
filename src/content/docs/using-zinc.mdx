@@ -88,24 +88,6 @@ To start with a new window each time, choose **Start fresh** in `Settings > Layo
 
 ## In the terminal {#terminal}
 
-### Keys worth knowing {#keys}
-
-| Action | Shortcut |
-| --- | --- |
-| Open the command palette | <kbd>Ctrl+Shift+P</kbd> |
-| Find a tab in this window | <kbd>Ctrl+Shift+O</kbd> |
-| Search the current pane | <kbd>Ctrl+Shift+F</kbd> |
-| Open Settings | <kbd>Ctrl+,</kbd> |
-| Show or hide the quick terminal from anywhere in Windows | <kbd>{"Win+`"}</kbd> |
-| Open a tab in the current pane | <kbd>Ctrl+Shift+T</kbd> |
-| Open a workspace | <kbd>Ctrl+Alt+T</kbd> |
-| Split right or down | <kbd>Alt+Shift+Plus</kbd> or <kbd>Alt+Shift+Minus</kbd> |
-| Jump to the previous or next prompt | <kbd>Ctrl+Shift+↑</kbd> or <kbd>Ctrl+Shift+↓</kbd> |
-
-Jumping between prompts requires [shell integration](#shell-integration). Without it, the same shortcuts scroll one line at a time.
-
-See <a href={links.keys}>Keys and actions</a> for the full list. Change shortcuts in `Settings > Keyboard` or under `[keys]` in `config.toml`.
-
 ### Mouse and clipboard {#mouse}
 
 With [shell integration](#shell-integration), you can right-click anywhere in a command's output and choose **Copy output**. Even if a build filled several screens, you don't have to scroll back up to find where it started.
@@ -168,6 +150,77 @@ Some actions ask for a little more information right in the palette.
 - **New tab running** opens a tab with the same shell and runs a command (like `npm test`). If Zinc knows your current folder, the new tab starts there too.
 - **New tab in folder** opens a tab in the folder you enter. You can use `~/src` or a path relative to your current folder.
 - **Workspace icon** and **Workspace folder** let you change either one without leaving the terminal.
+
+## Keyboard shortcuts
+
+### Common shortcuts {#keys}
+
+| Action | Shortcut |
+| --- | --- |
+| Open the command palette | <kbd>Ctrl+Shift+P</kbd> |
+| Find a tab in this window | <kbd>Ctrl+Shift+O</kbd> |
+| Search the current pane | <kbd>Ctrl+Shift+F</kbd> |
+| Open Settings | <kbd>Ctrl+,</kbd> |
+| Show or hide the quick terminal from anywhere in Windows | <kbd>{"Win+`"}</kbd> |
+| Open a tab in the current pane | <kbd>Ctrl+Shift+T</kbd> |
+| Open a workspace | <kbd>Ctrl+Alt+T</kbd> |
+| Split right or down | <kbd>Alt+Shift+Plus</kbd> or <kbd>Alt+Shift+Minus</kbd> |
+| Jump to the previous or next prompt | <kbd>Ctrl+Shift+↑</kbd> or <kbd>Ctrl+Shift+↓</kbd> |
+
+Jumping between prompts requires [shell integration](#shell-integration). Without it, the same shortcuts scroll one line at a time.
+
+See <a href={links.keys}>Keys and actions</a> for the full list of defaults. You can also look up a shortcut there by clicking **Press keys** and pressing it.
+
+### Customizing shortcuts
+
+Say you'd rather close a tab with <kbd>Ctrl+W</kbd> than <kbd>Ctrl+Shift+W</kbd>.
+
+In `Settings > Keyboard`, search for **Close tab**. Click **+** beside it, press <kbd>Ctrl+W</kbd>, then click **Add**. If another action already uses that shortcut, Zinc tells you which one and offers to **Replace** it.
+
+Both shortcuts now close a tab. To keep just the new one, click <kbd>Ctrl+Shift+W</kbd> to remove it. The reset arrow beside **Close tab** brings back the defaults.
+
+Here's the same change in [`config.toml`](#config-file).
+
+```toml title="config.toml"
+[keys]
+"ctrl+shift+w" = "none"
+"ctrl+w" = "close-tab"
+```
+
+Use `"none"` to remove a default shortcut. For a new shortcut, put the [action name](/docs/keys#close-tab) on the right.
+
+Some actions take an argument, too. For example, you can tell Zinc which direction to split or which profile to open in a new tab.
+
+```toml title="config.toml"
+"alt+shift+plus" = "split down"
+"ctrl+shift+1" = "new-tab wsl:Fedora"
+```
+
+You can also run actions from the [command palette](#palette) or use [`zn action`](#zn) in a script.
+
+### Key sequences
+
+You can also assign a sequence of keys to an action. This is particularly handy if you're running out of shortcuts (or you're used to something like tmux).
+
+Add this line under `[keys]` in `config.toml`. You can see and remove sequences in Settings, but you'll need the file to add one.
+
+```toml title="config.toml"
+"ctrl+a > c" = "new-tab"
+```
+
+Press <kbd>Ctrl+A</kbd>, release it, then press <kbd>C</kbd> to open a tab. After <kbd>Ctrl+A</kbd>, a hint at the bottom of the pane shows which keys you can press next.
+
+Press <kbd>Esc</kbd> to cancel. A key that doesn't match also cancels the sequence without sending anything to the shell.
+
+<Note title="What happens to Ctrl+A?">
+Zinc reserves the first shortcut in a sequence. Press <kbd>Ctrl+A</kbd> twice to send it to your shell. If it already had an action of its own, Zinc warns you that the action will no longer run.
+</Note>
+
+### Key names and modifiers
+
+Use `+` for keys you press together and `>` for keys you press one after another. To bind the <kbd>+</kbd> key itself, use `plus` (as in `alt+shift+plus`). See the [full list of key names and modifiers](/docs/keys#key-names).
+
+If you assign a shortcut twice or use a key or action Zinc doesn't recognize, Zinc shows you the line to fix and applies the rest.
 
 ## Profiles and shells {#profiles}
 

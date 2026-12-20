@@ -1,13 +1,11 @@
 ---
 // Every action and its default keys, generated from Zinc's action list
-import CodeBlock, {type CodeLine} from "../../components/site/CodeBlock.astro";
 import KeysFilter from "../../components/reading/KeysFilter.svelte";
-import Note from "../../components/prose/Note.astro";
 import ReadingLayout from "../../layouts/ReadingLayout.astro";
 import type {TocEntry} from "../../components/reading/toc";
 import actionsFile from "../../data/generated/zinc-actions.json";
-import {release} from "../../data/site";
-import {actionGroups, keyNameRuns, parseKeys} from "../../lib/zinc/keys";
+import {links, release} from "../../data/site";
+import {actionGroups, keyNameRuns} from "../../lib/zinc/keys";
 import type {ActionsFile} from "../../lib/zinc/types";
 
 const file = actionsFile as ActionsFile;
@@ -15,35 +13,6 @@ const {keys: syntax} = file;
 const groups = actionGroups(file);
 const total = file.actions.length;
 const nameRuns = keyNameRuns(syntax.names);
-const sequence = (first: string, then: string) => `${first} ${syntax.sequenceSeparator} ${then}`;
-
-// The `[keys]` example, as keys, actions and comments. The build stops if Zinc stops accepting one of them.
-const example: Array<[keys: string, action: string, comment?: string]> = [
-    ["ctrl+shift+w", syntax.unbind, "free a default"],
-    ["ctrl+w", "close-tab"],
-    ["alt+shift+plus", "split down"],
-    ["ctrl+shift+1", "new-tab wsl:Fedora", "a profile by id"],
-    [sequence("ctrl+a", "c"), "new-tab", "a sequence, like a tmux prefix"],
-];
-for (const [keys, action] of example) {
-    parseKeys(keys, syntax);
-    const name = action.split(" ")[0];
-    if (action !== syntax.unbind && !file.actions.some(a => a.name === name)) throw new Error(`The [keys] example on /docs/keys binds "${action}", which isn't an action. Change the example.`);
-}
-
-// Comments line up two spaces after the longest commented line
-const written = (keys: string, action: string) => `"${keys}" = "${action}"`;
-const commentAt = Math.max(...example.filter(e => e[2]).map(([keys, action]) => written(keys, action).length)) + 2;
-const exampleLines: CodeLine[] = [
-    [["t", "[keys]"]],
-    ...example.map(([keys, action, comment]): CodeLine => [
-        ["k", `"${keys}"`],
-        " = ",
-        ["s", `"${action}"`],
-        ...(comment ? [" ".repeat(commentAt - written(keys, action).length), ["c", `# ${comment}`]] satisfies CodeLine : []),
-    ]),
-];
-const exampleText = ["[keys]", ...example.map(([keys, action]) => written(keys, action))].join("\n");
 
 const toc: TocEntry[] = groups.map(group => ({
     label: group.title,
@@ -54,7 +23,7 @@ const toc: TocEntry[] = groups.map(group => ({
 
 <ReadingLayout
     title="Zinc keys and actions"
-    description="Every action in Zinc and the keys it starts with, and how to bind them in config.toml."
+    description="Look up default keyboard shortcuts in Zinc and customize them in Settings or config.toml."
     current="docs"
     kicker="Docs"
     heading="Keys and actions"
@@ -62,13 +31,15 @@ const toc: TocEntry[] = groups.map(group => ({
     docs="keys"
 >
     <Fragment slot="intro">
-        <p class="lead">Every action Zinc has, and the keys it starts with. Change any of them in <span class="ui">Settings<span class="sep">›</span>Keyboard</span> or in <code>[keys]</code>, run them from the command palette, or from a script with <code>zn action</code>.</p>
-        <p class="meta"><span>For <code>{release.version}</code></span><span>{total} actions, from the same list the Settings window uses</span></p>
-        <CodeBlock name="config.toml" lines={exampleLines} copy={exampleText} copyLabel="Copy" />
-        <p class="keys-note">Keys are modifiers ({syntax.modifiers.map((m, i) => <>{i > 0 && ", "}<code>{m}</code></>)}) plus <a href="#key-names">one key</a>. <code>"{syntax.unbind}"</code> takes a default away. An action with an argument takes it after a space: <code>"split down"</code>. A key bound twice, an unknown key, or an unknown action shows in a bar with its line in the file, and the rest still applies.</p>
-        <p class="keys-note">Join keys with <code>{syntax.sequenceSeparator}</code> to press them one after another, like a tmux prefix: <code>"{sequence("ctrl+a", "c")}" = "new-tab"</code>. The first key then only starts sequences and doesn't reach the shell. Press it twice to send it to the shell anyway.</p>
-        <p class="keys-note">While a sequence waits, a hint at the bottom of the pane lists what can come next. <kbd>Esc</kbd>, or a key that no sequence continues, cancels it without typing anything. If the first key also had an action of its own, it loses that action, and Zinc says so in the bar.</p>
+        <p class="lead">Search for an action to find its default shortcut, or click <strong>Press keys</strong> and press a shortcut to see what it does.</p>
+        <p>See the User Guide to <a href={`${links.docs}#customizing-shortcuts`}>change a shortcut</a> or <a href={`${links.docs}#key-sequences`}>set up a key sequence</a>.</p>
+        <p class="meta"><span>For <code>{release.version}</code></span><span>{total} actions</span></p>
     </Fragment>
+    <section aria-labelledby="key-names">
+        <h2 id="key-names">Key names and modifiers<a class="anchor" href="#key-names" aria-label="Link to Key names and modifiers"></a></h2>
+        <p><strong>Modifiers</strong> {syntax.modifiers.map((m, i) => <>{i > 0 && ", "}<code>{m}</code></>)}</p>
+        <p><strong>Keys</strong> {nameRuns.map((run, i) => <>{i > 0 && ", "}<code>{run.first}</code>{run.last && <>–<code>{run.last}</code></>}{run.aliases.length > 0 && <> (or {run.aliases.map((alias, j) => <>{j > 0 && " or "}<code>{alias}</code></>)})</>}</>)}.</p>
+    </section>
     <KeysFilter client:load total={total} syntax={syntax} />
     {groups.map(group => (
         <section class="kgroup" aria-labelledby={`h-${group.id}`}>
@@ -102,23 +73,22 @@ const toc: TocEntry[] = groups.map(group => ({
             </div>
         </section>
     ))}
-    <Note title="Key names" id="key-names">
-        A key is one of these, after any modifiers: {nameRuns.map((run, i) => <>{i > 0 && ", "}<code>{run.first}</code>{run.last && <>–<code>{run.last}</code></>}{run.aliases.length > 0 && <> (or {run.aliases.map((alias, j) => <>{j > 0 && " or "}<code>{alias}</code></>)})</>}</>)}.
-    </Note>
 </ReadingLayout>
 
 <style>
-    /* Element and class together, to outrank prose.css without naming the layout's elements, which this page's scope can't match */
-    /* Lands below the header and the sticky filter */
-    h2[id],
-    :global(#key-names) {
+    /* Leave room for the header and sticky filter. */
+    h2[id] {
         scroll-margin-top: 136px;
     }
 
-    p.keys-note {
-        font-size: 14px;
-        line-height: 22px;
-        color: var(--ink-muted);
+    /* Key names sit above the filter, so only the site header sticks here. */
+    h2#key-names {
+        margin-top: 32px;
+        padding-top: 0;
+        border: 0;
+        font-size: 19px;
+        line-height: 28px;
+        scroll-margin-top: 88px;
     }
 
     .acts {
