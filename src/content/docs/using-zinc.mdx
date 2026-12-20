@@ -598,56 +598,105 @@ With the [debug log](#debug-log) on, Zinc logs which `zn` commands you run but l
 
 ### What you need {#requirements}
 
-You need Windows 10 version 2004 or later, or Windows 11, on an x64 or ARM64 PC. The ARM64 build is new and has had less testing than x64.
+Zinc runs on Windows 11 and Windows 10 version 2004 (build 19041) or later. The ARM64 build has had less testing than x64.
+
+Screen readers can read tabs, menus, and Settings, but they can't read terminal output yet.
 
 ### Install
 
-<Steps>
+Choose the installer for automatic updates or the portable ZIP to run Zinc without installing it.
 
-1. Download <a href={links.download}><code>Zinc-win-Setup.exe</code></a>, the latest build. On an ARM64 PC, download <a href={links.downloadArm64}><code>Zinc-win-arm64-Setup.exe</code></a> instead.
-2. Run the installer. It installs Zinc for your user only, so it doesn't ask for administrator rights.
-3. If Windows SmartScreen stops it, choose **More info**, then **Run anyway**.
+| Your PC | Installer | Portable ZIP |
+| --- | --- | --- |
+| x64 (most PCs) | <a href={links.download}>x64 installer</a> | <a href={links.downloadPortable}>x64 ZIP</a> |
+| ARM64 (Windows on Arm) | <a href={links.downloadArm64}>ARM64 installer</a> | <a href={links.downloadArm64Portable}>ARM64 ZIP</a> |
 
-</Steps>
+**Installer.** Run the installer to set up Zinc for your Windows account. You don't need administrator rights.
 
-<Warning title="Zinc isn't signed yet">
-That's why SmartScreen asks. Signing is coming, and once signed builds have earned SmartScreen's trust, it stops asking.
-</Warning>
+**Portable ZIP.** Right-click the ZIP, choose **Extract All**, then open `zinc.exe` in the extracted folder. Keep the other files alongside it.
 
-Rather not install? <a href={links.downloadPortable}><code>Zinc-win-Portable.zip</code></a> holds the same build in a folder you can run from anywhere. On an ARM64 PC, use <a href={links.downloadArm64Portable}><code>Zinc-win-arm64-Portable.zip</code></a> instead.
-
-### Updates
-
-Installed copies check for a new build once a day and update themselves. You'll find the version you have, and the option to check now, in `Settings > About > Updates`. What changed is in the [changelog](/changelog).
+<Note title="Zinc isn't signed yet">
+You may see "Windows protected your PC" the first time you run Zinc.
+</Note>
 
 ### First launch
 
-The first time Zinc starts, a welcome page asks how you like to work and saves your answers to your settings. Reopen it any time with **Welcome…** in the command palette (<kbd>Ctrl+Shift+P</kbd>). It changes only what you change there.
+The first time you open Zinc, you'll get a few choices.
 
-- **Layout.** Simple puts tabs along the top, with one terminal each. Workspaces go in a sidebar or along the top, and each has its own tabs and splits.
-- **Panes.** Compact panes sit edge to edge, and cards each get a header and a gap around them.
-- **Color scheme and font.** Both show in a preview. Pick one scheme, or a pair that follows Windows' light and dark mode.
-- **Default shell.** Zinc lists the shells it found on your PC.
-- **Notifications.** Choose whether a long command that finishes in the background shows a Windows notification.
+- **Layout.** Choose **Simple** for tabs along the top with one terminal each, or **Workspaces** to [keep several panes and tabs together](#workspaces-panes-and-tabs).
+- **Panes.** **Compact** puts panes edge to edge. **Cards** gives each pane a header and a little space around it.
+- **Colors and font.** Preview your font with a single color scheme or pick a [light and dark pair](#color-schemes).
+- **Default shell.** Pick one of the [shells Zinc found](#found-profiles) on your PC.
+- **Notifications.** Choose whether a long command that finishes in the background flashes the taskbar button or shows a Windows notification.
+
+You can also choose **Use the defaults** and come back later. Press <kbd>Ctrl+Shift+P</kbd> and choose **Welcome** to go through it again. Zinc keeps any settings you leave alone.
+
+### Updates
+
+Installed copies of Zinc check for updates shortly after startup and once a day after that. Updates download in the background. When one is ready, choose **Restart Zinc** or **Install when I quit**.
+
+Closing the last window can leave Zinc running in the [system tray](#tray). If you're ready to install the update, right-click the tray icon and choose **Quit Zinc**.
+
+To check for an update yourself, go to `Settings > About > Updates` and click **Check for updates**. You can turn off automatic checks there, too.
+
+**Using the portable ZIP?** Download the [latest ZIP](#install) and extract it to a new folder. Portable copies don't update themselves.
+
+See the [changelog](/changelog) for what's new in each release.
 
 ## Troubleshooting
 
-When something goes wrong, start here. The debug log is what to send with a report.
+### Not starting or crashing
 
-### The debug log {#debug-log}
+If you're using the [portable ZIP](#install), right-click it and choose **Extract All**. Running `zinc.exe` from inside the ZIP or moving it to your desktop on its own leaves behind files Zinc needs.
 
-Turn on **Debug log** in `Settings > About`, make the problem happen, then click **Copy log** and paste it into your <a href={links.zincIssues}>bug report</a>. The copy starts with your versions of Zinc and Windows.
+After a crash, check `%APPDATA%\Zinc\crash.log`. Zinc writes to it even when the debug log is off.
 
-The log is in `%APPDATA%\Zinc\logs\zinc.log`. To log from the moment Zinc starts, before it reads your settings, set `ZINC_LOG` to the path of a file.
+If you can't get to Settings to turn on the [debug log](#debug-log), open the folder containing `zinc.exe` in File Explorer. Type `cmd` in the address bar and press <kbd>Enter</kbd>. Then run these commands to log startup.
 
-If Zinc closes on its own, attach `%APPDATA%\Zinc\crash.log` too. Zinc writes it on every crash, even while the debug log is off.
+```bat
+set "ZINC_LOG=%TEMP%\zinc-startup.log"
+zinc.exe
+```
+
+You can open `%TEMP%\zinc-startup.log` in Notepad.
+
+### Shells and folders
+
+- **My shell isn't listed.** Check `Settings > Profiles > Find shells on this PC`. Visual Studio developer shells are off by default. If Zinc [doesn't look for your shell](#found-profiles), you can [add a profile](#own-profiles) for it.
+- **A new tab ignores the folder I just switched to.** New tabs always use the workspace folder if you've set one. Right-click the workspace and choose **Workspace folder** > **Clear folder** to let new tabs [follow your current folder](#where-new-tabs-and-splits-open).
+- **I don't see marks next to my commands.** Check [which shells send marks](#shell-integration) and [what can interfere with them](#not-yet).
 
 ### Drawing problems {#drawing}
 
-If a terminal draws wrong or stops drawing, turn off **Low-latency drawing** in `Settings > Terminal`. For broken graphics drivers, some virtual machines, and remote desktop glitches, turn on **Software rendering**, which draws with the processor instead of the graphics card. Both apply to terminals you open afterwards. If switching tabs flashes, turn off **Free memory of hidden tabs** in the same place.
+If you see boxes in place of icons in your prompt, add a font that includes those icons to `Settings > Appearance > Font > Fallback fonts`.
 
-**Run benchmark**, in `Settings > About`, measures how Zinc draws on your PC. Its results are worth adding to a report about drawing.
+For other drawing problems, try one of these settings under `Settings > Terminal > Troubleshooting`.
 
-### Trying other settings {#zinc-config}
+| What you see | What to try |
+| --- | --- |
+| The terminal stops updating or draws over old text | Turn off **Low-latency drawing** and open a new tab. |
+| A tab flashes when you switch back to it | Turn off **Free memory of hidden tabs**. Hidden tabs will keep their graphics memory. This setting only applies with **Low-latency drawing** on. |
+| Graphics glitches in a virtual machine or over Remote Desktop | Turn on **Software rendering** and open a new tab. Drawing with the CPU can be slower. |
 
-To check whether your settings cause a problem, start Zinc with a clean config. Set `ZINC_CONFIG` to the path of another config file, and Zinc reads that file instead of yours. A Zinc started this way runs on its own, beside any other Zinc, and doesn't save its windows.
+### High memory usage
+
+Under `Settings > About > Troubleshooting`, **Memory** shows how much memory Zinc itself uses and how much the programs running in your terminals use. If memory usage keeps climbing, click **Measure again** and then **Copy details** to include the latest reading in a bug report.
+
+### Trying the default settings {#zinc-config}
+
+You can test the defaults without moving your config file or closing any of your terminals. In File Explorer, open the folder containing `zinc.exe`, type `cmd` in the address bar, and press <kbd>Enter</kbd>.
+
+```bat
+set "ZINC_CONFIG=%TEMP%\zinc-test-%RANDOM%.toml"
+zinc.exe
+```
+
+This copy of Zinc uses a separate config file and doesn't save its windows. If the problem goes away, try adding settings from [your config file](#config-file) a few at a time to the test file.
+
+### The debug log {#debug-log}
+
+Turn on **Debug log** in `Settings > About > Troubleshooting`, reproduce the problem, then click **Copy log**. The copy includes your Zinc and Windows versions. You can turn logging off again once you're done.
+
+The log is in `%APPDATA%\Zinc\logs\zinc.log` unless you set `ZINC_LOG` to a different path.
+
+Before you <a href={links.zincIssues}>open an issue on GitHub</a>, check the log for anything you'd rather keep private. Include what you did and what happened. For drawing problems, the results from **Run benchmark** in `Settings > About` help too.
