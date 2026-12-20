@@ -288,39 +288,49 @@ Zinc sets `TERM_PROGRAM=zinc` so programs can identify it and `COLORTERM=truecol
 
 ## Shell integration
 
-Shells can mark where each prompt, command, and output starts, and how each command ended. Zinc uses the marks to:
+Say a build fails and you run a few more commands to figure out why. You can still right-click the build output and choose **Copy output**. You get the build log without the commands you ran afterwards.
 
-- Jump between prompts with <kbd>Ctrl+Shift+↑</kbd> and <kbd>Ctrl+Shift+↓</kbd>.
-- Copy or select a command's output, from the command palette or the right-click menu.
-- Show a red bar beside a failed command, and a mark on the scrollbar at each prompt.
-- Mark a tab when a long command finishes out of view, in green when it succeeded or red when it failed.
-- Ask before closing a tab while a command is still running in it.
-- [Reopen tabs](#reopening) in the folder they were in.
+Your shell tells Zinc where each prompt starts, which command you ran, and where its output begins. Most shells also report the current folder and an exit code when a command finishes.
+
+### Command marks
+
+By default, Zinc marks each prompt on the scrollbar and draws a red bar beside the output of failed commands. Use <kbd>Ctrl+Shift+↑</kbd> and <kbd>Ctrl+Shift+↓</kbd> to move between prompts.
+
+If you only want to hide the marks, choose **None** in `Settings > Terminal > Shell > Command marks`. You can still jump between prompts and copy command output.
+
+Zinc also uses shell integration to warn you before closing a tab with a running command and to [reopen tabs in the right folder](#reopening). When a long command finishes in a background tab, a green dot means it succeeded and a red one means it failed.
 
 ### Which shells
 
-Most shells need nothing from you. Your startup files run as usual, and Zinc's script runs after them without changing anything you see.
+For most shells, there's nothing to set up. Zinc loads a small script when it starts the shell. Some shells already send the information Zinc needs.
 
-| Shell | Set up | Exit codes |
-|---|---|---|
+| Shell | Integration | Exit codes |
+| --- | --- | --- |
 | PowerShell 7 and Windows PowerShell | Automatic | <Yes /> |
-| bash, in WSL, Git Bash, and MSYS2 | Automatic | <Yes /> |
+| Bash in WSL, Git Bash, and MSYS2 | Automatic | <Yes /> |
 | zsh | Automatic | <Yes /> |
-| elvish, OSH | Automatic | <Yes /> |
-| cmd | Automatic | <Partly>With Clink</Partly> |
-| fish, nushell | Built into the shell | <Yes /> |
+| Elvish on Windows | Automatic | <Yes /> |
+| OSH (Oils) in WSL | Automatic | <Yes /> |
+| Command Prompt (`cmd`) | Automatic | <Partly>With Clink</Partly> |
+| fish 4 and Nushell | Built into the shell | <Yes /> |
 
-<Note title="Your prompt already sends marks?">
-Then Zinc leaves them to it, whether that's powerlevel10k's own integration or one you wrote, and adds only what's missing.
+In Command Prompt, you can jump between prompts and copy output without Clink. You won't see a red bar when a command fails, though. With Clink installed, Zinc gets exit codes too, even if you use a prompt theme like Oh My Posh or Starship.
+
+<Note title="Already using shell integration?">
+If your prompt already sends command marks (like Powerlevel10k), Zinc uses those and fills in what's missing. You don't need to disable your existing integration.
 </Note>
 
-cmd can't say when a command starts or how it ended, so Zinc marks the start itself when you press <kbd>Enter</kbd>. Jumping and copying output work, but a failed command gets no red bar. With Clink installed, Zinc adds a script for Clink that sends exit codes too, and the script works alongside prompt themes like oh-my-posh and starship.
+You can also start one shell inside another. If you run `wsl` from PowerShell, for example, Zinc tracks commands inside WSL. When you return to PowerShell, the exit code from WSL tells Zinc whether to mark `wsl` as failed.
 
-A shell you start from another, like fish from zsh or `wsl` from PowerShell, gets marks of its own. When you leave it, the command that started it finishes with the inner shell's exit code, so it gets a red bar if that shell exited with an error.
+### When marks are missing {#not-yet}
+
+- **Bash in WSL.** If your startup files replace `PROMPT_COMMAND`, they can remove Zinc's setup. Git Bash and MSYS2 load Zinc's script after your startup files, so they don't have this problem.
+- **Other shells.** Zinc doesn't set up Elvish inside WSL, YSH, or xonsh. Older versions of fish that don't send their own marks won't have them either.
+- **Startup scripts.** Zinc skips integration for commands like `pwsh -File` and `bash -c`. If your startup files hand off to tmux or replace the shell with `exec`, the new session may need its own setup.
 
 ### Reporting the current folder {#folder-reporting}
 
-If your shell doesn't have built-in support in Zinc, you can still tell Zinc when you change folders. In a shell like Bash, run this from your prompt each time it appears.
+If all you need is for tabs to reopen in the right folder, your shell can report it separately. In Bash, for example, run this each time the prompt appears.
 
 ```sh title="Your prompt"
 printf '\e]7;file://%s%s\e\\' "$HOSTNAME" "$PWD"
@@ -328,20 +338,16 @@ printf '\e]7;file://%s%s\e\\' "$HOSTNAME" "$PWD"
 
 ### Turning it off
 
-To start shells exactly as they'd start anywhere else, turn shell integration off for every profile, or for one:
+Choose **Off** in `Settings > Terminal > Shell > Shell integration` to stop Zinc from loading its scripts in new terminals.
+
+To turn it off just for Git Bash, use the profile's ID in `config.toml`.
 
 ```toml title="config.toml"
-[terminal]
+[profile.git-bash.terminal]
 shell-integration = "off"
 ```
 
-Zinc also leaves a shell alone when it's started to run a script, like `pwsh -File` or `bash -c`. If your startup files hand over to something else, such as tmux or `exec` into another shell, the marks don't follow. The scripts in the `ShellIntegration` folder next to `zinc.exe` show what to send from there.
-
-### Not reached yet {#not-yet}
-
-- bash in WSL, when your startup files replace `PROMPT_COMMAND` instead of adding to it. Git Bash is fine.
-- elvish inside WSL, YSH, and xonsh.
-- Versions of fish too old to send marks of their own.
+Shells like fish and Nushell can still send their own marks.
 
 ## Configuration
 
