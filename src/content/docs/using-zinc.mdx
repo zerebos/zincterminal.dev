@@ -1,7 +1,7 @@
 ---
 title: Using Zinc
-description: How to install Zinc, set it up the way you work, and script it.
-lead: How to install Zinc, set it up the way you work, and script it.
+description: Organize your terminals, customize Zinc, and control it from the command line.
+lead: Organize your terminals, customize Zinc, and control it from the command line.
 ---
 
 import {links} from "../../data/site";
@@ -12,41 +12,81 @@ Follow along as we set up your first workspace, split it into panes, and open a 
 <a href={links.gettingStarted}>Get started &rarr;</a>
 </Note>
 
-## Installing Zinc
+Looking for the installer or portable ZIP? [Download and install Zinc](#install).
 
-### What you need {#requirements}
+## Workspaces, panes, and tabs
 
-You need Windows 10 version 2004 or later, or Windows 11, on an x64 or ARM64 PC. The ARM64 build is new and has had less testing than x64.
+If you're working on a website and its API, you can give each project its own workspace. Switching between them brings back the whole layout, and both dev servers keep running.
 
-### Install
+Split a workspace into panes to see two terminals side by side. Each pane has its own tabs, so you can switch between shells in one pane while keeping an eye on a build in another.
 
-<Steps>
+### New workspaces
 
-1. Download <a href={links.download}><code>Zinc-win-Setup.exe</code></a>, the latest build. On an ARM64 PC, download <a href={links.downloadArm64}><code>Zinc-win-arm64-Setup.exe</code></a> instead.
-2. Run the installer. It installs Zinc for your user only, so it doesn't ask for administrator rights.
-3. If Windows SmartScreen stops it, choose **More info**, then **Run anyway**.
+Press <kbd>Ctrl+Alt+T</kbd> to open the new workspace page. Press <kbd>Enter</kbd> to open your default profile in its usual folder.
 
-</Steps>
+If you're working on a project, pick its folder and a layout before opening the workspace. You can start with a single pane or as many as four. Leave **Name** blank to use the folder name.
 
-<Warning title="Zinc isn't signed yet">
-That's why SmartScreen asks. Signing is coming, and once signed builds have earned SmartScreen's trust, it stops asking.
-</Warning>
+To skip this page next time, clear **Show this page for new workspaces**. You can turn it back on in `Settings > Layout > Workspaces > Start page for new workspaces`.
 
-Rather not install? <a href={links.downloadPortable}><code>Zinc-win-Portable.zip</code></a> holds the same build in a folder you can run from anywhere. On an ARM64 PC, use <a href={links.downloadArm64Portable}><code>Zinc-win-arm64-Portable.zip</code></a> instead.
+### Where new tabs and splits open
 
-### Updates
+Right-click a workspace and choose **Workspace folder** > **Set folder** to give it a folder or change the one you picked earlier.
 
-Installed copies check for a new build once a day and update themselves. You'll find the version you have, and the option to check now, in `Settings > About > Updates`. What changed is in the [changelog](/changelog).
+Say you set the workspace folder to `C:\src\website`, then run `cd tests`. With [shell integration](#shell-integration) and the default settings, a new tab and a split open in different places.
 
-### First launch
+| If you open | You start in |
+| --- | --- |
+| A new tab (<kbd>Ctrl+Shift+T</kbd>) | `C:\src\website` |
+| A split (<kbd>Alt+Shift+Plus</kbd>) | `C:\src\website\tests` |
 
-The first time Zinc starts, a welcome page asks how you like to work and saves your answers to your settings. Reopen it any time with **Welcome…** in the command palette (<kbd>Ctrl+Shift+P</kbd>). It changes only what you change there.
+Without a workspace folder, both start in your current folder. If the shell doesn't report where you are, Zinc falls back to the workspace folder or, if there isn't one, the profile's starting folder.
 
-- **Layout.** Simple puts tabs along the top, with one terminal each. Workspaces go in a sidebar or along the top, and each has its own tabs and splits.
-- **Panes.** Compact panes sit edge to edge, and cards each get a header and a gap around them.
-- **Color scheme and font.** Both show in a preview. Pick one scheme, or a pair that follows Windows' light and dark mode.
-- **Default shell.** Zinc lists the shells it found on your PC.
-- **Notifications.** Choose whether a long command that finishes in the background shows a Windows notification.
+You can change this in `Settings > Layout > Panes > New tabs and splits start`. New tabs in a workspace with its own folder always use that folder.
+
+### Splitting and moving {#panes}
+
+Press <kbd>Alt+Shift+Plus</kbd> to split to the right or <kbd>Alt+Shift+Minus</kbd> to split below. Use <kbd>Alt</kbd> with the arrow keys to move between panes and <kbd>Alt+Shift</kbd> with the arrow keys to resize them.
+
+Double-click a pane's header to give it the whole workspace. The other panes keep running. Double-click again or move focus to another pane to bring them back.
+
+Drag a tab to move just that terminal. Drag the empty part of a pane's header to take all its tabs with you.
+
+| Drop it here | What happens |
+| --- | --- |
+| The edge of another pane | Zinc splits the pane along that edge. |
+| The middle or header of another pane | The tabs you dragged join the ones already there. |
+| The title bar | It gets a workspace of its own. |
+| Outside all Zinc windows | It opens in a new window. |
+
+To move everything into a new window, right-click the workspace and choose **Move workspace to new window**.
+
+### Switching tabs
+
+Press <kbd>Ctrl+Shift+T</kbd> to open a tab in the focused pane. Use <kbd>Ctrl+Tab</kbd> to switch to the next tab in that pane. If there's only one tab, <kbd>Ctrl+Tab</kbd> switches to the next workspace instead.
+
+Prefer one terminal per pane? Turn off **Tabs inside panes** in `Settings > Layout > Panes`. Now <kbd>Ctrl+Shift+T</kbd> opens a new workspace.
+
+### Organizing the sidebar
+
+Right-click a workspace to rename it, give it a color, or pick an icon. Icons are especially handy if you like to keep the sidebar narrow.
+
+Press <kbd>Ctrl+Shift+B</kbd> once to show just the icons. Press it again to hide the sidebar until you move the pointer to the left edge of the window.
+
+### Duplicating a workspace
+
+Right-click a workspace and choose **Duplicate workspace**. Zinc copies the layout, tabs, workspace folder, color, and icon. Each tab opens a fresh shell, so duplicating a workspace with a running dev server won't start a second server.
+
+### Reopening where you left off {#reopening}
+
+To bring back a workspace or window you closed, press <kbd>Ctrl+Shift+P</kbd> and choose **Reopen closed workspace** or **Reopen closed window**. The new workspace page also lists recently closed workspaces.
+
+By default, Zinc restores your windows, workspaces, panes, and tabs when you open it again. Each tab starts a fresh shell. Running programs and terminal output don't carry over.
+
+If your shell reports its current folder, Zinc reopens the tab there. Otherwise, it uses the folder the tab started in. See [which shells report their folder](#which-shells) or [set up folder reporting yourself](#folder-reporting).
+
+To start with a new window each time, choose **Start fresh** in `Settings > Layout > When you come back > Reopen windows`.
+
+## In the terminal {#terminal}
 
 ### Keys worth knowing {#keys}
 
@@ -64,6 +104,195 @@ The first time Zinc starts, a welcome page asks how you like to work and saves y
 | Find in the scrollback | <kbd>Ctrl+Shift+F</kbd> |
 
 Every action and its default keys are in <a href={links.keys}>Keys and actions</a>. Change them in `Settings > Keyboard` or in `[keys]`.
+
+### Mouse and clipboard {#mouse}
+
+Right-click opens a menu with copy, paste, and find, plus whatever you clicked on, like a link or a command's output. To make it copy and paste instead, set "Right-click" in `Settings > Terminal` to "Copy or paste". When a program uses the mouse, like vim or htop, clicks and the wheel go to it. Hold <kbd>Shift</kbd> to select text anyway, and <kbd>Ctrl+Wheel</kbd> still zooms. Dropped files' paths are written the way the pane's shell expects, like `/mnt/c/Users` in WSL.
+
+| Mouse or keys | What it does |
+|---|---|
+| Drag, double-click, triple-click | Select text, a word, or a line |
+| <kbd>Ctrl+C</kbd> | Copy the selection, or send <kbd>Ctrl+C</kbd> to the program when there's none |
+| <kbd>Ctrl+V</kbd>, <kbd>Shift+Insert</kbd> | Paste |
+| Right-click, <kbd>Shift+F10</kbd> | Open the menu |
+| <kbd>Shift</kbd> with the mouse | Select in a program that uses the mouse |
+| <kbd>Ctrl+Wheel</kbd>, <kbd>Ctrl+Plus</kbd>, <kbd>Ctrl+Minus</kbd> | Zoom this pane |
+| <kbd>Ctrl+0</kbd> | Set this pane's zoom back |
+| <kbd>Shift+PgUp</kbd>, <kbd>Shift+PgDn</kbd> | Scroll back a page, or forward |
+| Drop files | Type their paths |
+
+### Links {#links}
+
+<kbd>Ctrl+Click</kbd> opens a link, whether it's a web address in the text or a link a program made, like `ls --hyperlink`. Holding <kbd>Ctrl</kbd> underlines them. To open them with a plain click instead, set "Open links with" in `Settings > Terminal` to "A click".
+
+Web and mail links open in your browser and mail app. A file link shows the file in Explorer instead of running it. In WSL, Git Bash, and MSYS2, file links use the shell's own paths, so `/home/you` and `/mnt/c` find the right place.
+
+### Find {#find}
+
+<kbd>Ctrl+Shift+F</kbd> opens Find at the top right of the pane. Matches light up as you type, with marks beside the scrollbar. <kbd>Enter</kbd> moves up the scrollback to the previous match, and <kbd>Shift+Enter</kbd> moves back down. <kbd>Esc</kbd> closes the box. **Aa** matches case, and **.\*** takes a regular expression.
+
+### Images {#images}
+
+Programs that draw images with the kitty graphics protocol, such as fastfetch or yazi's previews, show them in Zinc, and animated ones play. A program in WSL or over SSH has to send the image itself rather than a file path, because Zinc reads files only on this PC. Sixel images aren't supported.
+
+### The command palette {#palette}
+
+<kbd>Ctrl+Shift+P</kbd> searches every action, profile, and workspace, with what you used recently first. Type `@` to search this window's tabs instead, or press <kbd>Ctrl+Shift+O</kbd>.
+
+These commands ask one more thing in the same box:
+
+- **Color scheme for this tab…** tries each scheme on the tab as you move through the list. <kbd>Esc</kbd> puts the old one back.
+- **Default color scheme…** picks the scheme every tab uses, and saves it in `config.toml`.
+- **New tab running…** opens a tab with the same shell, in the same folder, and types the command for you, like `htop` or `npm test`.
+- **New tab in folder…** opens a tab in the folder you type, like `~/src`. A relative path starts from where you are.
+- **Workspace icon…** and **Workspace folder…** set those for the workspace you're in.
+
+## Profiles and shells {#profiles}
+
+A profile is a shell with its own name, folder, font, and colors. Zinc finds the shells on your PC each time it reads your settings, and lists them after your own.
+
+### The default profile {#default-profile}
+
+New tabs start with `default-profile`, or else the first profile in the menu. `profile-order` sets the menu's order, and dragging profiles in `Settings > Profiles` writes it for you. Both take any profile's id, yours or a found shell's, and go at the top of the file.
+
+```toml title="config.toml"
+default-profile = "wsl:Ubuntu"
+profile-order = ["wsl:Ubuntu", "pwsh", "nu"]
+```
+
+### Shells Zinc finds {#found-profiles}
+
+| Found | Profile id |
+|---|---|
+| WSL distros | `wsl:<distro>` |
+| PowerShell 7, Windows PowerShell, cmd | `pwsh`, `powershell`, `cmd` |
+| Git for Windows | `git-bash` |
+| MSYS2 (UCRT64) | `msys2:ucrt64` |
+| Hosts in `~/.ssh/config` | `ssh:<host>` |
+| Visual Studio developer shells, once you turn them on | `vs:<instance>:pwsh`, `vs:<instance>:cmd` |
+
+A `[profile]` section with a found profile's id changes it. `[discover]` turns a source off. The Visual Studio developer shells start off, so turn them on with `visual-studio = true` or in `Settings > Profiles > Find shells on this PC`.
+
+```toml title="config.toml"
+[discover]
+ssh = false                  # also wsl, powershell, cmd, git-bash, msys2
+visual-studio = true
+
+[profile."wsl:Ubuntu"]
+colors.theme = "Ubuntu"
+
+[profile."msys2:ucrt64"]
+hidden = true
+```
+
+If a shell you changed goes away, Settings keeps your changes and marks the profile as one that can't open.
+
+### Your own profiles {#own-profiles}
+
+Each profile is a `[profile.<id>]` section, with an id you choose:
+
+```toml title="config.toml"
+[profile.nu]
+name = "Nushell"
+command = "nu"
+working-directory = "~/src"
+font.size = 12               # anything in [font], [colors], [terminal], or [shaders]
+```
+
+Menus show the name, and everything else uses the id, so you can rename a profile without breaking anything. Without a `command`, a profile runs PowerShell.
+
+### Starting Zinc {#starting-zinc}
+
+To start Zinc with a particular shell from a shortcut or a launcher, put the shell's command after `zinc.exe`, as in `zinc.exe nu`. Setting `ZINC_SHELL` to a command does the same. Either way, Zinc opens a window running that shell instead of reopening your saved windows.
+
+Zinc's own flags open other things. A new workspace opens in the window you used last.
+
+```sh title="Any shell"
+zinc.exe --profile pwsh
+```
+
+| Flag | What it does |
+|---|---|
+| `--profile <id>` | Opens a new workspace with that profile |
+| `--folder <path>` | Opens a new workspace in that folder |
+| `--new-window` | Opens a new window |
+| `--quick-terminal` | Shows or hides the quick terminal |
+| `--settings` | Opens Settings |
+| `--reopen-workspace`, `--reopen-window` | Reopens the workspace or window you closed last |
+
+Programs can tell they're in Zinc from `TERM_PROGRAM=zinc`, and `COLORTERM=truecolor` tells them Zinc shows 24-bit color.
+
+### Environment variables {#environment}
+
+`[environment]` sets variables for every program Zinc starts, and a profile can add its own. `%NAME%` uses a variable's current value, and an empty value removes a variable.
+
+```toml title="config.toml"
+[environment]
+PATH = '%PATH%;C:\tools'     # single quotes, so \t stays as typed
+NO_COLOR = ""
+
+[profile.pwsh.environment]
+POWERSHELL_TELEMETRY_OPTOUT = "1"
+```
+
+WSL passes on only the variables that `WSLENV` names, so add yours to `WSLENV` to use them in Linux.
+
+## Shell integration
+
+Shells can mark where each prompt, command, and output starts, and how each command ended. Zinc uses the marks to:
+
+- Jump between prompts with <kbd>Ctrl+Shift+↑</kbd> and <kbd>Ctrl+Shift+↓</kbd>.
+- Copy or select a command's output, from the command palette or the right-click menu.
+- Show a red bar beside a failed command, and a mark on the scrollbar at each prompt.
+- Mark a tab when a long command finishes out of view, in green when it succeeded or red when it failed.
+- Ask before closing a tab while a command is still running in it.
+- [Reopen tabs](#reopening) in the folder they were in.
+
+### Which shells
+
+Most shells need nothing from you. Your startup files run as usual, and Zinc's script runs after them without changing anything you see.
+
+| Shell | Set up | Exit codes |
+|---|---|---|
+| PowerShell 7 and Windows PowerShell | Automatic | <Yes /> |
+| bash, in WSL, Git Bash, and MSYS2 | Automatic | <Yes /> |
+| zsh | Automatic | <Yes /> |
+| elvish, OSH | Automatic | <Yes /> |
+| cmd | Automatic | <Partly>With Clink</Partly> |
+| fish, nushell | Built into the shell | <Yes /> |
+
+<Note title="Your prompt already sends marks?">
+Then Zinc leaves them to it, whether that's powerlevel10k's own integration or one you wrote, and adds only what's missing.
+</Note>
+
+cmd can't say when a command starts or how it ended, so Zinc marks the start itself when you press <kbd>Enter</kbd>. Jumping and copying output work, but a failed command gets no red bar. With Clink installed, Zinc adds a script for Clink that sends exit codes too, and the script works alongside prompt themes like oh-my-posh and starship.
+
+A shell you start from another, like fish from zsh or `wsl` from PowerShell, gets marks of its own. When you leave it, the command that started it finishes with the inner shell's exit code, so it gets a red bar if that shell exited with an error.
+
+### Reporting the current folder {#folder-reporting}
+
+If your shell doesn't have built-in support in Zinc, you can still tell Zinc when you change folders. In a shell like Bash, run this from your prompt each time it appears.
+
+```sh title="Your prompt"
+printf '\e]7;file://%s%s\e\\' "$HOSTNAME" "$PWD"
+```
+
+### Turning it off
+
+To start shells exactly as they'd start anywhere else, turn shell integration off for every profile, or for one:
+
+```toml title="config.toml"
+[terminal]
+shell-integration = "off"
+```
+
+Zinc also leaves a shell alone when it's started to run a script, like `pwsh -File` or `bash -c`. If your startup files hand over to something else, such as tmux or `exec` into another shell, the marks don't follow. The scripts in the `ShellIntegration` folder next to `zinc.exe` show what to send from there.
+
+### Not reached yet {#not-yet}
+
+- bash in WSL, when your startup files replace `PROMPT_COMMAND` instead of adding to it. Git Bash is fine.
+- elvish inside WSL, YSH, and xonsh.
+- Versions of fish too old to send marks of their own.
 
 ## Configuration
 
@@ -159,181 +388,6 @@ A shader that doesn't compile is left out, and a notice says which line is wrong
 
 Files from outside Zinc's folder, such as a file you `include` from somewhere else, aren't in the zip. The export lists them, so you can copy them yourself.
 
-## Profiles and shells {#profiles}
-
-A profile is a shell with its own name, folder, font, and colors. Zinc finds the shells on your PC each time it reads your settings, and lists them after your own.
-
-### Your own profiles {#own-profiles}
-
-Each profile is a `[profile.<id>]` section, with an id you choose:
-
-```toml title="config.toml"
-[profile.nu]
-name = "Nushell"
-command = "nu"
-working-directory = "~/src"
-font.size = 12               # anything in [font], [colors], [terminal], or [shaders]
-```
-
-Menus show the name, and everything else uses the id, so you can rename a profile without breaking anything. Without a `command`, a profile runs PowerShell.
-
-### Shells Zinc finds {#found-profiles}
-
-| Found | Profile id |
-|---|---|
-| WSL distros | `wsl:<distro>` |
-| PowerShell 7, Windows PowerShell, cmd | `pwsh`, `powershell`, `cmd` |
-| Git for Windows | `git-bash` |
-| MSYS2 (UCRT64) | `msys2:ucrt64` |
-| Hosts in `~/.ssh/config` | `ssh:<host>` |
-| Visual Studio developer shells, once you turn them on | `vs:<instance>:pwsh`, `vs:<instance>:cmd` |
-
-A `[profile]` section with a found profile's id changes it. `[discover]` turns a source off. The Visual Studio developer shells start off, so turn them on with `visual-studio = true` or in `Settings > Profiles > Find shells on this PC`.
-
-```toml title="config.toml"
-[discover]
-ssh = false                  # also wsl, powershell, cmd, git-bash, msys2
-visual-studio = true
-
-[profile."wsl:Ubuntu"]
-colors.theme = "Ubuntu"
-
-[profile."msys2:ucrt64"]
-hidden = true
-```
-
-If a shell you changed goes away, Settings keeps your changes and marks the profile as one that can't open.
-
-### The default profile {#default-profile}
-
-New tabs start with `default-profile`, or else the first profile in the menu. `profile-order` sets the menu's order, and dragging profiles in `Settings > Profiles` writes it for you. Both take any profile's id, yours or a found shell's, and go at the top of the file.
-
-```toml title="config.toml"
-default-profile = "wsl:Ubuntu"
-profile-order = ["wsl:Ubuntu", "pwsh", "nu"]
-```
-
-### Starting Zinc {#starting-zinc}
-
-To start Zinc with a particular shell from a shortcut or a launcher, put the shell's command after `zinc.exe`, as in `zinc.exe nu`. Setting `ZINC_SHELL` to a command does the same. Either way, Zinc opens a window running that shell instead of reopening your saved windows.
-
-Zinc's own flags open other things. A new workspace opens in the window you used last.
-
-```sh title="Any shell"
-zinc.exe --profile pwsh
-```
-
-| Flag | What it does |
-|---|---|
-| `--profile <id>` | Opens a new workspace with that profile |
-| `--folder <path>` | Opens a new workspace in that folder |
-| `--new-window` | Opens a new window |
-| `--quick-terminal` | Shows or hides the quick terminal |
-| `--settings` | Opens Settings |
-| `--reopen-workspace`, `--reopen-window` | Reopens the workspace or window you closed last |
-
-Programs can tell they're in Zinc from `TERM_PROGRAM=zinc`, and `COLORTERM=truecolor` tells them Zinc shows 24-bit color.
-
-### Environment variables {#environment}
-
-`[environment]` sets variables for every program Zinc starts, and a profile can add its own. `%NAME%` uses a variable's current value, and an empty value removes a variable.
-
-```toml title="config.toml"
-[environment]
-PATH = '%PATH%;C:\tools'     # single quotes, so \t stays as typed
-NO_COLOR = ""
-
-[profile.pwsh.environment]
-POWERSHELL_TELEMETRY_OPTOUT = "1"
-```
-
-WSL passes on only the variables that `WSLENV` names, so add yours to `WSLENV` to use them in Linux.
-
-## Workspaces, panes, and tabs {#workspaces}
-
-A window holds workspaces, along the top or in a sidebar. Each workspace splits into panes. A pane holds one or more tabs, and each tab is a terminal. New tabs open in the focused pane, with the profile of the tab you're in.
-
-If you'd rather have one terminal per pane, turn off **Tabs inside panes** in `Settings > Layout`. New tabs then open as workspaces.
-
-### New workspaces {#new-workspace}
-
-<kbd>Ctrl+Alt+T</kbd> or the **+** opens a page for picking a profile, a folder, and a layout, from one pane up to a grid of four. <kbd>Enter</kbd> starts what you picked, so pressing it straight away starts your default profile in its usual folder. The page also lists the workspaces you closed recently, to reopen with a click.
-
-A workspace started in a folder keeps that folder, so its new tabs start there too. To skip the page, clear **Show this page for new workspaces** at its bottom.
-
-### Splitting and moving {#panes}
-
-Split with <kbd>Alt+Shift+Plus</kbd> and <kbd>Alt+Shift+Minus</kbd>, move between panes with <kbd>Alt+Arrow</kbd>, and resize with <kbd>Alt+Shift+Arrow</kbd>. Double-click a pane's header to fill the workspace with it, and again to bring the others back.
-
-Tabs, panes, and workspaces move by dragging. Drag a pane by the empty part of its header. Where you drop it decides what happens:
-
-- **On a pane's edge**, it becomes a new pane on that side.
-- **On a pane's middle**, it joins that pane's tabs.
-- **On the workspace tabs**, it becomes a workspace of its own.
-- **Outside every Zinc window**, it opens in a new window.
-
-Right-click a workspace to rename it or move it to a window of its own. The same menu gives it a color, an icon, or a folder. With workspaces in a sidebar, press <kbd>Ctrl+Shift+B</kbd> once to narrow the sidebar to a rail of icons, and again to hide it until you point at the window's left edge.
-
-### Reopening where you left off {#reopening}
-
-Zinc saves your windows as you go, with their workspaces, splits, and tabs, and reopens them the next time it starts. Each tab gets a fresh shell in the folder it was in. What the terminals showed isn't kept.
-
-**Reopen closed workspace** and **Reopen closed window**, in the command palette, bring back what you closed recently. To start with a new window every time instead, set "Reopen windows" in `Settings > Layout` to "Start fresh".
-
-A tab knows its folder when its shell reports it, which shells with [shell integration](#shell-integration) do for you. Other shells can send the report from their prompt:
-
-```sh title="Your prompt"
-printf '\e]7;file://%s%s\e\\' "$HOSTNAME" "$PWD"
-```
-
-Without a report, a tab reopens in the folder it started in.
-
-## In the terminal {#terminal}
-
-Each pane has its own mouse and clipboard handling, links, Find, and images. The command palette reaches everything else.
-
-### Mouse and clipboard {#mouse}
-
-Right-click opens a menu with copy, paste, and find, plus whatever you clicked on, like a link or a command's output. To make it copy and paste instead, set "Right-click" in `Settings > Terminal` to "Copy or paste". When a program uses the mouse, like vim or htop, clicks and the wheel go to it. Hold <kbd>Shift</kbd> to select text anyway, and <kbd>Ctrl+Wheel</kbd> still zooms. Dropped files' paths are written the way the pane's shell expects, like `/mnt/c/Users` in WSL.
-
-| Mouse or keys | What it does |
-|---|---|
-| Drag, double-click, triple-click | Select text, a word, or a line |
-| <kbd>Ctrl+C</kbd> | Copy the selection, or send <kbd>Ctrl+C</kbd> to the program when there's none |
-| <kbd>Ctrl+V</kbd>, <kbd>Shift+Insert</kbd> | Paste |
-| Right-click, <kbd>Shift+F10</kbd> | Open the menu |
-| <kbd>Shift</kbd> with the mouse | Select in a program that uses the mouse |
-| <kbd>Ctrl+Wheel</kbd>, <kbd>Ctrl+Plus</kbd>, <kbd>Ctrl+Minus</kbd> | Zoom this pane |
-| <kbd>Ctrl+0</kbd> | Set this pane's zoom back |
-| <kbd>Shift+PgUp</kbd>, <kbd>Shift+PgDn</kbd> | Scroll back a page, or forward |
-| Drop files | Type their paths |
-
-### Links {#links}
-
-<kbd>Ctrl+Click</kbd> opens a link, whether it's a web address in the text or a link a program made, like `ls --hyperlink`. Holding <kbd>Ctrl</kbd> underlines them. To open them with a plain click instead, set "Open links with" in `Settings > Terminal` to "A click".
-
-Web and mail links open in your browser and mail app. A file link shows the file in Explorer instead of running it. In WSL, Git Bash, and MSYS2, file links use the shell's own paths, so `/home/you` and `/mnt/c` find the right place.
-
-### Find {#find}
-
-<kbd>Ctrl+Shift+F</kbd> opens Find at the top right of the pane. Matches light up as you type, with marks beside the scrollbar. <kbd>Enter</kbd> moves up the scrollback to the previous match, and <kbd>Shift+Enter</kbd> moves back down. <kbd>Esc</kbd> closes the box. **Aa** matches case, and **.\*** takes a regular expression.
-
-### Images {#images}
-
-Programs that draw images with the kitty graphics protocol, such as fastfetch or yazi's previews, show them in Zinc, and animated ones play. A program in WSL or over SSH has to send the image itself rather than a file path, because Zinc reads files only on this PC. Sixel images aren't supported.
-
-### The command palette {#palette}
-
-<kbd>Ctrl+Shift+P</kbd> searches every action, profile, and workspace, with what you used recently first. Type `@` to search this window's tabs instead, or press <kbd>Ctrl+Shift+O</kbd>.
-
-These commands ask one more thing in the same box:
-
-- **Color scheme for this tab…** tries each scheme on the tab as you move through the list. <kbd>Esc</kbd> puts the old one back.
-- **Default color scheme…** picks the scheme every tab uses, and saves it in `config.toml`.
-- **New tab running…** opens a tab with the same shell, in the same folder, and types the command for you, like `htop` or `npm test`.
-- **New tab in folder…** opens a tab in the folder you type, like `~/src`. A relative path starts from where you are.
-- **Workspace icon…** and **Workspace folder…** set those for the workspace you're in.
-
 ## Zinc in Windows {#windows}
 
 Zinc runs as one app with an icon in the tray, and keeps a quick terminal ready for you anywhere in Windows.
@@ -371,55 +425,6 @@ Choose Windows Terminal as the default terminal app in Windows Settings first, a
 </Warning>
 
 Tabs that open this way aren't saved with your windows, because Zinc can't start their programs again.
-
-## Shell integration
-
-Shells can mark where each prompt, command, and output starts, and how each command ended. Zinc uses the marks to:
-
-- Jump between prompts with <kbd>Ctrl+Shift+↑</kbd> and <kbd>Ctrl+Shift+↓</kbd>.
-- Copy or select a command's output, from the command palette or the right-click menu.
-- Show a red bar beside a failed command, and a mark on the scrollbar at each prompt.
-- Mark a tab when a long command finishes out of view, in green when it succeeded or red when it failed.
-- Ask before closing a tab while a command is still running in it.
-- [Reopen tabs](#reopening) in the folder they were in.
-
-### Which shells
-
-Most shells need nothing from you. Your startup files run as usual, and Zinc's script runs after them without changing anything you see.
-
-| Shell | Set up | Exit codes |
-|---|---|---|
-| PowerShell 7 and Windows PowerShell | Automatic | <Yes /> |
-| bash, in WSL, Git Bash, and MSYS2 | Automatic | <Yes /> |
-| zsh | Automatic | <Yes /> |
-| elvish, OSH | Automatic | <Yes /> |
-| cmd | Automatic | <Partly>With Clink</Partly> |
-| fish, nushell | Built into the shell | <Yes /> |
-
-<Note title="Your prompt already sends marks?">
-Then Zinc leaves them to it, whether that's powerlevel10k's own integration or one you wrote, and adds only what's missing.
-</Note>
-
-cmd can't say when a command starts or how it ended, so Zinc marks the start itself when you press <kbd>Enter</kbd>. Jumping and copying output work, but a failed command gets no red bar. With Clink installed, Zinc adds a script for Clink that sends exit codes too, and the script works alongside prompt themes like oh-my-posh and starship.
-
-A shell you start from another, like fish from zsh or `wsl` from PowerShell, gets marks of its own. When you leave it, the command that started it finishes with the inner shell's exit code, so it gets a red bar if that shell exited with an error.
-
-### Turning it off
-
-To start shells exactly as they'd start anywhere else, turn shell integration off for every profile, or for one:
-
-```toml title="config.toml"
-[terminal]
-shell-integration = "off"
-```
-
-Zinc also leaves a shell alone when it's started to run a script, like `pwsh -File` or `bash -c`. If your startup files hand over to something else, such as tmux or `exec` into another shell, the marks don't follow. The scripts in the `ShellIntegration` folder next to `zinc.exe` show what to send from there.
-
-### Not reached yet {#not-yet}
-
-- bash in WSL, when your startup files replace `PROMPT_COMMAND` instead of adding to it. Git Bash is fine.
-- elvish inside WSL, YSH, and xonsh.
-- Versions of fish too old to send marks of their own.
 
 ## The zn CLI {#zn}
 
@@ -485,6 +490,42 @@ git diff | zn terminal send --terminal 5 --paste -
 | `2` | Wrong usage |
 | `3` | Zinc isn't running |
 | `4` | Remote control is off |
+
+## Installing and updating
+
+### What you need {#requirements}
+
+You need Windows 10 version 2004 or later, or Windows 11, on an x64 or ARM64 PC. The ARM64 build is new and has had less testing than x64.
+
+### Install
+
+<Steps>
+
+1. Download <a href={links.download}><code>Zinc-win-Setup.exe</code></a>, the latest build. On an ARM64 PC, download <a href={links.downloadArm64}><code>Zinc-win-arm64-Setup.exe</code></a> instead.
+2. Run the installer. It installs Zinc for your user only, so it doesn't ask for administrator rights.
+3. If Windows SmartScreen stops it, choose **More info**, then **Run anyway**.
+
+</Steps>
+
+<Warning title="Zinc isn't signed yet">
+That's why SmartScreen asks. Signing is coming, and once signed builds have earned SmartScreen's trust, it stops asking.
+</Warning>
+
+Rather not install? <a href={links.downloadPortable}><code>Zinc-win-Portable.zip</code></a> holds the same build in a folder you can run from anywhere. On an ARM64 PC, use <a href={links.downloadArm64Portable}><code>Zinc-win-arm64-Portable.zip</code></a> instead.
+
+### Updates
+
+Installed copies check for a new build once a day and update themselves. You'll find the version you have, and the option to check now, in `Settings > About > Updates`. What changed is in the [changelog](/changelog).
+
+### First launch
+
+The first time Zinc starts, a welcome page asks how you like to work and saves your answers to your settings. Reopen it any time with **Welcome…** in the command palette (<kbd>Ctrl+Shift+P</kbd>). It changes only what you change there.
+
+- **Layout.** Simple puts tabs along the top, with one terminal each. Workspaces go in a sidebar or along the top, and each has its own tabs and splits.
+- **Panes.** Compact panes sit edge to edge, and cards each get a header and a gap around them.
+- **Color scheme and font.** Both show in a preview. Pick one scheme, or a pair that follows Windows' light and dark mode.
+- **Default shell.** Zinc lists the shells it found on your PC.
+- **Notifications.** Choose whether a long command that finishes in the background shows a Windows notification.
 
 ## Troubleshooting
 
