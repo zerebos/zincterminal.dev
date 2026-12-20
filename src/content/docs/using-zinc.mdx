@@ -90,62 +90,83 @@ To start with a new window each time, choose **Start fresh** in `Settings > Layo
 
 ### Keys worth knowing {#keys}
 
-| Action | Keys |
-|---|---|
-| Command palette: every action, profile, and workspace | <kbd>Ctrl+Shift+P</kbd> |
-| Settings | <kbd>Ctrl+,</kbd> |
-| Quick terminal, from anywhere in Windows | <kbd>{"Win+`"}</kbd> |
-| New tab | <kbd>Ctrl+Shift+T</kbd> |
-| New workspace | <kbd>Ctrl+Alt+T</kbd> |
-| Split right | <kbd>Alt+Shift+Plus</kbd> |
-| Split down | <kbd>Alt+Shift+Minus</kbd> |
-| Previous prompt | <kbd>Ctrl+Shift+↑</kbd> |
-| Next prompt | <kbd>Ctrl+Shift+↓</kbd> |
-| Find in the scrollback | <kbd>Ctrl+Shift+F</kbd> |
+| Action | Shortcut |
+| --- | --- |
+| Open the command palette | <kbd>Ctrl+Shift+P</kbd> |
+| Find a tab in this window | <kbd>Ctrl+Shift+O</kbd> |
+| Search the current pane | <kbd>Ctrl+Shift+F</kbd> |
+| Open Settings | <kbd>Ctrl+,</kbd> |
+| Show or hide the quick terminal from anywhere in Windows | <kbd>{"Win+`"}</kbd> |
+| Open a tab in the current pane | <kbd>Ctrl+Shift+T</kbd> |
+| Open a workspace | <kbd>Ctrl+Alt+T</kbd> |
+| Split right or down | <kbd>Alt+Shift+Plus</kbd> or <kbd>Alt+Shift+Minus</kbd> |
+| Jump to the previous or next prompt | <kbd>Ctrl+Shift+↑</kbd> or <kbd>Ctrl+Shift+↓</kbd> |
 
-Every action and its default keys are in <a href={links.keys}>Keys and actions</a>. Change them in `Settings > Keyboard` or in `[keys]`.
+Jumping between prompts requires [shell integration](#shell-integration). Without it, the same shortcuts scroll one line at a time.
+
+See <a href={links.keys}>Keys and actions</a> for the full list. Change shortcuts in `Settings > Keyboard` or under `[keys]` in `config.toml`.
 
 ### Mouse and clipboard {#mouse}
 
-Right-click opens a menu with copy, paste, and find, plus whatever you clicked on, like a link or a command's output. To make it copy and paste instead, set "Right-click" in `Settings > Terminal` to "Copy or paste". When a program uses the mouse, like vim or htop, clicks and the wheel go to it. Hold <kbd>Shift</kbd> to select text anyway, and <kbd>Ctrl+Wheel</kbd> still zooms. Dropped files' paths are written the way the pane's shell expects, like `/mnt/c/Users` in WSL.
+With [shell integration](#shell-integration), you can right-click anywhere in a command's output and choose **Copy output**. Even if a build filled several screens, you don't have to scroll back up to find where it started.
 
-| Mouse or keys | What it does |
-|---|---|
-| Drag, double-click, triple-click | Select text, a word, or a line |
-| <kbd>Ctrl+C</kbd> | Copy the selection, or send <kbd>Ctrl+C</kbd> to the program when there's none |
-| <kbd>Ctrl+V</kbd>, <kbd>Shift+Insert</kbd> | Paste |
-| Right-click, <kbd>Shift+F10</kbd> | Open the menu |
-| <kbd>Shift</kbd> with the mouse | Select in a program that uses the mouse |
-| <kbd>Ctrl+Wheel</kbd>, <kbd>Ctrl+Plus</kbd>, <kbd>Ctrl+Minus</kbd> | Zoom this pane |
-| <kbd>Ctrl+0</kbd> | Set this pane's zoom back |
-| <kbd>Shift+PgUp</kbd>, <kbd>Shift+PgDn</kbd> | Scroll back a page, or forward |
-| Drop files | Type their paths |
+Choose **Select output** to see what you'll be copying. If the shell reported the command itself, you can copy that too with **Copy command**.
 
-### Links {#links}
+| To do this | Use |
+| --- | --- |
+| Select text | Drag to select, double-click a word, or triple-click a line |
+| Copy a selection | <kbd>Ctrl+C</kbd> or <kbd>Ctrl+Shift+C</kbd> |
+| Paste | <kbd>Ctrl+V</kbd>, <kbd>Ctrl+Shift+V</kbd>, or <kbd>Shift+Insert</kbd> |
+| Open the menu at the cursor | <kbd>Shift+F10</kbd> |
+| Zoom the current pane | <kbd>Ctrl+Wheel</kbd>, <kbd>Ctrl+Plus</kbd>, or <kbd>Ctrl+Minus</kbd> |
+| Reset the zoom | <kbd>Ctrl+0</kbd> |
+| Scroll a page at a time | <kbd>Shift+PgUp</kbd> or <kbd>Shift+PgDn</kbd> |
 
-<kbd>Ctrl+Click</kbd> opens a link, whether it's a web address in the text or a link a program made, like `ls --hyperlink`. Holding <kbd>Ctrl</kbd> underlines them. To open them with a plain click instead, set "Open links with" in `Settings > Terminal` to "A click".
+When nothing is selected, <kbd>Ctrl+C</kbd> goes to the running program. If you're trying to stop a command and it keeps running, check whether you have text selected.
 
-Web and mail links open in your browser and mail app. A file link shows the file in Explorer instead of running it. In WSL, Git Bash, and MSYS2, file links use the shell's own paths, so `/home/you` and `/mnt/c` find the right place.
+To keep the terminal's colors and font when pasting into a document, select some text, right-click it, and choose **Copy with formatting**. Turn on `Settings > Terminal > Clipboard > Copy with formatting` to do this every time.
+
+Prefer to paste with a right-click? Choose **Copy or paste** in `Settings > Terminal > Mouse > Right-click`. A right-click copies the selection if you have one and pastes otherwise. You can still open the menu with <kbd>Shift+F10</kbd>.
+
+When a program like Vim handles the mouse, hold <kbd>Shift</kbd> while dragging to select text in Zinc. <kbd>Ctrl+Wheel</kbd> still zooms the pane.
+
+### Links and file paths {#links}
+
+Hold <kbd>Ctrl</kbd> to underline links and click one to open it. Zinc recognizes web addresses in plain text as well as links a program creates (like `ls --hyperlink`).
+
+Web links open in your browser and email links open in your mail app. A file link shows the file in Explorer without running it. Zinc understands paths from WSL, Git Bash, and MSYS2.
+
+To open links with a plain click, choose **A click** in `Settings > Terminal > Mouse > Open links with`.
+
+You can also drag a file from Explorer into the terminal to insert its path. Drop `C:\src\website\index.html` into a WSL shell, for example, and you'll usually get `/mnt/c/src/website/index.html`.
 
 ### Find {#find}
 
-<kbd>Ctrl+Shift+F</kbd> opens Find at the top right of the pane. Matches light up as you type, with marks beside the scrollbar. <kbd>Enter</kbd> moves up the scrollback to the previous match, and <kbd>Shift+Enter</kbd> moves back down. <kbd>Esc</kbd> closes the box. **Aa** matches case, and **.\*** takes a regular expression.
+Press <kbd>Ctrl+Shift+F</kbd> to search the current pane, including its scrollback. Matches light up as you type. Marks beside the scrollbar show where the others are.
+
+Press <kbd>Enter</kbd> to move up to an older match or <kbd>Shift+Enter</kbd> to move down to a newer one. Press <kbd>Esc</kbd> to close Find.
+
+Turn on **Aa** to match case or **.\*** to use a regular expression.
 
 ### Images {#images}
 
-Programs that draw images with the kitty graphics protocol, such as fastfetch or yazi's previews, show them in Zinc, and animated ones play. A program in WSL or over SSH has to send the image itself rather than a file path, because Zinc reads files only on this PC. Sixel images aren't supported.
+Zinc displays images and animations sent through the Kitty graphics protocol. You might see these in a Fastfetch logo or a file preview in Yazi.
+
+Programs running in WSL or over SSH need to send the image data itself. Zinc can only load an image by path if the file is on your PC. Sixel isn't supported.
 
 ### The command palette {#palette}
 
-<kbd>Ctrl+Shift+P</kbd> searches every action, profile, and workspace, with what you used recently first. Type `@` to search this window's tabs instead, or press <kbd>Ctrl+Shift+O</kbd>.
+Press <kbd>Ctrl+Shift+P</kbd> to search for an action, profile, or workspace. Recently used items appear first.
 
-These commands ask one more thing in the same box:
+Looking for a tab? Type `@` in the palette or press <kbd>Ctrl+Shift+O</kbd> to search all the tabs in this window. If you can't remember the tab's title, try its folder, workspace, or running command.
 
-- **Color scheme for this tab…** tries each scheme on the tab as you move through the list. <kbd>Esc</kbd> puts the old one back.
-- **Default color scheme…** picks the scheme every tab uses, and saves it in `config.toml`.
-- **New tab running…** opens a tab with the same shell, in the same folder, and types the command for you, like `htop` or `npm test`.
-- **New tab in folder…** opens a tab in the folder you type, like `~/src`. A relative path starts from where you are.
-- **Workspace icon…** and **Workspace folder…** set those for the workspace you're in.
+Some actions ask for a little more information right in the palette.
+
+- **Color scheme for this tab** previews each scheme as you move through the list. Press <kbd>Esc</kbd> to go back to the original colors.
+- **Default color scheme** saves your choice in `config.toml`. Profiles can still use their own schemes.
+- **New tab running** opens a tab with the same shell and runs a command (like `npm test`). If Zinc knows your current folder, the new tab starts there too.
+- **New tab in folder** opens a tab in the folder you enter. You can use `~/src` or a path relative to your current folder.
+- **Workspace icon** and **Workspace folder** let you change either one without leaving the terminal.
 
 ## Profiles and shells {#profiles}
 
