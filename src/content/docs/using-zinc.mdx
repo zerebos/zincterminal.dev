@@ -454,104 +454,143 @@ On the other PC, choose **Import settings** on the same page. Zinc saves a copy 
 
 ## Zinc in Windows {#windows}
 
-Zinc runs as one app with an icon in the tray, and keeps a quick terminal ready for you anywhere in Windows.
-
 ### The quick terminal {#quick-terminal}
 
-<kbd>{"Win+`"}</kbd> brings a terminal in over whatever you're doing, and the same keys send it away. It also hides when you click somewhere else. Its shells keep running while it's hidden, so your work is still there next time.
+Press <kbd>{"Win+`"}</kbd> from anywhere in Windows to bring up the quick terminal. Press it again to get back to what you were doing.
 
-The quick terminal is a single terminal. You can split it, but it has no tabs or workspaces. Drag its edges to resize it, and double-click an edge to go back to the size in your settings. The keys, the position, and the size are in `Settings > Quick terminal`.
+Say you're watching a build. You can hide the quick terminal, go back to your editor, then bring it up again to check on the build. The command keeps running while the terminal is hidden.
 
-<Note title="Do the keys do nothing?">
-Another app may hold them. Zinc shows a notice when that happens, and tries the keys again each time you come back to Zinc. Close the other app, or pick other keys.
+You can [split the quick terminal into panes](#panes), but it doesn't have tabs or workspaces.
+
+By default, the quick terminal opens on the monitor your pointer is on and hides when you click away. To keep it visible while you work in another window, turn off **Hide when it loses focus** in `Settings > Quick terminal > Behavior`.
+
+Drag an edge to resize it. Zinc remembers the size on each monitor. Double-click an edge to reset it to the size in `Settings > Quick terminal > Placement`.
+
+<Note title="Shortcut not working?">
+Another app may already be using it. If Zinc shows a notice, close the other app and switch back to Zinc to try again. You can also change the shortcut in `Settings > Quick terminal > Summon > Hotkey`.
 </Note>
 
 ### In the tray {#tray}
 
-Only one Zinc runs at a time. Starting it again, from the Start menu or a shortcut, opens a new window in the Zinc that's already running.
+If you closed the last window and Zinc is still in the system tray, click its icon to bring your windows back. To close everything, including the quick terminal, right-click the icon and choose **Quit Zinc**.
 
-When you close the last window, Zinc stays in the tray as long as the quick terminal has keys, so the keys keep working. Click the tray icon to get your windows back. To quit with the last window instead, set "When the last window closes" in `Settings > Layout` to "Quit". **Quit Zinc**, in the tray icon's menu or the command palette, closes everything.
+In `Settings > Layout > When you come back`, you can choose when Zinc runs.
 
-To start Zinc when you sign in, set "When you sign in to Windows" in `Settings > Layout` to "Start in the tray" or "Open my windows".
+- **When the last window closes** defaults to **Automatic**. Zinc stays in the tray if you've set a quick terminal shortcut and quits otherwise. Choose **Quit** or **Stay in the tray** to do the same thing every time.
+- **When you sign in to Windows** lets you start Zinc in the tray or open your windows right away. Choose **Start in the tray** if you just want the quick terminal ready when you sign in.
+
+Opening Zinc again from the Start menu or a shortcut gives you a new window in the same app.
 
 ### The taskbar and Explorer {#taskbar}
 
-Right-click Zinc's taskbar button for the profiles and folders you used recently, each of which opens a new workspace. The same menu has a new window, the quick terminal, and Settings. Shortcuts and scripts can open the same things with the flags in [Starting Zinc](#starting-zinc).
+Right-click Zinc on the taskbar and choose a recent folder or profile to open it in a new workspace. You can also reopen a workspace or window you just closed, open a new window, toggle the quick terminal, or open Settings.
 
-To open folders from File Explorer, turn on **Open in Zinc from File Explorer** in `Settings > Layout`. Folders and drives then have **Open in Zinc** in their right-click menu. On Windows 11, it's under **Show more options**.
+To open a workspace straight from File Explorer, turn on **Open in Zinc from File Explorer** in `Settings > Layout > When you come back`. Then right-click a folder or drive and choose **Open in Zinc**. On Windows 11, look under **Show more options**.
+
+For shortcuts and scripts, see [Starting Zinc](#starting-zinc).
 
 ### The default terminal app {#default-terminal}
 
-Windows starts some console programs outside any terminal, like a script you double-click, a command from Run, or an installer. Turn on **Default terminal app** in `Settings > Layout`, and those open in a Zinc tab instead.
+If you start `cmd` from the Windows Run dialog or double-click a batch file, Windows can open it in Zinc.
 
-<Warning title="Windows Terminal comes first">
-Choose Windows Terminal as the default terminal app in Windows Settings first, and Zinc then takes over from it. Until then, Zinc's switch can't be turned on, and a button next to it opens the right page in Windows Settings.
-</Warning>
+Turn on **Default terminal app** in `Settings > Layout > When you come back`.
 
-Tabs that open this way aren't saved with your windows, because Zinc can't start their programs again.
+<Note title="If the switch is disabled">
+Zinc uses the console host that comes with Windows Terminal. Click **Open Windows Settings** and choose **Windows Terminal** as the default terminal app. Preview and Canary work too. Switch back to Zinc and turn on **Default terminal app**.
+</Note>
+
+Programs launched this way open in the Zinc window you used last, or in a new window if none are open. Zinc can't restart those programs, so it leaves their tabs out when it saves your layout.
 
 ## The zn CLI {#zn}
 
-`zn` opens, arranges, and closes windows, workspaces, panes, and terminals in the running Zinc. It can also type into a terminal and read what it shows, so scripts can set up your work for you.
+If you open the same few terminals every time you work on a project, you can have `zn` set them up for you. It controls the copy of Zinc that's already running.
 
 ### Turn it on {#turn-on}
 
-Remote control is off until you turn it on, in `Settings > Terminal > Command line` or in your config:
+Turn on **Remote control** in `Settings > Terminal > Command line` or add this to `config.toml`.
 
 ```toml title="config.toml"
 [cli]
 remote-control = true
 ```
 
-Until then, only `zn version` answers. Inside Zinc, `zn` is already on your `PATH`, and in WSL, Zinc's bash and zsh scripts define it for you. To use it from other terminals too, turn on **Use zn in other terminals**.
+<Note title="What remote control allows">
+Any program running under your Windows account can use `zn` to read terminal output and send commands to your shells. Remote control is off by default. You can still run `zn version` and `zn --help` while it's off.
+</Note>
 
-### Examples
+Inside Zinc, `zn` is already on your `PATH`. In WSL, Zinc's Bash and zsh scripts make it available for you. To use it outside Zinc, turn on **Use zn in other terminals** on the same settings page, then open a new shell.
 
-```sh title="Any shell" copy="the zn examples"
-zn list                                     # everything open, with ids
-zn pane split right -- htop                 # a pane beside this one, running htop
-zn terminal new --pane 4 --profile wsl:Fedora
-zn workspace new --name api --cwd .         # a workspace in this folder
-zn terminal send --terminal 5 ":w\r"        # types into terminal 5 (\r is Enter)
-zn terminal read --terminal 7 --lines 20    # the last 20 lines of terminal 7
-zn workspace color teal                     # this workspace's color
-zn action "zoom-in"                         # any action, by its name
+### Set up a workspace {#examples}
+
+Here's a shortcut for the [website workspace](/docs/getting-started) from the tutorial. Open PowerShell in your project folder and run these commands.
+
+```powershell title="PowerShell" copy="the workspace example"
+$server = zn workspace new --name Website --cwd .
+$tools = zn pane split right --terminal $server --cwd .
+zn terminal title "Dev server" --terminal $server
+zn terminal title "Git and tests" --terminal $tools
 ```
+
+You should have two panes side by side, both in your project folder. Start your dev server on the left and use the right pane for Git and tests.
+
+Notice that `zn workspace new` returns the ID of the first **terminal** in the workspace. Without `--terminal $server`, you'd split the pane where you ran the script.
+
+### Choosing a target
+
+Run `zn list` to see your open windows, workspaces, panes, and terminals, each with its own ID. IDs stay the same until you close the item or quit Zinc.
+
+Inside Zinc, commands use the terminal you run them from and its pane, workspace, or window. To work somewhere else, pass an ID with `--terminal`, `--pane`, `--workspace`, or `--window`.
+
+For example, if `zn list` shows pane 4, `zn terminal new --pane 4 --profile wsl:Fedora` opens a Fedora tab there.
+
+Outside Zinc, commands that need a target default to the last window you used. Zinc reports the target on stderr.
 
 ### Commands
 
-Commands are `zn <thing> <verb>`.
+| Command | Available actions |
+| --- | --- |
+| `zn window` | list, new, focus, close |
+| `zn workspace` | list, new, focus, close, rename, color, icon, move |
+| `zn pane` | list, split, focus, close |
+| `zn terminal` | list, new, send, read, title, focus, move, close |
 
-| Thing | Verbs |
-|---|---|
-| `window` | list, new, focus, close |
-| `workspace` | list, new, focus, close, rename, color, icon, move |
-| `pane` | list, split, focus, close |
-| `terminal` | list, new, send, read, title, focus, move, close |
+Run `zn pane --help` to see what you can do with panes, or `zn pane split --help` to see which options `split` accepts.
 
-Run inside Zinc, a command acts on the terminal it runs in, and on that terminal's pane, workspace, and window. `--terminal`, `--pane`, `--workspace`, and `--window` aim elsewhere, using ids from `zn list`. Add `--json` for output scripts can read, and run `zn <thing> --help` for the rest.
+You can also run a [keyboard action](/docs/keys) by name. For example, `zn action zoom-in` zooms in on the current pane.
+
+If a command is still running, Zinc normally asks before closing its terminal. Add `--force` to close without asking.
 
 ### In scripts {#zn-scripts}
 
-Commands that open a terminal print its id, so the next command can aim at it. Ids stay the same until Zinc quits. Run outside Zinc, a command acts on the window you used last, and prints which one on stderr.
+Use `zn list --json` to get the list of open terminals and their IDs in a format your script can read.
 
-`zn terminal send` types text as if you typed it. `\r` is Enter and `\e` is Esc, and `\t`, `\n`, `\xHH`, and `\\` work too. Put `-` in place of the text to read it from stdin, with no escapes. Add `--paste` to send it as a paste, which a shell inserts without running.
+**Reading output.** `zn terminal read` prints the visible screen. To include scrollback, ask for a number of lines. With the [workspace example](#examples) above, you can check the last 50 lines of the server log without switching panes.
 
-```sh title="Any shell"
-git diff | zn terminal send --terminal 5 --paste -
+```powershell title="PowerShell"
+zn terminal read --terminal $server --lines 50
 ```
 
-`zn terminal read` prints what's on the screen. `--lines 50` reaches back into the scrollback, and `--ansi` keeps the colors.
+Add `--ansi` to keep colors and text styles.
 
-`close` asks in Zinc first when a command is still running there, and `--force` closes without asking. With [Zinc's debug log](#debug-log) on, each command is logged, but never the text it sends.
+**Sending input.** `zn terminal send` types into a terminal. With the right pane at a shell prompt, you can run `git status` from the original terminal.
+
+```powershell title="PowerShell"
+zn terminal send --terminal $tools "git status\r"
+```
+
+The `\r` presses <kbd>Enter</kbd>. Leave it off to edit the command before running it. You can also send `\e` for <kbd>Esc</kbd>, `\t` for <kbd>Tab</kbd>, `\n` for a newline, `\xHH` for a hex value, and `\\` for a backslash.
+
+To send text from another program, use `-` to read stdin. Zinc passes backslashes through unchanged. Add `--paste` to send the text as a paste. Check which program is listening first. Some shells run pasted commands right away.
+
+With the [debug log](#debug-log) on, Zinc logs which `zn` commands you run but leaves out the text you send.
 
 ### Exit codes
 
 | Code | Meaning |
-|---|---|
-| `0` | Done |
-| `1` | Refused or failed |
-| `2` | Wrong usage |
+| --- | --- |
+| `0` | Success |
+| `1` | Zinc declined the request or the command failed |
+| `2` | Invalid arguments |
 | `3` | Zinc isn't running |
 | `4` | Remote control is off |
 
