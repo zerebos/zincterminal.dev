@@ -1,9 +1,27 @@
 import {describe, expect, test} from "bun:test";
-import {byTable, choiceRows, codeSpans, defaultText, exampleText, kindText, perProfileText, plainText, rangeText, sameValuesAs, settingsPath, tableOf} from "./settings";
+import {byTable, choiceRows, codeSpans, defaultText, exampleText, kindText, matchesSetting, perProfileText, plainText, rangeText, sameValuesAs, settingSearchText, settingsPath, tableOf} from "./settings";
 import type {Setting} from "./types";
 
 
 const setting = (key: string, more: Partial<Setting> = {}): Setting => ({section: "appearance", group: "Font", key, label: key, description: "", kind: "toggle", default: false, choices: [], unit: null, minimum: 0, maximum: null, step: 1, placeholder: null, nullLabel: null, numbersAsNumbers: false, example: null, defaultText: null, profileOverridable: false, ...more});
+
+describe("config reference search", () => {
+    test("combines page names, aliases, TOML values, and option text", () => {
+        const item = setting("window.save-state", {
+            searchTerms: "restore session",
+            choices: [{label: "Reopen windows", value: "always", detail: "Restores workspaces."}],
+        });
+        const text = settingSearchText(item, ["General", "Startup and exit"]).toLowerCase();
+        expect(matchesSetting(text, ["session", "general", "reopen"])).toBe(true);
+        expect(matchesSetting(text, ["always", "workspaces"])).toBe(true);
+        expect(matchesSetting(text, ["session", "clipboard"])).toBe(false);
+        expect(matchesSetting(text, [])).toBe(true);
+    });
+
+    test("older exports have no search terms", () => {
+        expect(settingSearchText(setting("font.size"), ["Font"]).trim()).toBe("Font");
+    });
+});
 
 describe("tableOf", () => {
     test.each([

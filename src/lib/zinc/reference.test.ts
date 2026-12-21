@@ -27,6 +27,13 @@ describe("parseReference", () => {
         expect(reference.keys.names.map(n => n.name)).toContain("pgup");
     });
 
+    test("keeps optional search terms and rejects malformed ones", () => {
+        const reference = fakeReference();
+        reference.settings[0]!.searchTerms = "history";
+        expect(parseReference(crlf(reference)).settings[0]!.searchTerms).toBe("history");
+        expect(refusal(r => Object.assign(r.settings[0]!, {searchTerms: 1}))).toContain("searchTerms");
+    });
+
     test("ignores fields it doesn't read", () => {
         const reference = {...fakeReference(), folds: [{lead: "terminal.scrollback-lines"}], somethingNew: true};
         expect(() => parseReference(JSON.stringify(reference))).not.toThrow();

@@ -168,3 +168,13 @@ export function codeSpans(text: string): TextPart[] {
 
 /** A description without its code spans' backticks, for search */
 export const plainText = (text: string) => codeSpans(text).map(part => part.text).join("");
+
+/** Include the choices even when the page links to another setting's values table. */
+export function settingSearchText(setting: Setting, path: string[]) {
+    const choices = setting.choices.flatMap(c => [c.label, c.value, plainText(c.detail ?? "")]);
+    return [...path, setting.searchTerms, ...choices].join(" ");
+}
+
+export function matchesSetting(text: string, words: string[]) {
+    return words.every(word => text.includes(word));
+}

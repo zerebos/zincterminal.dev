@@ -98,6 +98,7 @@ export interface Setting {
 
     /** Empty when Zinc gives none */
     description: string;
+    searchTerms?: string;
     kind: SettingKind;
     default: SettingValue;
     choices: SettingChoice[];

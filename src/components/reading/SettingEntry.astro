@@ -1,7 +1,7 @@
 ---
 // One setting in the config reference... its key, label and description, what it takes, its default,
 // where it is in Settings, and its values when it's a choice. A top-level key shows only the first four.
-import {choiceRows, codeSpans, defaultText, exampleText, kindText, plainText, rangeText, settingsPath, tableOf} from "../../lib/zinc/settings";
+import {choiceRows, codeSpans, defaultText, exampleText, kindText, plainText, rangeText, settingSearchText, settingsPath, tableOf} from "../../lib/zinc/settings";
 import type {Setting, SettingsSection, TopLevelKey} from "../../lib/zinc/types";
 
 interface Props {
@@ -37,7 +37,8 @@ const path = isSetting ? settingsPath(setting, sections) : [];
 const isPerProfile = isSetting && setting.profileOverridable;
 
 // What the filter matches against
-const text = [table ? `${table}.${name}` : name, setting.label, plainText(setting.description), type].join(" ").toLowerCase();
+const text = [table ? `${table}.${name}` : name, setting.label, plainText(setting.description), type,
+    isSetting ? settingSearchText(setting, path) : ""].join(" ").toLowerCase();
 ---
 
 <div class="cfg" id={id} data-text={text}>
