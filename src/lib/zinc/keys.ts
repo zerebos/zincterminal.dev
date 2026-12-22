@@ -285,15 +285,18 @@ export function actionGroups(file: ActionsFile): ActionGroup[] {
                 argument: binding.action.slice(action.name.length).trim(),
             }));
             const argument = action.argument === null ? undefined : argumentsByName.get(action.argument);
+            const takes = argument ? takesText(argument) : "";
+            const variants = argument?.values.map(value => `${action.name} ${value}`) ?? [];
             const keys = keyCaps(bindings, file.keys);
             return {
                 name: action.name,
                 title: action.title,
                 description: action.description,
-                takes: argument ? takesText(argument) : "",
+                takes,
                 keys,
                 match: bindings.map(b => bindingKeys(b, file.keys)),
-                text: [action.name, action.title, action.description, category, ...action.defaultKeys.map(b => b.keys), ...keys.map(k => k.label)].join(" ").toLowerCase(),
+                text: [action.name, action.title, action.description, category, takes, ...variants,
+                    ...action.defaultKeys.map(b => b.keys), ...keys.map(k => k.label)].filter(Boolean).join(" ").toLowerCase(),
             };
         }),
     })).filter(group => group.rows.length > 0);

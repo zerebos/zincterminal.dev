@@ -191,6 +191,9 @@ describe("actionGroups", () => {
     test("says what the argument takes and puts everything searchable in the text", () => {
         const row = actionGroups(file([action("split", [["alt+shift+plus", "right"]], {title: "Split", description: "Split the pane.", argument: "direction"})]))[0]!.rows[0]!;
         expect(row.takes).toBe("right · down · left · up");
-        expect(row.text).toBe("split split split the pane. tabs alt+shift+plus alt+shift+plus");
+        expect(row.text).toContain("split split split the pane. tabs");
+        expect(row.text).toContain(row.takes);
+        expect(row.text).toContain("split left");
+        expect(row.text).toContain("alt+shift+plus");
     });
 });
