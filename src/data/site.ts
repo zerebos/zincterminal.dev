@@ -76,7 +76,7 @@ export const footerProduct: FooterColumn = {
     title: "Product",
     links: [
         {label: "Features", href: "/#workflow"},
-        {label: "Themes", href: "/#themes"},
+        {label: "Appearance", href: "/#themes"},
         {label: "Lit Cell", href: "/lit-cell"},
         {label: "Changelog", href: links.changelog},
         {label: "Download", href: "/#install"}

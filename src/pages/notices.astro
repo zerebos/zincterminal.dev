@@ -17,15 +17,15 @@ const toc: TocEntry[] = [
 
 <ReadingLayout
     title="Zinc's third-party notices"
-    description="The open-source software that ships with Zinc, what each part does, and the license it's under."
+    description="Licenses for the open-source software used in Zinc and on this website."
     kicker="Legal"
     heading="Third-party notices"
     toc={toc}
 >
-    <p slot="intro" class="lead">Zinc is built on open-source software. Here's what ships with it, what each part does, and the license it's under.</p>
-    <p>The same texts come with Zinc, in the <code>Licenses</code> folder next to <code>zinc.exe</code>, and <span class="ui">Settings<span class="sep">›</span>About</span> lists them. <a href="/lit-cell">Lit Cell</a>, Zinc's color scheme, is MIT licensed in <a href={links.litCellRepo}>its own repository</a>.</p>
+    <p slot="intro" class="lead">These are the open-source projects behind Zinc and this website. Select a project to read its license.</p>
+    <p>For Zinc itself, you can find the list in <span class="ui">Settings<span class="sep">›</span>About</span> and the license files in the <code>Licenses</code> folder next to <code>zinc.exe</code>. <a href="/lit-cell">Lit Cell</a> uses the MIT license. See <a href={links.litCellRepo}>its repository</a> for details.</p>
     <h2 id="in-zinc">In Zinc<a class="anchor" href="#in-zinc" aria-label="Link to In Zinc"></a></h2>
-    <p class="for">For <code>{release.version}</code>. Select a row for its license text.</p>
+    <p class="for">Included in Zinc <code>{release.version}</code>.</p>
     <div class="lics">
         {components.map(notice => <NoticeRow notice={notice} />)}
     </div>

@@ -36,8 +36,8 @@ const toc: TocEntry[] = builds.map(build => ({
     tocSummary="Jump to a build"
 >
     <Fragment slot="intro">
-        <p class="lead">What changed in each build, newest first. Builds named <code class="version">0.1.0-dev.N</code> are test builds from before the first release, where N counts the commits behind them.</p>
-        <p class="meta"><span>Not using Zinc yet? <a href="/#install">Download the latest build</a>.</span></p>
+        <p class="lead">What changed in each build, newest first.</p>
+        <p class="meta"><span><a href="/#install">Download the latest version</a></span></p>
     </Fragment>
     {full.map((build, i) => (
         <section class="rel" aria-labelledby={build.id}>
@@ -53,6 +53,7 @@ const toc: TocEntry[] = builds.map(build => ({
     {older.length > 0 && (
         <>
             <h2 id="earlier">Earlier builds<a class="anchor" href="#earlier" aria-label="Link to Earlier builds"></a></h2>
+            <p>Versions marked <code class="version">-dev</code> were test builds leading up to the first stable release.</p>
             <div class="older">
                 {older.map(build => (
                     <details class="old" id={build.id}>
@@ -71,7 +72,7 @@ const toc: TocEntry[] = builds.map(build => ({
         </>
     )}
     <Fragment slot="endnote">
-        <p><b>Found a bug in a build?</b> <a href={links.zincIssues}>Open an issue on GitHub</a> with the version from Settings › About, or email <a href={links.feedback}>{links.feedbackEmail}</a>.</p>
+        <p><b>Found a bug?</b> <a href={links.zincIssues}>Open an issue on GitHub</a> with the version from Settings › About, or email <a href={links.feedback}>{links.feedbackEmail}</a>.</p>
         <Button href={links.zincIssues}>Report an issue</Button>
     </Fragment>
 </ReadingLayout>

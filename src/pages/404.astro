@@ -5,14 +5,14 @@ import Footer from "../components/site/Footer.astro";
 import Header from "../components/site/Header.astro";
 import {footer, links} from "../data/site";
 
-const lead = "Nothing lives at this address. It may have moved, or the link has a typo.";
+const lead = "The page may have moved, or there might be a typo in the link.";
 
 const ways = [
     {title: "Download Zinc", detail: "The latest installer for Windows", href: links.download},
     {title: "Docs", detail: "Install, set up, and script Zinc", href: links.docs},
     {title: "Config reference", detail: "Every setting in config.toml", href: links.config},
     {title: "Changelog", detail: "What changed in each build", href: links.changelog},
-    {title: "Lit Cell", detail: "Zinc's color schemes, for any terminal", href: "/lit-cell"},
+    {title: "Lit Cell", detail: "Zinc's dark and light color schemes", href: "/lit-cell"},
     {title: "Home", detail: "What Zinc is and how it works", href: "/"}
 ];
 ---
@@ -36,7 +36,7 @@ const ways = [
                 </li>
             ))}
         </ul>
-        <p class="feedback">Followed a link from somewhere? Tell us at <a href={links.feedback}>{links.feedbackEmail}</a> so we can fix it.</p>
+        <p class="feedback">Found a broken link? Email <a href={links.feedback}>{links.feedbackEmail}</a> so we can fix it.</p>
     </main>
     <Footer columns={footer} />
 </Base>
