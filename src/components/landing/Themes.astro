@@ -1,5 +1,5 @@
 ---
-// Make it yours... Lit Cell and Lit Cell Light first, then the tuned setups
+// Make it yours... Lit Cell and Lit Cell Light first, then four more layouts
 import type {ImageMetadata} from "astro";
 import {Image} from "astro:assets";
 import litCell from "../../assets/screenshots/gallery-lit-cell.png";
@@ -43,25 +43,25 @@ const litCellTiles: Tile[] = [
 const tunedTiles: Tile[] = [
     {
         name: "Nightfall",
-        caption: "Consolas 12 pt · workspaces in the sidebar, extra padding, block cursor",
+        caption: "Consolas 12 pt · sidebar, extra padding, block cursor",
         image: nightfall,
         alt: "Zinc in the Nightfall scheme, with workspaces in the sidebar and a PowerShell git log"
     },
     {
         name: "Overnight Slumber",
-        caption: "JetBrains Mono NF 11 pt · tabs, bar cursor",
+        caption: "JetBrains Mono NF 11 pt · tabs across the top, bar cursor",
         image: overnightSlumber,
         alt: "Zinc in the Overnight Slumber scheme, with two tabs along the top and a Powerline prompt"
     },
     {
         name: "Peppermint",
-        caption: "Lucida Console 13 pt · workspaces in the sidebar with tabs inside, outlined block cursor",
+        caption: "Lucida Console 13 pt · sidebar, tabs inside panes, outlined block cursor",
         image: peppermint,
-        alt: "Zinc in the Peppermint scheme, with workspaces in the sidebar, two tabs inside the workspace, and a git log and status in cmd"
+        alt: "Zinc in the Peppermint scheme, with workspaces in the sidebar, two tabs in one pane, and a git log and status in cmd"
     },
     {
         name: "Pyrokai Light",
-        caption: "Departure Mono 12 pt · no tabs, underline cursor",
+        caption: "Departure Mono 12 pt · no title bar or tabs, underline cursor",
         image: pyrokaiLight,
         alt: "Zinc in the Pyrokai Light scheme, with no tabs or title bar, only the terminal"
     }
@@ -71,8 +71,8 @@ const tunedTiles: Tile[] = [
 const widths = (image: ImageMetadata, width: number) => [Math.round(width / 2), width, image.width];
 ---
 <Section id="themes" labelledby="yours-title">
-    <SectionIntro eyebrow="Make it yours" title="Tuned setups" titleId="yours-title">
-        Zinc ships with two schemes of its own, <a class="textlink" href="/lit-cell">Lit Cell and Lit Cell Light</a>, and reads the rest from Ghostty's theme format.
+    <SectionIntro eyebrow="Appearance" title="Make it yours" titleId="yours-title">
+        <a class="textlink" href="/lit-cell">Lit Cell and Lit Cell Light</a> are Zinc's default color schemes. You can choose from over 1,000 others or bring your favorite over from Ghostty.
     </SectionIntro>
 
     <div class="gal gal-lit">

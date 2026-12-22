@@ -19,47 +19,47 @@ const glyphs: Line[] = [
 
 const prompt: Line[] = [[pl(["~\\src\\zinc", "blue"], ["main", "green"], ["+2", "yellow"])]];
 
-const fromLibghostty = [
-    {title: "The terminal core", text: "The core reads what programs send, and keeps the screen, the scrollback, and the selection."},
-    {title: "Box lines and Powerline shapes", text: "Ghostty's rasterizer draws them as cell geometry, not font glyphs, so they meet in any font at any line height."}
+const fromGhostty = [
+    {title: "The terminal core", text: "libghostty reads the output from your shell, keeps track of what's on screen, and reflows your scrollback when you resize the window."},
+    {title: "Built-in glyphs", text: "Zinc also uses Ghostty's rasterizer to draw box lines, blocks, Braille, and Powerline separators to fit each cell."}
 ];
 
 const fromZinc = [
-    {title: "A renderer for Windows", text: "Each glyph is drawn once, then placed exactly on its cell."},
-    {title: "Ligatures that keep the grid", text: "Fonts that join => and != into one shape still give each character its own cell."},
-    {title: "Fallback for everything else", text: "CJK, emoji, and symbols your font lacks come from DirectWrite, and stay on the grid too."},
-    {title: "Line height and thickness, yours to tune", text: "Add room between lines, or make the drawn lines heavier or lighter, and they still join."}
+    {title: "A renderer for Windows", text: "Zinc keeps a copy of each glyph in a texture called a glyph atlas. Win2D can then draw a whole screen of text in one batch."},
+    {title: "Ligatures you can edit", text: "With ligatures enabled, your font can join characters like => into a single arrow. Move the cursor onto it and the characters separate again."},
+    {title: "Fallback fonts", text: "If your font is missing a character, Zinc tries your fallback fonts in order before asking Windows to find a match."}
 ];
 ---
 <Section id="core" labelledby="core-title">
     <SectionIntro eyebrow="Under the hood" title="Built on libghostty, drawn by Zinc" titleId="core-title">
-        Zinc's terminal core is <a class="textlink" href={links.libghostty}>libghostty</a>, the same core that powers Ghostty. Everything around it, and the way it reaches your screen, is Zinc's own, written for Windows. Thanks to the Ghostty project and its contributors.
+        Zinc pairs Ghostty's terminal core with a renderer built for Windows. Here's a small detail that's easy to miss until you increase the line height.
     </SectionIntro>
 
     <div class="pair">
         <figure class="zoom-figure">
-            <div class="panel centered" role="img" aria-label="Box drawing glyphs from a font, magnified, with gaps between rows">
+            <div class="panel centered" role="img" aria-label="Illustration of a table with gaps in its vertical borders between rows">
                 <CellZoom lines={glyphs} gap={6} />
             </div>
-            <figcaption class="cap"><b>Drawn from the font.</b> With 20% more line height, each glyph stops short of its cell and the rows come apart.</figcaption>
+            <figcaption class="cap"><b>Using the font.</b> Extra space between rows can leave gaps in the borders of a table.</figcaption>
         </figure>
         <figure class="zoom-figure">
-            <div class="panel centered" role="img" aria-label="The same glyphs drawn by Zinc, magnified, meeting edge to edge">
+            <div class="panel centered" role="img" aria-label="The same table with continuous borders and a solid block that fills its cell">
                 <CellZoom lines={glyphs} />
             </div>
-            <figcaption class="cap"><b>Drawn as cell geometry.</b> Every line reaches the edge of its cell, so it meets its neighbor exactly, and quadrants like ▚ share exactly one corner. <code>font.builtin-glyphs</code></figcaption>
+            <figcaption class="cap"><b>Using built-in glyphs.</b> Zinc draws the lines all the way to the edges of each cell. The rows get farther apart, but the borders still meet.</figcaption>
         </figure>
     </div>
 
     <div class="panel strip" role="img" aria-label="A Powerline prompt, magnified, with segments meeting without seams">
         <div class="zoom-pl"><Lines lines={prompt} /></div>
-        <p class="cap"><b>Powerline, no patched font needed.</b> Separators are drawn as cell geometry, so segments sit flush at any size.</p>
+        <p class="cap"><b>Powerline prompts.</b> The separators fit together even if your font doesn't include them.</p>
     </div>
 
     <div class="split2">
         <div>
-            <h3><Image src={ghosttyIcon} alt="" width={20} height={20} densities={[1, 2]} format="png" />From libghostty</h3>
-            <Points items={fromLibghostty} class="split-points" />
+            <h3><Image src={ghosttyIcon} alt="" width={20} height={20} densities={[1, 2]} format="png" />From Ghostty</h3>
+            <Points items={fromGhostty} class="split-points" />
+            <p class="credit">Thank you to everyone who contributes to <a class="textlink" href={links.libghostty}>Ghostty</a>.</p>
         </div>
         <div>
             <h3><img src="/brand/app-icon-48.png" alt="" width="20" height="20">From Zinc</h3>
@@ -124,8 +124,10 @@ const fromZinc = [
         font-weight: 600;
     }
 
-    .cap code {
-        font-family: var(--font-cascadia);
+    .credit {
+        margin: 20px 0 0;
+        font: 400 14px/20px var(--font-sans);
+        color: var(--ink-muted);
     }
 
     .strip .cap {

@@ -140,6 +140,21 @@ const nav = siteNav.map(({page, ...link}) => ({...link, current: page !== undefi
             gap: 12px;
         }
 
+        /* Let the logo shrink when Download appears. Keep the controls at full size. */
+        .home {
+            flex-shrink: 1;
+            min-width: 0;
+        }
+
+        .home :global(.lockup) {
+            max-width: 100%;
+            object-fit: contain;
+        }
+
+        .tools {
+            flex-shrink: 0;
+        }
+
         .navcta {
             display: none;
         }

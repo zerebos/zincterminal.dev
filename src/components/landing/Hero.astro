@@ -9,14 +9,14 @@ import {links, release} from "../../data/site";
 <section class="wrap hero" aria-labelledby="hero-title">
     <div class="copy">
         <div class="title">
-            <p class="positioning">A precise, native terminal for Windows</p>
+            <p class="positioning">A native terminal for Windows</p>
             <h1 id="hero-title">Every cell, exactly right.</h1>
         </div>
         <div class="pitch">
-            <p class="lead">Workspaces that reopen where you left them, a terminal that tells you when a command finishes or fails, and settings that explain themselves and apply as you change them.</p>
+            <p class="lead">Give each project its own workspace, split it into panes, and open tabs inside each one. Keep an eye on your dev server while you work, and let Zinc tell you when your tests finish.</p>
             <div class="cta">
                 <Button id="hero-download" href={links.download} primary large>Download for Windows</Button>
-                <span class="meta"><span class="version">{release.version}</span> · free<br>Windows 10 version 2004 or later · <a class="textlink" href={links.downloadPortable}>Portable zip</a></span>
+                <span class="meta"><span class="version">v{release.version}</span> · free<br>Windows 10 version 2004 or later · <a class="textlink" href={links.downloadPortable}>Portable zip</a></span>
             </div>
             <InstallCommand class="install" command="winget" comment="# coming soon" />
         </div>

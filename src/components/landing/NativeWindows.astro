@@ -1,35 +1,35 @@
 ---
-// Native Windows... four cards for Mica, the tray, the quick terminal and shell discovery
+// Windows integration
 import Section from "../site/Section.astro";
 import SectionIntro from "../site/SectionIntro.astro";
 import "../../styles/zn/card.css";
 
 const features = [
     {
-        title: "Mica",
-        body: "On Windows 11, the window takes on your wallpaper's tint, as Windows' own apps do.",
-        icon: "<rect x=\"2.5\" y=\"3.5\" width=\"15\" height=\"13\" rx=\"2\"/><path d=\"M2.5 7.5h15\"/>"
+        title: "File Explorer",
+        body: 'Add "Open in Zinc" to the right-click menu for folders and drives. Pick a folder to start a new workspace there.',
+        icon: "<path d=\"M2 6V4.5a1 1 0 0 1 1-1h4l2 2h8a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6ZM2 8h16\"/>"
     },
     {
-        title: "Tray",
-        body: "Zinc keeps running in the notification area, so the quick terminal is always ready. Click its icon to bring your windows back, or right-click it for settings, a new window, or to quit.",
+        title: "Taskbar",
+        body: "Right-click Zinc on the taskbar to open a recent folder or reopen a workspace you just closed.",
         icon: "<rect x=\"2.5\" y=\"3.5\" width=\"15\" height=\"13\" rx=\"2\"/><path d=\"M2.5 13.5h15M11.5 15h1M14 15h1\"/>"
     },
     {
         title: "Quick terminal",
-        body: "A global hotkey opens a terminal from anywhere. It scales and fades in at the middle of the screen, or comes in from any edge you choose.",
+        body: "Bring up a terminal over your editor with a keyboard shortcut. Hide it again and your build keeps running.",
         icon: "<rect x=\"2.5\" y=\"4.5\" width=\"15\" height=\"11\" rx=\"1.5\"/><path d=\"m6 8.5 2 1.5-2 1.5M10 12h3.5\"/>"
     },
     {
         title: "Shell discovery",
-        body: "PowerShell, Command Prompt, WSL, Git Bash, MSYS2, and SSH show up as profiles on their own. Visual Studio's developer shells can too.",
+        body: "Zinc finds the shells you already use, including PowerShell, Git Bash, and your WSL distributions. Each gets its own profile.",
         icon: "<circle cx=\"9\" cy=\"9\" r=\"5.5\"/><path d=\"m13 13 4.5 4.5M6.5 9h5\"/>"
     }
 ];
 ---
 <Section id="windows" labelledby="native-title">
-    <SectionIntro eyebrow="Native Windows" title="Made for Windows, not ported to it" titleId="native-title" titleWidth="18ch">
-        Zinc is a WinUI 3 app that looks and behaves like the rest of your desktop.
+    <SectionIntro eyebrow="Desktop integration" title="Built for Windows" titleId="native-title" titleWidth="18ch">
+        Zinc uses WinUI 3 for its interface. On Windows 11, it even picks up a little color from your wallpaper thanks to Mica.
     </SectionIntro>
     <div class="feat">
         {features.map(feature => (

@@ -8,20 +8,19 @@ import Section from "../site/Section.astro";
 import SectionIntro from "../site/SectionIntro.astro";
 
 const points = [
-    {title: "Explained in plain words", text: "The config key sits underneath, for when you'd rather edit the file."},
-    {title: "Saved to config.toml and applied", text: "There's no Save button. Undo puts the file back as it was when Settings opened."},
-    {title: "Inheritance you can see", text: "A profile shows where a value comes from until it has its own."},
-    {title: "A way back on every change", text: "The reset arrow appears only when a setting differs, and says what the setting goes back to."}
+    {title: "Mix and match", text: "Edit the file directly whenever you like. Zinc picks up your changes as soon as you save it."},
+    {title: "Live previews", text: "See how your font, colors, and spacing look together as you adjust them."},
+    {title: "Per-profile settings", text: "Give Git Bash a larger font or PowerShell a different color scheme without changing your other profiles."},
+    {title: "Changed your mind?", text: "Reset individual settings or undo everything you've changed since opening Settings."}
 ];
 ---
 <Section id="settings" labelledby="tune-title">
     <div class="layout">
         <div class="copy">
-            <SectionIntro eyebrow="Settings" title="Every setting says what it does" titleId="tune-title">
-                Each setting is explained in plain words, with a live preview as you go. Changes apply the moment you make them, and undo is one click away.
+            <SectionIntro eyebrow="Settings" title="One config file, two ways to edit it" titleId="tune-title">
+                Pick a font in Settings, then open <code>config.toml</code>. You'll find your choice right there, with your comments still in place.
             </SectionIntro>
             <Points items={points} />
-            <p class="more">There are hundreds of settings, each one explained like these.</p>
         </div>
         <Screenshot
             class="tune-shot"
@@ -45,12 +44,6 @@ const points = [
     .copy {
         flex: 1 1 340px;
         min-width: 0;
-    }
-
-    .more {
-        margin: 32px 0 0;
-        font: 400 14px/20px var(--font-sans);
-        color: var(--ink-muted);
     }
 
     .layout :global(.tune-shot) {

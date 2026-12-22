@@ -6,12 +6,11 @@ import Section from "../site/Section.astro";
 import SectionIntro from "../site/SectionIntro.astro";
 import {links, release} from "../../data/site";
 
-const missing = [
-    ["Limited accessibility", "No screen reader support for the terminal yet"],
-    ["Sixel images", "Not supported, but kitty graphics are, animations included"],
-    ["English only", "No other languages supported"],
-    ["Importing settings from other terminals", "No migration yet"],
-    // ["Very large colorful output from Git Bash and MSYS2", "Slow in any Windows terminal, but native programs and WSL are fine"],
+const limitations = [
+    ["Screen readers", "Menus and Settings work, but terminal text isn't accessible yet."],
+    ["Inline images", "Zinc supports Kitty graphics but not Sixel."],
+    ["Interface language", "English only."],
+    ["Migration", "Zinc can't import settings from other terminals."]
 ];
 ---
 <Section id="install" labelledby="install-title">
@@ -23,25 +22,28 @@ const missing = [
                 <Button href={links.downloadPortable} large>Portable zip</Button>
                 <a class="textlink" href={links.zincRepo}>Source on GitHub</a>
             </div>
-            <p class="cap">On an ARM64 PC, use <a class="textlink" href={links.downloadArm64}>the ARM64 installer</a> or <a class="textlink" href={links.downloadArm64Portable}>portable zip</a> instead.</p>
-            <p class="cap">Zinc is free and open source. The installer sets it up for your account only, with no administrator prompt, and keeps it up to date. The current build is <span class="version">{release.version}</span>, for {release.requirements}.</p>
-            <p class="cap">Zinc isn't signed yet, so Windows SmartScreen may ask first. If it does, choose <b>More info</b>, then <b>Run anyway</b>.</p>
+            <p class="cap">Windows on Arm? Get the <a class="textlink" href={links.downloadArm64}>ARM64 installer</a> or <a class="textlink" href={links.downloadArm64Portable}>portable zip</a>.</p>
+            <p class="cap">Zinc isn't signed yet, so you may see &ldquo;Windows protected your PC&rdquo; the first time you run it.</p>
             <InstallCommand command="winget" comment="# coming soon" />
-            <p class="cap">Found a bug or have an idea? <a class="textlink" href={links.zincIssues}>Open an issue on GitHub</a>, email <a class="textlink" href={links.feedback}>{links.feedbackEmail}</a>, or join the <a class="textlink" href={links.discord}>Discord</a>.</p>
+            <div class="details">
+                <p class="cap">Zinc <a class="textlink version" href={links.changelog}>v{release.version}</a> &middot; Free and open source &middot; {release.requirements}</p>
+            </div>
+            <p class="cap">Found a bug or have an idea? <a class="textlink" href={links.zincIssues}>Open an issue on GitHub</a>, email <a class="textlink" href={links.feedback}>{links.feedbackEmail}</a>, or join us on <a class="textlink" href={links.discord}>Discord</a>.</p>
         </div>
         <div class="missing">
-            <h3>Not there yet</h3>
-            <p class="intro">What Zinc doesn't do today, so you know before you install.</p>
-            <ul class="miss">
-                {missing.map(([what, status]) => <li><span>{what}</span><span>{status}</span></li>)}
-            </ul>
+            <h3>Known limitations</h3>
+            <dl class="miss">
+                {limitations.map(([label, detail]) => (
+                    <div><dt>{label}</dt><dd>{detail}</dd></div>
+                ))}
+            </dl>
             <p class="roadmap"><a class="textlink" href={links.zincRoadmap}>See the roadmap on GitHub</a></p>
         </div>
     </div>
 </Section>
 
 <style>
-    /* The title has a row to itself, so "Not there yet" starts level with the buttons */
+    /* Keep the download details and limitations aligned below the heading. */
     .layout {
         display: grid;
         grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
@@ -84,6 +86,7 @@ const missing = [
 
     .missing {
         grid-area: missing;
+        container-type: inline-size;
     }
 
     h3 {
@@ -91,33 +94,39 @@ const missing = [
         font: 600 20px/28px var(--font-display);
     }
 
-    .intro {
-        margin: 8px 0 0;
-        font: 400 14px/20px var(--font-sans);
-        color: var(--ink-muted);
+    .details {
+        display: grid;
+        gap: 6px;
     }
 
     .miss {
-        list-style: none;
         margin: 16px 0 0;
-        padding: 0;
-        display: flex;
-        flex-direction: column;
         border-top: 1px solid var(--line);
-    }
-
-    .miss li {
-        display: flex;
-        justify-content: space-between;
-        gap: 16px;
-        padding: 14px 0;
-        border-bottom: 1px solid var(--line);
         font: 400 14px/20px var(--font-sans);
     }
 
-    .miss li span:last-child {
+    .miss div {
+        display: grid;
+        grid-template-columns: 9em 1fr;
+        gap: 16px;
+        padding: 14px 0;
+        border-bottom: 1px solid var(--line);
+    }
+
+    .miss dt {
+        font-weight: 600;
+    }
+
+    .miss dd {
+        margin: 0;
         color: var(--ink-muted);
-        text-align: right;
+    }
+
+    @container (max-width: 365px) {
+        .miss div {
+            grid-template-columns: 1fr;
+            gap: 4px;
+        }
     }
 
     .roadmap {

@@ -12,9 +12,9 @@ import "../../styles/zn/code.css";
 import "../../styles/zn/dot.css";
 
 const points = [
-    {title: "Workspaces, tabs, and splits", text: "Group a project's tabs into a workspace, split them as you like, and find them where you left them next time."},
-    {title: "Shell integration, set up for you", text: "Zinc marks each command in the gutter, so a failure stands out before you read a line. Shell integration works with PowerShell, bash, zsh, fish, nushell, elvish, and osh, and with cmd, most fully through Clink."},
-    {title: "Attention, in words", text: "A dot appears on the tab or workspace, and a notification says what happened."}
+    {title: "A workspace for each project", text: "Keep your editor, server, and tests together. Switch projects from the sidebar and come back to the same layout."},
+    {title: "Spot a failed command", text: "With shell integration, Zinc marks each command in the gutter. A red line runs alongside the output of a failed command."},
+    {title: "Updates from other workspaces", text: "Start a build and switch projects. When a long command finishes, a dot on the workspace tells you whether it succeeded or failed."}
 ];
 
 // The api, docs and prod workspaces' marks in the sidebar.
@@ -26,30 +26,20 @@ const marks: Mark[] = [
     {x: 335, y: 286, width: 26, height: 26, phase: 1100, behind: "color-mix(in srgb, #D45400 50%, var(--mica))"}
 ];
 
-// One `zn <thing> <verb>` line, with the verbs split by magenta pipes
-const thing = (name: string, verbs: string[]): CodeLine => [
-    ["k", "zn"],
-    ` ${name.padEnd(12)}`,
-    ...verbs.flatMap((verb, i) => (i === 0 ? [verb] : [" ", ["p", "|"] as ["p", string], ` ${verb}`]))
-];
-
-const help: CodeLine[] = [
-    [["c", "# zn controls the running Zinc from a script or a shell"]],
-    [["k", "zn"], " ", ["s", "<thing>"], " ", ["s", "<verb>"], " [options] [-- command]"],
+const script: CodeLine[] = [
+    [["c", "# Open a workspace in the current folder"]],
+    ["$build = ", ["k", "zn"], " workspace new --name Zinc --cwd ."],
+    ["$git = ", ["k", "zn"], " pane split right --terminal $build --cwd ."],
     [],
-    thing("window", ["list", "new", "focus", "close"]),
-    thing("workspace", ["list", "new", "focus", "close", "rename", "color", "icon", "move"]),
-    thing("pane", ["list", "split", "focus", "close"]),
-    thing("terminal", ["list", "new", "send", "read", "title", "focus", "move", "close"]),
-    [],
-    [["k", "zn"], " list         ", ["c", "# everything open"]],
-    [["k", "zn"], " action       ", ["c", "# runs any action by its name, as a key would"]],
-    [["k", "zn"], " version      ", ["c", "# zn's version and the running Zinc's"]]
+    [["c", "# Name the two tabs"]],
+    [["k", "zn"], " terminal title ", ["s", '"build"'], " --terminal $build"],
+    [["k", "zn"], " terminal title ", ["s", '"git"'], " --terminal $git"]
 ];
+const copy = script.map(line => line.map(part => typeof part === "string" ? part : part[1]).join("")).join("\n");
 ---
 <Section id="workflow" labelledby="flow-title">
     <SectionIntro eyebrow="Workflow" title="Every project in its place" titleId="flow-title" titleWidth="23ch">
-        A terminal that knows what your commands are doing. Shell integration sets itself up, and when a command finishes, fails, or needs you out of view, Zinc says which and where. Workspaces reopen where you left them.
+        Each pane has its own tabs. Switch from <b>build</b> to <b>server</b> on the left and your Git history stays in view on the right.
     </SectionIntro>
 
     <div class="layout">
@@ -61,26 +51,26 @@ const help: CodeLine[] = [
             width={1100}
             sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 1240px) calc(100vw - 80px), 1160px"
             marks={marks}
-            alt="Zinc with four workspaces in a sidebar, as cards. The api workspace has a red mark because a command failed, docs a green mark because one finished, and prod an amber mark because it needs you. The focused card has three tabs and shows a build, then a test run that failed with exit code 8, with a red bar beside it in the gutter. A second card beside it shows a git log."
+            alt="The zinc workspace has build, server, and notes tabs in the left pane. A red line marks a failed test run in build. The right pane shows git log. In the sidebar, api has a red dot, docs a green one, and prod an amber one."
         />
         <div>
-            <ul class="attn" aria-label="Attention examples">
-                <li><span class="zn-dot zn-dot-error" />Tests failed (exit 8) in workspace 2</li>
-                <li><span class="zn-dot" />Build finished in workspace 3</li>
-                <li><span class="zn-dot zn-dot-caution" />ssh needs you in "prod"</li>
+            <ul class="attn" aria-label="Workspace activity">
+                <li><span class="zn-dot zn-dot-error" />Tests failed in api</li>
+                <li><span class="zn-dot" />Build finished in docs</li>
+                <li><span class="zn-dot zn-dot-caution" />ssh needs attention in prod</li>
             </ul>
-            <p class="cap">The same words appear in Windows notifications.</p>
+            <p class="cap">You can also get Windows notifications while you're working in another app.</p>
         </div>
     </div>
 
     <div class="zncard">
         <div class="zn-text">
-            <h3>Script it with <code>zn</code></h3>
-            <p>Open, arrange, and close windows, workspaces, panes, and terminals in the running Zinc, type into a terminal, and read it back. Set up a project's layout with one script. Turn it on in <b>Settings › Terminal › Command line</b>.</p>
-            <p>Inside a Zinc terminal, <code class="zn-inline">zn</code> acts on that terminal and its pane, workspace, and window. Outside, it acts on the window you used last.</p>
-            <p class="docs-link"><a class="textlink" href={`${links.docs}#zn`}>The zn CLI in the docs</a></p>
+            <h3>Set up a workspace with <code>zn</code></h3>
+            <p>Open PowerShell in Zinc, navigate to your project folder, and run this script. You'll get a new workspace with two panes side by side, one for builds and one for Git.</p>
+            <p>You'll need to enable <b>Remote control</b> in Settings first.</p>
+            <p class="docs-link"><a class="textlink" href={`${links.docs}#zn`}>More about the zn CLI</a></p>
         </div>
-        <CodeBlock name="zn --help" lines={help} copy="zn --help" copyLabel="Copy command" copyDuration={1600} />
+        <CodeBlock name="PowerShell" lines={script} copy={copy} copyLabel="Copy script" copyDuration={1600} />
     </div>
 </Section>
 
