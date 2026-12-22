@@ -1,59 +1,54 @@
 # Zinc brand guidelines
 
-This is the source of truth for Zinc's name, identity, in-app branding and bundled color schemes. It is written for implementation: wherever a value matters, the exact value is given. How Zinc's words are written lives in the two writing guides in `writing/`.
+This guide covers Zinc's name and visual identity, along with how to introduce the app. For help with wording, see [Writing for Zinc](writing/writing.md) and the [interface guide](writing/ux-writing.md).
 
 ## 1. The idea
 
-A terminal is a grid of cells, and everything it shows comes from deciding, cell by cell, what is lit. Zinc's identity takes that literally. **Lit cells on a dark phosphor screen** is the whole visual language: the mark is built from whole cells, the app icon is a little dot-matrix screen, and in-app accents behave like lit pixels.
+The Zinc logo takes its shape from a terminal's grid of cells and its green from old phosphor displays. There's a connection to the name, too. Copper-doped zinc sulfide was one of the phosphors used to make those screens glow green.
 
-The name ties in quietly. Copper-doped zinc sulfide is the classic phosphor, and it glows green. The icon tells the "screen" story visually, so the name doesn't have to explain it.
+The logo came first. [Lit Cell](https://zincterminal.dev/lit-cell) started with the idea of making the terminal itself look a little more like the logo. Look closely at the background of the default dark scheme. What looks black at first has a hint of green.
+
+Keep the Windows controls familiar. A small detail like the lit cell that appears on a workspace when a build finishes is enough to bring the logo into the interface. Inside the terminal, respect the colors people choose, even if there's no green in sight.
 
 ## 2. Name
 
-- **Zinc**, capitalized, in prose. The wordmark is always lowercase: `zinc`.
-- App executable: `Zinc.exe`. CLI: **`zn`**. Zn is zinc's chemical symbol, so the command echoes the same story as the name and the icon. (Windows can't give one GUI executable a console, so the two are separate binaries, the same split as VS Code's `Code.exe` and `code`.)
-- Website: **zincterminal.dev**. The domain needs "terminal" to be findable; the product name doesn't.
-- Never "Zinc Terminal" as the product name. Where context is needed, use the descriptor: "Zinc, a precise, native terminal for Windows."
-- Ghostty lineage line (About page, README): *"Zinc: what makes ghosts glow in the dark."* This is a story nod to libghostty, never a visual one.
+Use **Zinc** in prose. The lowercase **zinc** is the wordmark. Use **zincterminal.dev** for the website. Leave "Terminal" out of the product name.
+
+The app is `Zinc.exe`. The command-line tool is `zn`, after the chemical symbol for zinc (Zn).
 
 ## 3. Positioning
 
-**Descriptor:** A precise, native terminal for Windows. Use it wherever someone may not know what Zinc is yet; the tagline never stands alone.
+| Where | Copy |
+| --- | --- |
+| Short description | A native terminal for Windows |
+| One sentence | Zinc is a native terminal for Windows built around workspaces. |
+| Tagline | *Every cell, exactly right.* |
 
-**One line:** Zinc is a precise, native terminal for Windows, organized around how you work and built on libghostty.
+On the homepage, the short description tells people what Zinc is. The tagline ties the logo to the care that goes into drawing each cell. Use the space beside it to show what working in Zinc is like.
 
-**Tagline:** *Every cell, exactly right.*
+Start with what happens when you have several things running at once. Plenty of terminals have tabs and splits. The detail worth showing is that **each pane has its own tabs**.
 
-Claims come in a fixed order. Lead with the first; never lead with the last two.
+> Switch from your editor to a shell in the left pane and your dev server stays in view on the right. Start your tests, then switch to another project's workspace. Zinc can let you know when the tests finish.
 
-1. **Workflow: the headline.** Workspaces that reopen where you left them, automatic shell integration and the attention system. "A terminal that knows what your commands are doing." On the website, this section's heading is *Every project in its place*.
-2. **Precise in how you tune it.** Hundreds of settings, each explained in plain words, applied the moment you change it, and one click from undo. Lead with the clarity; the depth is the supporting fact.
-3. **Native Windows polish: the proof of care.** WinUI 3, Mica, tray, global hotkey, per-DPI icons, automatic shell discovery.
-4. **Rendering: proof, credited.** Built on libghostty, with Ghostty's rasterizer for box drawing and Powerline shapes, and Zinc's own Windows renderer, ligatures that keep the grid, and font fallback. Always present it alongside the libghostty credit, never as Zinc's invention.
-5. **Speed: a given, not a headline.** No "fastest" or comparative speed claims until benchmarks are published.
-6. **Customization depth: show it, don't claim it.** Power users who tune ("rice") their setups respond to seeing them, so use screenshots of tuned Zinc windows and a theme gallery, not the word "flexible". Avoid counting settings against other terminals: it's a moving target, and it frames Zinc against them rather than on its own terms.
+Choose the example that fits the reader. Someone coming from another terminal might want to know whether their shell and shortcuts work. Someone who keeps their config in Git might appreciate that changing a font in Settings leaves their comments in `config.toml` intact.
 
-The tagline stays *Every cell, exactly right.* It reads as a promise of care, not a rendering claim, so it works above a page that leads with workflow.
+When describing how Zinc works, give [Ghostty](https://ghostty.org) credit for the terminal engine. Zinc uses libghostty to keep track of what's on screen and its own Windows renderer to draw it.
 
-**Audience:** developers on Windows who live in the terminal and move between PowerShell, WSL, Git Bash and SSH; people who've used Ghostty, kitty or WezTerm elsewhere; people who notice when a prompt segment doesn't join.
+Let people see the details for themselves. Show a few different layouts and color schemes, or increase the line height so they can see how the borders of a table still meet. Avoid comparisons based on setting counts or unpublished benchmarks.
 
 ## 4. Voice
 
 Zinc is a serious tool built by someone who enjoys working on it. Both should come through.
 
-In the app, Zinc is calm and precise. It gets out of your way, but notices things for you. When a command fails, tell people which workspace and tab to check.
+How much room you have for personality depends on what the reader is doing. Here's how Zinc talks about the same feature in three places.
 
-There's more room for the person behind Zinc in the README and release notes. Explain why you gave each pane its own tabs. Thank the people who tested a preview. When the first stable release ships, it's fine to be excited about it.
+- **On the homepage**, give people something to try. "Pick a font in Settings, then open `config.toml`. You'll find your choice right there, with your comments still in place."
+- **In the README**, there's room for the story behind that decision. "After building [Ghostty Config](https://zerebos.com/projects/ghostty-config/), I figured it'd be a little silly if I had to dig through a config file to change the font in my own terminal."
+- **In Settings**, someone just changed their font. "Saved to config.toml and applied" tells them what they need to know.
 
-The homepage gives people a reason to try Zinc. Show them what changes when they switch tabs in one pane and what stays visible in the other. Let them decide whether that would make their day easier.
+Even within the app, there's a difference between welcoming someone for the first time and interrupting them in the middle of a build. "Let's get a few things set up" works in Welcome. If a build fails, lead with what failed and where.
 
-For examples and wording conventions, follow [the writing guide](writing/writing.md) for the website, README, docs, and releases, and [the interface guide](writing/ux-writing.md) for the app and mockups. Edit both guides in Zinc's repository. The website sync copies them here.
-
-**Ghostty lineage**
-- Say: "built on libghostty", "uses Ghostty's terminal engine", "the same core that powers Ghostty". Credit it in the About page, README and docs.
-- Never say "Ghostty for Windows", "a Ghostty port", or anything implying an official Ghostty project.
-- Never borrow Ghostty's visuals: no ghosts, its icon style or its colors.
-- In the interface, don't compare Zinc to other terminals at all (see [the interface guide](writing/ux-writing.md)).
+Follow [Writing for Zinc](writing/writing.md) for the website, README, docs, and release notes. Use [Writing Zinc's interface](writing/ux-writing.md) for the app, mockups, and `zn` output. Edit both guides in [Zinc's repository](https://github.com/zerebos/zinc/tree/main/docs). The website sync copies them here.
 
 ## 5. The mark: Quadrant
 
@@ -274,7 +269,7 @@ The exports live in this folder, `brand/` in the website's repository, laid out 
 ## 17. Don't
 
 - Don't add a `>_` prompt, chevrons, ghosts or gears to the mark.
-- Don't use ghosts anywhere, including illustrations. The lineage is told in words only.
+- Don't borrow Ghostty's icon style or color palette. Keep ghosts out of Zinc's branding, including illustrations.
 - Don't separate or overlap the Quadrant blocks, or swap which one is bright.
 - Don't put anything but lit cells in the mark: no smooth shapes, letterforms or diagonals.
 - Don't add glow to anything but lit cells on dark grounds, and use no bloom, blur, scanlines or CRT curvature.
