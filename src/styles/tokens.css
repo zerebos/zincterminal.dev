@@ -57,7 +57,7 @@
     --dot-radius: 20%;
     /* Glow square: 1.5× the pitch, radius 50% of the pitch. */
     --glow-size: 150%;
-    /* Attention dot after a title or in a tab's close-button slot (8 epx; BRAND.md said 6, too easy to miss). */
+    /* Attention dot after a title or in a tab's close-button slot (8 epx). */
     --attention-dot: 8px;
     /* Attention dot on an icon's corner (the sidebar rail): 9 epx with a 1.5px ring in the background color. */
     --attention-dot-corner: 9px;
@@ -111,29 +111,29 @@
     --ink: #EDEFEA;
     /* Secondary text and captions on `ground` and `surface-raised` (dark 10.7:1 / 9.1:1; light 4.6:1 / 5.4:1). Lit Cell white (7) / Lit Cell Light bright black (8). Derived for the website; in the app use `text-secondary`. */
     --ink-muted: #B9C7BE;
-    /* Unlit dot of the screen texture: radius 20% of the pitch, in every grid cell not taken by a lit cell. Dark is the BRAND.md value (#3DF2A0 at 10%); light applies the same 10% to the light accent (extrapolated). */
+    /* Unlit dot of the screen texture: radius 20% of the pitch, in every grid cell not taken by a lit cell. Dark is the BRAND.md value (#3DF2A0 at 10%); light applies the same 10% to the light accent. */
     --dot-unlit: #3DF2A01A;
     /* Accent FILL: primary buttons, switches, selection pills, focus, progress. Dark 11.2:1, light 4.9:1 against Mica. The app sets WinUI's SystemAccentColor ramp to these (Brand.ApplyAccent), replacing Windows' accent. For accent TEXT and links use `accent-text`. */
     --accent: #3DF2A0;
-    /* Accent text and links (WinUI's AccentTextFillColorPrimary: SystemAccentColorLight3 on dark = Lit Cell bright green, Dark2 on light = Lit Cell Light green). 15.0:1 / 6.9:1 against Mica. */
+    /* Accent text and links (WinUI's AccentTextFillColorPrimary: SystemAccentColorLight3 on dark = Lit Cell bright green, Dark2 on light = Lit Cell Light green). 13.3:1 / 6.3:1 against Mica. */
     --accent-text: #86FFC6;
     /* Hover and selected backgrounds: accent at 16% (dark) / 12% (light). Put `ink` text on it, not `accent`. */
     --accent-subtle: #3DF2A029;
     /* Attention dot when work finished out of view or a program sent a notification; the command center's running cell. User-settable: `[notify] finished-color`. */
     --attention: #3DF2A0;
-    /* Needs-you states: the bell, a program waiting. Dark 8.9:1, light 4.9:1 against Mica. User-settable: `[notify] bell-color`. */
+    /* Bell alerts and requests for attention. Dark 8.9:1, light 4.9:1 against Mica. User-settable: `[notify] bell-color`. */
     --caution: #FFB000;
     /* Failed-command marks and a failed progress ring. Red, never amber. Dark 5.9:1, light 5.7:1 against Mica. User-settable: `[notify] failed-color`. */
     --error: #FF6B6B;
-    /* Text and icons on a filled `accent`, and the number in a count pill of any state color (dark 12.9:1 on accent; light 5.4:1). */
+    /* Text and icons on a filled `accent`, and the number in a count pill of any state color (dark 12.8:1 on accent; light 5.4:1). */
     --on-accent: #0F1311;
     /* Keyboard focus: 2px solid outline, 2px offset. Alias of `accent`. */
     --focus-ring: var(--accent);
     /* App text (TextFillColorPrimary) on `mica`, `card-fill`, `control-fill`. */
     --text-primary: #FFFFFF;
-    /* Setting descriptions, notes, the reset arrow's stroke (TextFillColorSecondary). On Mica: dark 10.6:1, light 5.6:1. */
+    /* Setting descriptions, notes, the reset arrow's stroke (TextFillColorSecondary). On Mica: dark 10.2:1, light 6.0:1. */
     --text-secondary: #FFFFFFC5;
-    /* Config keys under a setting, hints (TextFillColorTertiary). WinUI's own value: dark 5.4:1, light 3.4:1 on Mica, so it is for supplementary text that repeats something said elsewhere, never the only label. */
+    /* Config keys under a setting, hints (TextFillColorTertiary). WinUI's own value: dark 5.5:1, light 3.3:1 on Mica, so it is for supplementary text that repeats something said elsewhere, never the only label. */
     --text-tertiary: #FFFFFF87;
     /* Settings cards, scheme tiles' frames (CardBackgroundFillColorDefault). */
     --card-fill: #FFFFFF0D;

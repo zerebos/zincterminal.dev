@@ -52,11 +52,11 @@ Follow [Writing for Zinc](writing/writing.md) for the website, README, docs, and
 
 ## 5. The mark: Quadrant
 
-Two square blocks that share exactly one corner point, like the ▚ "legacy computing" glyph, which is one of the very shapes Zinc's rasterizer draws pixel-perfect.
+The Quadrant mark takes its shape from the terminal glyph `▚`. The two blocks meet at one corner.
 
 - **Top-left block: dim (50%).** Context, what came before.
 - **Bottom-right block: bright (100%).** The focal point, the cursor.
-- The blocks touch at **one corner point only**: never overlapping, never separated.
+- Keep the blocks aligned on the grid. The cells have a little space between them, even at the corner.
 - At 64 px and up, each block is a **6 × 6 grid of lit cells**. At smaller sizes it simplifies; see §7.
 
 **Lit cell (pixel) geometry**
@@ -68,9 +68,9 @@ Two square blocks that share exactly one corner point, like the ▚ "legacy comp
 **Unlit dot (screen texture):** a circle with radius **20% of the pitch**, `#3DF2A0` at **10%**, in every grid cell not occupied by a lit cell. On light grounds the dot is `#0B7A4B` at 10%. The grid must align with the mark.
 
 **Treatments** (in `mark/`)
-- **Rich** for lockups.
+- **Rich** for the dark lockup.
 - **Glow** for large brand moments on Screen, in the dark theme only.
-- **Flat** for everything else, in `#3DF2A0` on dark and `#0B7A4B` on light.
+- **Flat** for the light lockup (`#0B7A4B`) and standalone marks (`#3DF2A0` on dark, `#0B7A4B` on light).
 - **Ink** for one-color reproduction only.
 
 ## 6. App icon: the screen tile
@@ -105,8 +105,8 @@ Every frame from 16 to 64 px is a **hand-placed, whole-pixel master**, not a dow
 
 - All small frames carry the tile's top sheen and a 1 px edge (brighter at the top).
 - The `.ico` must embed the exact masters. Verify the frames aren't resampled.
-- The Windows 11 taskbar uses the **32 px** frame at 100% scaling, so treat 32 as the most important size.
-- For MSIX packaging, the same masters feed the scale-specific PNG assets.
+- Check the 32 px frame on the Windows 11 taskbar at 100% scaling.
+- For scale-specific package assets, use the matching PNG master.
 
 ## 8. Color
 
@@ -120,38 +120,36 @@ Every frame from 16 to 64 px is a **hand-placed, whole-pixel master**, not a dow
 | Amber | `#FFB000` | Caution only. Never in the mark |
 
 ### UI tokens (app chrome)
-Brand colors apply to the **app chrome only**. They never touch terminal content: the user's color scheme always wins. Contrast ratios are measured against Mica (≈ `#202020` dark, ≈ `#F3F3F3` light).
+The table shows the default interface colors. Terminal text and backgrounds follow the selected color scheme. The contrast ratios use solid approximations of Mica (`#202020` in dark mode and `#F3F3F3` in light mode). Check the actual background when using a color on another surface.
 
 | Token | Dark | Light | Use |
 |---|---|---|---|
 | `accent` | `#3DF2A0` (11.2:1) | `#0B7A4B` (4.9:1) | Fills: focus, selected tab, active workspace, primary buttons, switches |
-| `accent-text` | `#86FFC6` (15.0:1) | `#09663F` (6.9:1) | Accent text and links (WinUI's `AccentTextFillColorPrimary`) |
+| `accent-text` | `#86FFC6` (13.3:1) | `#09663F` (6.3:1) | Accent text and links (WinUI's `AccentTextFillColorPrimary`) |
 | `accent-subtle` | accent @16% | accent @12% | Hover and selected backgrounds |
 | `attention` | `#3DF2A0` | `#0B7A4B` | Attention dot, workspace counts |
-| `caution` | `#FFB000` (8.9:1) | `#9A5B00` (4.9:1) | Needs-you states: close-while-running, awaiting input, bell |
+| `caution` | `#FFB000` (8.9:1) | `#9A5B00` (4.9:1) | Bell alerts and requests for attention |
 | `error` | `#FF6B6B` (5.9:1) | `#B42A28` (5.7:1) | Failed-command marks, errors (red, never amber) |
 | `on-accent` | `#0F1311` | `#FFFFFF` | Text and icons on filled accent |
 
-- Offer a setting to follow the Windows accent color; the brand green is the default (`[window] accent`). The app replaces Windows' accent ramp (`SystemAccentColor`) with this one, so WinUI's own controls come out green.
+- Zinc uses its own accent colors by default. Set `accent = "windows"` under `[window]` to use the Windows accent after restarting Zinc.
 - The light theme keeps the green. `accent` becomes `#0B7A4B`, never gray.
 - `accent-text` is Lit Cell's bright green on dark and Lit Cell Light's green on light, so accent text matches terminal output.
-- The website's tokens are in `src/styles/tokens.css`. They carry the full set, including WinUI's own surface and text colors for app mock-ups. When they disagree with this table, this table wins and the tokens get fixed.
+- Keep [the website tokens](../src/styles/tokens.css) and the defaults in [Brand.cs](https://github.com/zerebos/zinc/blob/main/src/Zinc/Brand.cs) in sync with this table.
 - Chrome is nearly colorless unless something is focused, selected or asking for attention.
-- Everything text-bearing meets WCAG AA (4.5:1). Recheck any new surface. In the light theme, `accent`, `caution` and the website's `ink-muted` sit just above 4.5:1 as text on Paper, so keep them off tints.
-- WinUI's `text-tertiary` is only 3.3:1 on light Mica. Use it only where it repeats something said elsewhere (the config key under a setting), never as the only label.
-- The focus ring is `accent`, 2 px solid with a 2 px offset.
+- Aim for at least 4.5:1 contrast for normal text. In light mode, `accent`, `caution`, and the website's `ink-muted` barely clear that threshold on Paper. Check them again on tinted backgrounds.
+- On light Mica, `text-tertiary` is about 3.3:1. Reserve it for supplementary details like the config key below a setting. Keep the setting name and instructions readable on their own.
+- The website focus ring is `accent`, 2 px solid with a 2 px offset.
 
 ## 9. Typography
 
-- **Segoe UI Variable** for all interface text, in WinUI's type ramp. The app uses the theme's text styles, not hand-set sizes, so it follows Windows: `caption` 12/16, `body` 14/20, `body-strong` 14/20 semibold, `body-large` 18/24, `subtitle` 20/28, `title` 28/36, `title-large` 40/52, `display` 68/92. Settings pages put titles at `title`, group titles at `body-strong`, setting names at `body`, and descriptions at `caption` in `text-secondary`. Off Windows it falls back to the platform's system UI face.
+- **Segoe UI Variable** for all interface text, in WinUI's type ramp. Prefer the built-in WinUI text styles for consistency with Windows. `caption` 12/16, `body` 14/20, `body-strong` 14/20 semibold, `body-large` 18/24, `subtitle` 20/28, `title` 28/36, `title-large` 40/52, `display` 68/92. Settings pages put titles at `title`, group titles at `body-strong`, setting names at `body`, and descriptions at `caption` in `text-secondary`. Off Windows it falls back to the platform's system UI face.
 - **No Geist Mono in the app's interface.** Window titles say "Zinc" in Segoe UI, and counts and the command center use the system font. Geist Mono appears in the app only as outlined artwork, in the About lockup's wordmark.
 - **Geist Mono** is for the website, README and docs: the wordmark (outlined lockups only, never live text), code, and terminal mock-ups (14/18 px, where the line height is the cell height).
-- **Cascadia Mono** sets the config key under each setting (11 px, `text-tertiary`).
+- **Cascadia Mono** for config keys where shown (11 px, `text-tertiary`).
 - The terminal itself uses the user's font. The bundled default is Cascadia Mono NF.
 
 ## 10. Spacing, radius, and elevation
-
-Restrained and precise.
 
 - **Spacing**, as the app uses it: 2, 4, 6, 8, 12, 16, 24, 40, 48 and 64 px. Settings cards sit 4 apart with 16 and 12 padding, 24 separates a card's text from its control, and page margins are 40.
 - **Radius:**
@@ -166,39 +164,43 @@ Restrained and precise.
 
 ## 11. Motion
 
-The attention dot's pulse is the brand's motion: opacity 100% → 35% → 100% over 1.6 s, ease-in-out, until the item is viewed. It starts again when one more tab wants you. Hold steady when Windows "Show animations" is off (`prefers-reduced-motion` on the web). Never scale, bounce or flash. The command center's lit cell is static, because the pulse is reserved for things that need you.
+An attention dot fades from full opacity to 35% and back over 1.6 seconds with ease-in-out timing. In Zinc it repeats until you check the tab. The cell that shows a running command stays still.
 
-The rest is WinUI's own motion, kept short. The sidebar's selection pill slides between items, the undo bar fades and rises over 160 ms, and the welcome page's dots widen into a pill over 200 ms. All of it jumps when animations are off.
+On the website, attention marks in screenshots pulse three times when they come into view, then stop. Keep them steady with reduced motion enabled. In the app, follow the Windows animation setting. Never scale, bounce, or flash an attention dot.
+
+The sidebar selection slides between items. The undo bar fades and rises over 160 ms. In Welcome, the current step widens from a dot into a pill over 200 ms. Skip these transitions when animations are off.
 
 ## 12. Iconography
 
 Zinc's own imagery is the mark, the lit cell and the dot grid. Interface icons are **Segoe Fluent Icons** glyphs (workspace icons, the new-tab menu, navigation), sized 10 to 15 px, and profiles show their shell's icon.
 
-- One icon is drawn: the reset arrow, a left U-turn (Heroicons' arrow-uturn-left, MIT) with a 1.5 stroke in a 14 px box, in `text-secondary`.
-- Segoe Fluent Icons can't be redistributed, so mock-ups outside Windows use plain 1 to 1.2 px line SVGs in their place.
+- For reset, use the left U-turn arrow from Heroicons (`arrow-uturn-left`, MIT) with a 1.5 stroke in a 14 px box, in `text-secondary`.
+- In mockups outside Windows, use simple SVG icons with 1 to 1.2 px strokes.
 - No emoji.
-- Show, don't describe: a cursor shape with its glyph ("Bar ( ┃ )"), a color scheme as a tile in its own colors.
+- Pair a visual sample with its name when it helps people choose, as in the color scheme picker.
 
 ## 13. Brand inside the app
 
-Zinc is a WinUI 3 app on Mica. It uses WinUI's controls and theme resources with Zinc's accent swapped in, and adds a few marks of its own.
+Use WinUI controls and theme resources. Keep the interface familiar when someone chooses the Windows accent or switches to a different terminal color scheme.
 
 **The attention dot is a lit cell.**
 - Shape: rounded square, corner radius 12% of its size. Never a circle.
 - Size: **8 epx** in a tab's close-button slot or after a title. On an icon's corner (the sidebar rail) it's **9 epx with a 1.5 px ring** in the background color.
 - The dot covers the close button, and hovering swaps them, so nothing moves. While a program reports progress and there's no dot, a progress ring takes the slot.
-- Color: `attention` when work finished out of view or a program sends a notification; `caution` when a program is waiting on the user; `error` when the command that finished out of view failed. All three are settings (`[notify] finished-color`, `bell-color`, `failed-color`), and the tokens in §8 are their defaults.
+- Use `attention` for finished commands and notifications, `caution` for bells, and `error` for failed commands and programs that exit with an error. The defaults in section 8 can be changed under `[notify]` with `finished-color`, `bell-color`, and `failed-color`.
 - Pulse: see §11.
 
-**Count pill.** When two or more tabs in a workspace want you, a pill replaces the dot. It's 14 px tall with a 3 px radius, in Segoe UI 10 semibold with `on-accent` text, and capped at `9+`. It takes the most urgent tab's color (red beats amber beats green). The rail has no pill.
+**Count pill.** When two or more tabs in a workspace need attention, replace the dot with a count. Use the most urgent state (error exit, failed command, bell, notification, then finished command) even when someone has customized the colors. Cap the count at `9+`. The collapsed sidebar keeps the dot.
+
+The pill is 14 px tall with a 3 px radius. Use 10 px semibold Segoe UI and the `on-accent` text color.
 
 **Other touches**
 - **Command center** (title row, sidebar mode): 24 px tall, 280 to 520 px wide, 6 px radius, `control-fill`. Idle, it shows a search glyph, then the tab's title and folder ("pwsh  ·  ~\src\zinc"). Running, it shows a still 7 px lit cell and the command with its elapsed time ("cargo build  ·  0:38"). The palette shortcut sits at the right at 50% opacity, and clicking opens the command palette.
 - **Title row:** the 16 px app icon and "Zinc" at `caption` size over the sidebar.
 - **Workspaces:** along the top in a TabView, or in a sidebar (220 px full, 52 px rail). Sidebar items are 36 px tall, 2 px apart, with a 4 px radius. The selected one gets `subtle-selected` and a 3 × 16 px accent pill at its left that slides between items.
-- **Settings:** a Mica window titled "Zinc Settings", with search in a 48 px title bar ("Find a setting"), a 250 px navigation pane, and cards up to 1000 px wide. Each card has the name and reset arrow, description, config key and any error, with the control at the right, 280 px wide (under the text below 440 px). Changes apply at once, and the undo bar says "Saved to config.toml and applied" with "Undo N changes".
+- **Settings:** Keep cards up to 1000 px wide. The standard control is 280 px wide and moves below the label when the card is narrower than 440 px. Add a description when it helps someone choose or explains when a change takes effect. For example, changing the accent requires a restart.
 - **Notices:** WinUI InfoBars, stacked at the window's bottom right (at most 520 px wide, 8 apart).
-- **Destructive actions:** a standard button ("Delete profile"), then a confirmation that states the consequence ("Removes its section from config.toml.") with the action repeated on the accent button.
+- **Destructive actions:** Name the action on both buttons. For example, the confirmation for "Delete profile" explains that the profile and its saved settings will be removed from `config.toml`. The accent button says "Delete profile" again.
 - **Welcome page:** the 48 px app tile before "Welcome to Zinc", because it's the icon people just clicked. The large mark doesn't appear in the app.
 - **About:** the lockup is the heading, centered, with no tagline under it.
 - **Taskbar progress:** use the system states (normal, paused, error) as they are.
@@ -208,7 +210,7 @@ Zinc is a WinUI 3 app on Mica. It uses WinUI's controls and theme resources with
 
 - **Geist Mono Regular, lowercase**, outlined in exported assets.
 - Order: **wordmark, then mark**, like a cursor at the end of a typed line. The mark never comes first.
-- **Scope:** this applies to brand lockups (the Geist Mono wordmark with the Quadrant mark, as on the site, README and About page). OS-native pairings of the app icon and the name in the system font (title bar, taskbar, Start, installer, Settings > Apps) follow Windows' own icon-then-name layout. That's correct, not a violation.
+- Windows puts the app icon before the name in places like the title bar, Start, and the installer. Use the system font and follow that order there.
 - The mark's height equals the ascender height (baseline to the top of the `h`), and it sits on the baseline.
 - The gap is half a monospace character's advance, measured from the end of the text.
 - Clear space is 25% of the ascender height on every side, measured from visible ink. The lockup files' artboards already include it, so never crop them.
@@ -218,32 +220,20 @@ Zinc is a WinUI 3 app on Mica. It uses WinUI's controls and theme resources with
 
 ## 15. Bundled color schemes: Lit Cell
 
-Zinc ships two original schemes built from the identity. **Lit Cell is the default dark scheme and Lit Cell Light the default light scheme.** Users can switch to any other scheme, which is consistent with §8: these are content schemes users choose, not brand colors forced onto content.
+**Lit Cell** is the default dark scheme and **Lit Cell Light** is the default light scheme. Both give the neutrals a slight green tint. Lit Cell uses the same red, green, and amber as Zinc's default dark interface. The light scheme adjusts them for a lighter background.
 
-Lit Cell has its own repository, **[zerebos/lit-cell](https://github.com/zerebos/lit-cell)** (MIT), and that is the source of truth for every value: design tokens in `tokens/`, a spec of what each color is for (`SPEC.md`), and ports for other terminals. It is also in iTerm2-Color-Schemes. Don't copy scheme values into other documents; link to the repository, or generate from its tokens.
+Use the [Lit Cell repository](https://github.com/zerebos/lit-cell) for the palette, contrast checks, and ports to other terminals. Its [specification](https://github.com/zerebos/lit-cell/blob/main/SPEC.md) explains the role of each color. In Lit Cell Light, white and bright white are reserved for fills.
 
-The anchors, for reference:
-
-| | Lit Cell | Lit Cell Light |
-|---|---|---|
-| Background | `#0C110E` | `#F1F4EF` |
-| Foreground | `#CFDDD3` | `#1B2620` |
-| Cursor | `#3DF2A0` | `#0B7A4B` |
-
-**Scheme design notes**
-- Neutrals carry a slight green cast; that is what makes these schemes distinctive.
-- Every text color meets WCAG AA (4.5:1) against its background, and the Lit Cell build checks it. In Light, white and bright white are fills only.
-- Red, green and yellow line up with the UI's `error`, `accent` and `caution` tokens, so a failure looks the same in the terminal and in the chrome.
-- Both were checked against every scheme in iTerm2-Color-Schemes (CIEDE2000). Neither is a copy or near-copy; the closest are After Hours (6.1) for dark and Warm Burnout Light (6.8) for light.
+The website [reads the tokens](../src/data/lit-cell.ts) from the pinned Lit Cell dependency. See [Branding and screenshots](../DEVELOPMENT.md#branding-and-screenshots) to preview a change or update the palette.
 
 ## 16. Assets
 
-The exports live in this folder, `brand/` in the website's repository, laid out as below. Committed images carry no C2PA provenance block, so strip new exports before committing them. A test fails if one is left.
+Paths below are relative to this folder. The [asset tests](../src/brand.test.ts) check the shipped copies against their masters and check for C2PA blocks in the artwork.
 
 | File | Use |
 |---|---|
 | `icon/quadrant.ico` | Final app icon, 16–256 px, hand-placed small frames |
-| `icon/quadrant-{16..256}.png` | Per-size masters (MSIX assets, title bar, tray) |
+| `icon/quadrant-{16..256}.png` | Per-size masters for Windows icons |
 | `mark/quadrant-app-tile.svg` | Vector tile master (96 px and up) |
 | `mark/quadrant-flat.svg`, `-glow.svg`, `-ink.svg`, `-rich.svg` | Mark treatments |
 | `mark/quadrant-construction.png` | Construction sheet |
@@ -262,16 +252,16 @@ The exports live in this folder, `brand/` in the website's repository, laid out 
 
 **On the website:** `public/brand/` ships copies of the files the site uses, and a test keeps each one byte-identical to its source here.
 
-**In the app:** `src/Zinc/Assets/Brand/` holds the app tile and the dark and light lockups, and `src/Zinc/Assets/Zinc.ico` is a copy of `quadrant.ico`. The schemes are bundled from `assets/zinc-themes/`, copied from the Lit Cell repository. The writing guides are edited there, in `docs/`.
+**In the app:** `src/Zinc/Assets/Brand/` holds the app tile and the dark and light lockups, and `src/Zinc/Assets/Zinc.ico` is a copy of `quadrant.ico`. The schemes are bundled from `assets/zinc-themes/`, copied from the Lit Cell repository. Edit the writing guides in [Zinc's docs](https://github.com/zerebos/zinc/tree/main/docs).
 
-**Share images:** use the 1200 × 630 file for `og:image`, with `twitter:card` set to `summary_large_image`. Their text is set in Selawik, Microsoft's open-source stand-in for Segoe UI, because they're rendered outside Windows.
+**Share images:** use the 1200 × 630 file for `og:image`, with `twitter:card` set to `summary_large_image`. Update both sizes, the copy in `public/brand/`, and the image alt text together. Their text is set in Selawik, Microsoft's open-source stand-in for Segoe UI, because they're rendered outside Windows.
 
 ## 17. Don't
 
 - Don't add a `>_` prompt, chevrons, ghosts or gears to the mark.
 - Don't borrow Ghostty's icon style or color palette. Keep ghosts out of Zinc's branding, including illustrations.
 - Don't separate or overlap the Quadrant blocks, or swap which one is bright.
-- Don't put anything but lit cells in the mark: no smooth shapes, letterforms or diagonals.
+- Keep the grid visible in the full-size mark. Use the simplified blocks in the small icon masters listed in section 7.
 - Don't add glow to anything but lit cells on dark grounds, and use no bloom, blur, scanlines or CRT curvature.
 - Don't let brand colors touch terminal content (bundled schemes are fine; they're user-selectable).
 - Don't use amber in the mark or for failures.
