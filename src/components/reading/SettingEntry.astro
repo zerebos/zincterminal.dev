@@ -1,7 +1,7 @@
 ---
 // One setting in the config reference... its key, label and description, what it takes, its default,
 // where it is in Settings, and its values when it's a choice. A top-level key shows only the first four.
-import {choiceRows, codeSpans, defaultText, exampleText, kindText, plainText, rangeText, settingsPath, tableOf} from "../../lib/zinc/settings";
+import {choiceRows, codeSpans, defaultText, exampleText, kindText, plainText, rangeText, settingSearchText, settingsPath, tableOf} from "../../lib/zinc/settings";
 import type {Setting, SettingsSection, TopLevelKey} from "../../lib/zinc/types";
 
 interface Props {
@@ -37,14 +37,15 @@ const path = isSetting ? settingsPath(setting, sections) : [];
 const isPerProfile = isSetting && setting.profileOverridable;
 
 // What the filter matches against
-const text = [table ? `${table}.${name}` : name, setting.label, plainText(setting.description), type].join(" ").toLowerCase();
+const text = [table ? `${table}.${name}` : name, setting.label, plainText(setting.description), type,
+    isSetting ? settingSearchText(setting, path) : ""].join(" ").toLowerCase();
 ---
 
 <div class="cfg" id={id} data-text={text}>
     <div class="cfg-head">
         <h3 class="cfg-key"><a class="cfg-link" href={`#${id}`}>{table && <span class="cfg-sec">{table}.</span>}{name}</a></h3>
         <span class="cfg-label">{setting.label}</span>
-        {isPerProfile && <span class="cfg-tag" title="A profile can set its own">Per profile</span>}
+        {isPerProfile && <span class="cfg-tag" title="You can override this setting for individual profiles">Per profile</span>}
     </div>
     {setting.description && <p class="cfg-desc">{codeSpans(setting.description).map(part => part.isCode ? <code>{part.text}</code> : part.text)}</p>}
     <slot />
@@ -55,13 +56,13 @@ const text = [table ? `${table}.${name}` : name, setting.label, plainText(settin
         {example && <div><dt>Example</dt><dd><code>{name} = {example}</code></dd></div>}
         {path.length > 0 && <div><dt>In Settings</dt><dd><span class="ui">{path.map((step, i) => <>{i > 0 && <><span class="sep">›</span><wbr /></>}{step}</>)}</span></dd></div>}
     </dl>
-    {sameAs && <p class="cfg-same">Takes the same values as <a href={`#${sameAs}`}>{sameAs}</a>.</p>}
+    {sameAs && <p class="cfg-same">Accepts the same values as <a href={`#${sameAs}`}>{sameAs}</a>.</p>}
     {rows.length > 0 && (
         <div class:list={["cfg-choices", {details}]} role="table" aria-label={`Values for ${setting.key}`}>
             <div class="ch-row ch-headrow" role="row">
                 <span role="columnheader">Value</span>
                 <span role="columnheader">In Settings</span>
-                {details && <span role="columnheader">Means</span>}
+                {details && <span role="columnheader">Description</span>}
             </div>
             {rows.map(row => (
                 <div class="ch-row" role="row">

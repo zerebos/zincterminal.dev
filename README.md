@@ -2,11 +2,12 @@
 
 The website for [Zinc](https://zincterminal.dev), a native Windows terminal built on libghostty.
 
-It has seven pages:
+It has eight pages:
 
 - `/` is the Zinc landing page.
 - `/lit-cell` is the page for Lit Cell, Zinc's default color scheme (dark and light).
 - `/docs` is the guide to using Zinc, from installing to the `zn` command line.
+- `/docs/getting-started` walks you through setting up your first workspace.
 - `/docs/config` lists every setting in `config.toml`, generated from Zinc's settings catalog.
 - `/docs/keys` lists every action a key can run, with its default keys, generated from Zinc's action list.
 - `/changelog` says what changed in each build, generated from Zinc's changelog.
@@ -117,7 +118,7 @@ The filter is `src/components/reading/KeysFilter.svelte`. Each action carries it
 
 ## Writing the docs
 
-The docs are one MDX file, `src/content/docs/using-zinc.mdx`, in the `docs` content collection. Its frontmatter holds the title, description, and lead, and the page builds its contents list from the headings. The voice follows `brand/writing/writing.md`.
+The guide and tutorial live in `src/content/docs/` as `using-zinc.mdx` and `getting-started.mdx`. Each file has a title, description, and lead in its frontmatter. `GuideLayout.astro` builds the table of contents from the headings. The voice follows `brand/writing/writing.md`.
 
 - **Settings paths** render as a bold path with `›`. Write one as inline code like `` `Settings > About > Updates` ``, or as any chain of capitalized names joined by ` > `.
 - **Heading ids** come from the text. Give one explicitly with `## The zn CLI {#zn}`.
@@ -146,7 +147,7 @@ Astro's client router swaps one page for the next without a reload, and the chan
 
 ## Layout
 
-- `src/pages/` holds the seven pages. `src/layouts/Base.astro` holds the shared document shell and the no-flash theme script, and `src/layouts/ReadingLayout.astro` holds the sidebar layout for docs, changelog, and notices.
+- `src/pages/` holds the eight pages. `src/layouts/Base.astro` holds the shared document shell and the no-flash theme script, and `src/layouts/ReadingLayout.astro` holds the sidebar layout for docs, changelog, and notices.
 - `src/data/site.ts` holds the links (the downloads, the feedback address, and the Discord among them), the release info, the header's links, and the shared footer. Every page has the same header.
 - `src/components/site/` holds the shared pieces: header, footer, theme switch, page transitions, buttons, sections, and copy buttons.
 - `src/components/landing/` and `src/components/lit-cell/` hold each page's sections.

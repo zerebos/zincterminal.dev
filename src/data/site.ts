@@ -30,6 +30,7 @@ export const links = {
     libghostty: "https://github.com/ghostty-org/ghostty",
 
     docs: "/docs",
+    gettingStarted: "/docs/getting-started",
     config: "/docs/config",
     keys: "/docs/keys",
     changelog: "/changelog",
@@ -85,7 +86,7 @@ export const footerProduct: FooterColumn = {
 export const footerDocs: FooterColumn = {
     title: "Docs",
     links: [
-        {label: "Getting started", href: `${links.docs}#getting-started`},
+        {label: "Getting started", href: links.gettingStarted},
         {label: "Configuration", href: `${links.docs}#configuration`},
         {label: "Shell integration", href: `${links.docs}#shell-integration`},
         {label: "The zn CLI", href: `${links.docs}#zn`},

@@ -8,7 +8,7 @@ export interface ConfigTable {
     table: string;
     title: string;
 
-    /** One sentence, as Markdown */
+    /** Short introduction, as Markdown */
     about: string;
 }
 
@@ -17,27 +17,27 @@ export const profileTable: ConfigTable & {id: string;} = {
     table: "profile.<id>",
     id: "profile",
     title: "Profiles",
-    about: "Each `[profile.<id>]` table is a profile. Besides these keys, it can set its own value for any setting marked \"Per profile\".",
+    about: "Use `[profile.<id>]` to create a profile or customize one Zinc found. You can also override any setting marked \"Per profile\".",
 };
 
-/** The keys before the first table, which the page shows first */
+/** Top-level keys and tables grouped at the start of the reference */
 export const topLevelTable: ConfigTable & {id: string;} = {
     table: "",
     id: "top-level",
     title: "Top level",
-    about: "Keys at the top of the file, before any table.",
+    about: "Put `include`, `default-profile`, and `profile-order` before the first section in `config.toml`. Use separate sections for `[environment]` and `[keys]`.",
 };
 
 export const configTables: ConfigTable[] = [
-    {table: "font", title: "Font", about: "The terminal's font."},
-    {table: "colors", title: "Colors", about: "The color scheme, and colors that override it."},
-    {table: "terminal", title: "Terminal", about: "How the terminal behaves."},
-    {table: "shaders", title: "Shaders", about: "Effects drawn over the terminal."},
-    {table: "window", title: "Window", about: "The window, its workspaces, and its panes. These apply to every profile."},
-    {table: "notify", title: "Notifications", about: "What Zinc does when a command finishes, fails, or rings the bell in a pane you aren't looking at."},
-    {table: "quick-terminal", title: "Quick terminal", about: "The terminal a hotkey brings in from the edge of the screen, wherever you are."},
-    {table: "discover", title: "Finding shells", about: "Which shells Zinc looks for on your PC and lists as profiles. Each is on until you turn it off."},
-    {table: "cli", title: "Command line", about: "What `zn`, Zinc's command-line tool, may do, and where it runs."},
-    {table: "updates", title: "Updates", about: "How Zinc keeps itself up to date."},
-    {table: "debug", title: "Troubleshooting", about: "A log of what Zinc does, for bug reports."}
+    {table: "font", title: "Font", about: "Font family, size, weight, line height, and fallback fonts."},
+    {table: "colors", title: "Colors", about: "Choose a color scheme or override individual colors."},
+    {table: "terminal", title: "Terminal", about: "Cursor appearance, scrollback, shell integration, mouse behavior, and clipboard access."},
+    {table: "shaders", title: "Shaders", about: "Choose which shaders to apply and when to animate them."},
+    {table: "window", title: "Window", about: "Window appearance and behavior, workspace layout, panes, and tabs. These settings apply to all profiles."},
+    {table: "notify", title: "Notifications", about: "Choose how Zinc notifies you when a long command finishes or a program requests a notification."},
+    {table: "quick-terminal", title: "Quick terminal", about: "Set a shortcut for the quick terminal and choose where it appears and when it hides."},
+    {table: "discover", title: "Finding shells", about: "Choose which shells Zinc looks for when creating profiles. Visual Studio developer shells are off by default."},
+    {table: "cli", title: "Command line", about: "Allow `zn` to control Zinc and choose whether to add it to your `PATH`."},
+    {table: "updates", title: "Updates", about: "Choose whether Zinc checks for updates automatically."},
+    {table: "debug", title: "Troubleshooting", about: "Turn on the debug log to help track down a problem."}
 ];

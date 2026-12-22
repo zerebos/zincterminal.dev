@@ -1,8 +1,27 @@
 import {describe, expect, test} from "bun:test";
+import {readFile} from "node:fs/promises";
+import {join} from "node:path";
+import actionsFile from "../../data/generated/zinc-actions.json";
 import {fakeReference} from "./fixtures";
 import {actionGroups, capName, codeForVirtualKey, groupId, keyNameRuns, parseKeys, takesText} from "./keys";
 import type {Action, ActionsFile} from "./types";
 
+
+test("the User Guide binds known keys and actions", async () => {
+    const guide = await readFile(join(import.meta.dir, "../../content/docs/using-zinc.mdx"), "utf8");
+    const shortcuts = guide.split(/^## /m).find(section => section.startsWith("Keyboard shortcuts"));
+    if (!shortcuts) throw new Error("Missing Keyboard shortcuts section in the User Guide.");
+
+    const examples = [...shortcuts.matchAll(/```toml[^\n]*\n(.*?)```/gs)];
+    const config = Bun.TOML.parse(examples.map(match => match[1]).join("\n")) as {keys: Record<string, string>};
+    const names = new Set(actionsFile.actions.map(action => action.name));
+    names.add(actionsFile.keys.unbind);
+    expect(Object.keys(config.keys).length).toBeGreaterThan(0);
+    for (const [keys, action] of Object.entries(config.keys)) {
+        parseKeys(keys, actionsFile.keys);
+        expect(names).toContain(action.replace(/ .*/, ""));
+    }
+});
 
 describe("codeForVirtualKey", () => {
     test.each([
@@ -172,6 +191,9 @@ describe("actionGroups", () => {
     test("says what the argument takes and puts everything searchable in the text", () => {
         const row = actionGroups(file([action("split", [["alt+shift+plus", "right"]], {title: "Split", description: "Split the pane.", argument: "direction"})]))[0]!.rows[0]!;
         expect(row.takes).toBe("right · down · left · up");
-        expect(row.text).toBe("split split split the pane. tabs alt+shift+plus alt+shift+plus");
+        expect(row.text).toContain("split split split the pane. tabs");
+        expect(row.text).toContain(row.takes);
+        expect(row.text).toContain("split left");
+        expect(row.text).toContain("alt+shift+plus");
     });
 });

@@ -38,6 +38,7 @@ const tables: PageTable[] = [
 const anchor = (table: PageTable) => table.id ?? table.table;
 const isProfileTable = (table: PageTable) => table.table === profileTable.table;
 
+const total = tables.reduce((sum, table) => sum + table.settings.length, 0);
 const toc: TocEntry[] = tables.map(table => ({
     label: table.table ? `[${table.table}]` : table.title,
     href: `#${anchor(table)}`,
@@ -48,7 +49,7 @@ const toc: TocEntry[] = tables.map(table => ({
 
 <ReadingLayout
     title="Zinc config reference"
-    description="Every setting in config.toml. Its key, its values, its default, and where to find it in Settings."
+    description="Look up config.toml settings, accepted values, defaults, and where to find them in Zinc."
     current="docs"
     kicker="Docs"
     heading="Config reference"
@@ -58,10 +59,11 @@ const toc: TocEntry[] = tables.map(table => ({
     docs="config"
 >
     <Fragment slot="intro">
-        <p class="lead">Every setting in <code>config.toml</code>. Its key, its values, its default, and where to find it in Settings. For how the file works, see <a href={`${links.docs}#config-file`}>the guide</a>.</p>
-        <p class="meta"><span>For <code>{release.version}</code></span><span>Made from the same list the Settings window uses</span></p>
+        <p class="lead">Look up a setting to see what values it accepts, its default value, and where to find it in Settings.</p>
+        <p>If you're new to <code>config.toml</code>, see <a href={`${links.docs}#configuration`}>Configuration</a> in the User Guide.</p>
+        <p class="meta"><span>For <code>{release.version}</code></span><span>{total} settings</span></p>
     </Fragment>
-    <ConfigFilter client:load total={tables.reduce((sum, table) => sum + table.settings.length, 0)} guide={links.docs} />
+    <ConfigFilter client:load total={total} guide={`${links.docs}#configuration`} />
     {tables.map(table => (
         <section class="cfg-table" aria-labelledby={`h-${anchor(table)}`}>
             <h2 id={anchor(table)}>
@@ -78,13 +80,12 @@ const toc: TocEntry[] = tables.map(table => ({
                     table={table.table === "" || isProfileTable(table) ? table.table : undefined}
                     id={isProfileTable(table) ? `${profileTable.id}.${setting.key}` : undefined}
                 >
-                    {table.table === "" && setting.key === "keys" && <p class="cfg-more">Every action and its default keys are in <a href={links.keys}>Keys and actions</a>.</p>}
+                    {table.table === "" && setting.key === "keys" && <p class="cfg-more">See <a href={links.keys}>Keys and actions</a> for the default shortcuts or <a href={`${links.docs}#customizing-shortcuts`}>learn how to change them</a>.</p>}
                 </SettingEntry>
             ))}
         </section>
     ))}
-    <Note title="Only in the file">
-        <p>A few things have no place in Settings. The guide covers <a href={`${links.docs}#profiles`}>profiles</a> and <a href={`${links.docs}#config-file`}>the file itself</a>.</p>
+    <Note title="Additional config keys">
         {fileOnly.map(entry => <p><code>{entry.key}</code> {entry.text}</p>)}
     </Note>
 </ReadingLayout>

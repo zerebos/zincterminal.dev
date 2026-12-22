@@ -61,6 +61,9 @@ const setting = object({
     group: string,
     label: string,
     description: string,
+    searchTerms: (value, where) => {
+        if (value !== undefined) string(value, where);
+    },
     kind: oneOf(settingKinds),
     default: settingValue,
     choices: array(object({label: string, value: settingValue, detail: nullable(string)})),

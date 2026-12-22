@@ -4,6 +4,7 @@
      * lowercased `data-text`, so this only hides the ones that don't match and the tables left empty.
      */
     import {onMount} from "svelte";
+    import {matchesSetting} from "../../lib/zinc/settings";
 
     const {total, guide}: {total: number, guide: string} = $props();
 
@@ -15,14 +16,15 @@
     const ready = $derived(texts.length > 0);
 
     const term = $derived(query.trim().toLowerCase());
-    const shown = $derived(term ? texts.filter(text => text.includes(term)).length : total);
+    const words = $derived(term.split(/\s+/));
+    const shown = $derived(term ? texts.filter(text => matchesSetting(text, words)).length : total);
 
-    /** Hides the settings that don't match `text`, and the tables left empty */
-    function hide(text: string) {
+    /** Hides settings that don't match all the words and tables left empty */
+    function hide(terms: string[]) {
         for (const table of document.querySelectorAll<HTMLElement>(".cfg-table")) {
             let any = false;
             for (const entry of table.querySelectorAll<HTMLElement>(".cfg")) {
-                entry.hidden = Boolean(text) && !(entry.dataset.text ?? "").includes(text);
+                entry.hidden = !matchesSetting(entry.dataset.text ?? "", terms);
                 any ||= !entry.hidden;
             }
             table.hidden = !any;
@@ -30,7 +32,7 @@
     }
 
     $effect(() => {
-        hide(term);
+        hide(words);
     });
 
     onMount(() => {
@@ -44,7 +46,7 @@
         query = "";
 
         // Now, not when the effect runs, because the browser scrolls before then
-        hide("");
+        hide([]);
         return true;
     }
 
@@ -76,11 +78,11 @@
 <div class={["cfg-filter", {ready}]}>
     <label for="cfg-q" class="sr-only">Filter settings</label>
     <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="6.5" cy="6.5" r="4.5" /><path d="m10 10 4.5 4.5" /></svg>
-    <input id="cfg-q" type="search" placeholder="Filter by key, name, or words, like cursor or opacity" autocomplete="off" spellcheck="false" bind:value={query} />
+    <input id="cfg-q" type="search" placeholder="Filter by key, name, or value" autocomplete="off" spellcheck="false" bind:value={query} />
     <span class="cfg-count" aria-live="polite">{term ? `${shown} of ${total}` : `${total} settings`}</span>
 </div>
 {#if term && shown === 0}
-    <p class="cfg-none">No settings match “{query.trim()}”. Try a shorter word, or <a href={guide}>read the guide</a>.</p>
+    <p class="cfg-none">No settings match “{query.trim()}”. Try a shorter search or see <a href={guide}>Configuration</a> in the User Guide.</p>
 {/if}
 
 <style>
