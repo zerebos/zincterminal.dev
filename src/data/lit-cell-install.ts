@@ -25,8 +25,8 @@ export const terminals: Terminal[] = [
         id: "ghostty",
         name: "Ghostty",
         steps: (n, t) => [
-            {text: `Built in as "${t}" once your Ghostty release includes it. Until then, copy the theme into Ghostty’s themes folder:`, code: `cp ghostty/${n} ~/.config/ghostty/themes/`, file: "shell"},
-            {text: "Then set it in your Ghostty config:", code: `theme = ${n}`, file: "config"}
+            {text: `If "${t}" is already in your theme list, select it there. Otherwise, run this from the Lit Cell repository to copy the theme into Ghostty's themes folder.`, code: `cp ghostty/${n} ~/.config/ghostty/themes/`, file: "shell"},
+            {text: "For the copy you installed, add this line to your Ghostty config.", code: `theme = ${n}`, file: "config"}
         ],
         link: folder("ghostty")
     },
@@ -34,7 +34,7 @@ export const terminals: Terminal[] = [
         id: "wt",
         name: "Windows Terminal",
         steps: (n, t) => [
-            {text: `Paste windows-terminal/${n}.json into "schemes" in settings.json, then set it on a profile:`, code: `"colorScheme": "${t}"`, file: "settings.json"}
+            {text: `Add the contents of windows-terminal/${n}.json to the "schemes" array in settings.json. Then add this line to the profile you want to use.`, code: `"colorScheme": "${t}"`, file: "settings.json"}
         ],
         link: folder("windows-terminal")
     },
@@ -47,31 +47,34 @@ export const terminals: Terminal[] = [
     {
         id: "kitty",
         name: "kitty",
-        steps: n => [{text: `Copy kitty/${n}.conf next to kitty.conf, then add:`, code: `include ${n}.conf`, file: "kitty.conf"}],
+        steps: n => [{text: `Copy kitty/${n}.conf into the same folder as kitty.conf. Add this line to kitty.conf.`, code: `include ${n}.conf`, file: "kitty.conf"}],
         link: folder("kitty")
     },
     {
         id: "wezterm",
         name: "WezTerm",
-        steps: n => [{text: `Copy wezterm/${n}.toml to ~/.config/wezterm/colors/, then set:`, code: `config.color_scheme = "${n}"`, file: "wezterm.lua"}],
+        steps: n => [{text: `Copy wezterm/${n}.toml to ~/.config/wezterm/colors/ and select it in wezterm.lua.`, code: `config.color_scheme = "${n}"`, file: "wezterm.lua"}],
         link: folder("wezterm")
     },
     {
         id: "alacritty",
         name: "Alacritty",
-        steps: n => [{text: "Add the file to import under [general]:", code: `[general]\nimport = ["/path/to/alacritty/${n}.toml"]`, file: "alacritty.toml"}],
+        steps: n => [{text: "Add the path to the theme file to your imports under [general].", code: `[general]\nimport = ["/path/to/alacritty/${n}.toml"]`, file: "alacritty.toml"}],
         link: folder("alacritty")
     },
     {
         id: "foot",
         name: "foot",
-        steps: n => [{text: "Include it under [main]:", code: `[main]\ninclude=/path/to/foot/${n}.ini`, file: "foot.ini"}],
+        steps: n => [{text: "Add the path to the theme file under [main].", code: `[main]\ninclude=/path/to/foot/${n}.ini`, file: "foot.ini"}],
         link: folder("foot")
     },
     {
         id: "konsole",
         name: "Konsole",
-        steps: n => [{text: "Copy the scheme into Konsole’s folder:", code: `cp konsole/${n}.colorscheme ~/.local/share/konsole/`, file: "shell"}],
+        steps: (n, t) => [
+            {text: "From the Lit Cell repository, copy the scheme into Konsole's color scheme folder.", code: `cp konsole/${n}.colorscheme ~/.local/share/konsole/`, file: "shell"},
+            {text: `Choose "${t}" in your profile's appearance settings.`}
+        ],
         link: folder("konsole")
     },
     {
@@ -83,13 +86,13 @@ export const terminals: Terminal[] = [
     {
         id: "zinc",
         name: "Zinc",
-        steps: (_, t) => [{text: `Built in. Open Settings > Appearance and choose ${t}.`}],
+        steps: (_, t) => [{text: `Open Settings > Appearance > Colors and choose ${t} under Color scheme.`}],
         link: {href: "/", text: "Meet Zinc"}
     },
     {
         id: "more",
         name: "30+ more",
-        steps: (_, t) => [{text: `PuTTY, Termux, Rio, Tilda and over 30 more formats come through iTerm2-Color-Schemes. Look for ${t} in its folder for your terminal.`}],
+        steps: (_, t) => [{text: `For PuTTY, Termux, Rio, Tilda, and more, open your terminal's folder in iTerm2-Color-Schemes and look for ${t}.`}],
         link: {href: links.iterm2Schemes, text: "Open iTerm2-Color-Schemes"}
     }
 ];

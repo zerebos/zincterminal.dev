@@ -7,16 +7,16 @@ import {links} from "../../data/site";
 <section class="wrap hero" aria-labelledby="lc-title">
     <div class="top">
         <div class="pitch">
-            <p class="eyebrow"><LitCell pitch={12} />A color scheme for any terminal</p>
+            <p class="eyebrow"><LitCell pitch={12} />A pair of terminal color schemes</p>
             <h1 id="lc-title">Lit Cell</h1>
-            <p class="lead">A phosphor screen, not a neon sign. A dark, quiet ground with a faint green cast, a mint phosphor green, warm amber, and soft pastels you can read all day. Lit Cell Light keeps the same hues, deepened for a pale paper ground.</p>
+            <p class="lead">Lit Cell takes its inspiration from old phosphor displays. Even the background has a hint of green. If you prefer a lighter terminal, Lit Cell Light pairs deeper shades of the same colors with an off-white background.</p>
         </div>
         <div class="actions">
             <div class="buttons">
                 <Button href="#install" primary large>Install Lit Cell</Button>
                 <Button href={links.litCellSpec} large>Read the spec</Button>
             </div>
-            <span class="meta">MIT licensed · In iTerm2-Color-Schemes · Dark and light</span>
+            <span class="meta">MIT licensed · In iTerm2-Color-Schemes · <a class="textlink" href={links.litCellRepo}>Source on GitHub</a></span>
         </div>
     </div>
     <slot />

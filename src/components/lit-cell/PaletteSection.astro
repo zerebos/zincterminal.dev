@@ -6,11 +6,11 @@ import Section from "../site/Section.astro";
 import SectionIntro from "../site/SectionIntro.astro";
 ---
 <Section id="palette" labelledby="pal-title" padding={104}>
-    <SectionIntro eyebrow="The palette" title="Sixteen colors, each with one job" titleId="pal-title" titleWidth="16ch" leadWidth="62ch">
-        Every text color meets WCAG AA, 4.5:1 or better, against its background. The ratio sits under each color, and the few marked fill are for backgrounds only. Click a value to copy it.
+    <SectionIntro eyebrow="Palette" title="Dark and light" titleId="pal-title" titleWidth="16ch" leadWidth="62ch">
+        Click a swatch to copy its hex value. Each text color has a contrast ratio of at least 4.5:1 against its background. Colors marked <b>fill</b> are for backgrounds only.
     </SectionIntro>
     <Palette client:visible panels={panels()} />
-    <p class="note">Selection text is measured against the selection color, not the background. In Lit Cell Light, white and bright white are never used for text.</p>
+    <p class="note">For selected text, the ratio uses the selection background.</p>
 </Section>
 
 <style>

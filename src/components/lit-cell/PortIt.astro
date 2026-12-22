@@ -9,28 +9,28 @@ import SectionIntro from "../site/SectionIntro.astro";
 import {links} from "../../data/site";
 
 const principles = [
-    {title: "A phosphor screen, not a neon sign", text: "The ground is dark and quiet, and most text stays in the foreground color."},
-    {title: "Green is the signature", text: "Green marks the cursor, the active thing, and success. It goes where attention belongs, not everywhere."},
-    {title: "Status colors mean one thing", text: "Red is errors, amber is warnings, and green is success. None of them is decoration."},
-    {title: "No new hues", text: "Need another shade? Mix palette colors by a set amount instead of picking one by eye."}
+    {title: "Start with the foreground", text: "Use the default text color for most of your code. That leaves room for keywords, strings, and comments to stand out."},
+    {title: "Use green for focus", text: "The cursor and active tab are good places for Lit Cell's signature green."},
+    {title: "Pair color with a cue", text: "Use red for errors, amber for warnings, and green for success. Include a label or symbol so the status is clear even without color."},
+    {title: "Mix new shades", text: "For a search highlight, mix 25% yellow into the background. Bump it up to 45% for the current match."}
 ];
 ---
 <Section id="port" labelledby="port-title" padding={104}>
     <div class="layout">
         <div class="spec">
             <SectionIntro eyebrow="Port it" title="Bring Lit Cell to your editor" titleId="port-title" titleWidth="24ch" leadWidth="62ch">
-                The spec says what each color is for, so ports agree on meaning, not just hex values. It covers syntax, diagnostics, diffs, interface roles, and how to derive anything a terminal palette leaves out.
+                The terminal palette gets you most of the way there. The spec covers the rest, from syntax highlighting to the background of the line you're editing.
             </SectionIntro>
             <Points items={principles} class="princ" />
             <div class="buttons">
-                <Button href={links.litCellSpec} primary>Read SPEC.md</Button>
-                <Button href={links.litCellIssues}>List your port</Button>
+                <Button href={links.litCellSpec} primary>Read the spec</Button>
+                <Button href={links.litCellIssues}>Share your port</Button>
             </div>
-            <p class="ports">Ports in other repositories are welcome. Open an issue with a link and it will be listed in the main README.</p>
+            <p class="ports">Made a port? Open an issue with a link so we can add it to the README.</p>
         </div>
         <div class="derived">
             <h3>Derived colors</h3>
-            <p>Surfaces mix foreground into background. Tints mix a palette color into background.</p>
+            <p>Each percentage tells you how much of the named color to mix into the background.</p>
             <DerivedTable client:visible rows={derivedRows()} />
         </div>
     </div>
