@@ -33,7 +33,7 @@
     },
     {
         "name": "Ghostty (libghostty-vt)",
-        "version": "108cacb",
+        "version": "58deb5f",
         "use": "Terminal emulation, the built-in glyphs, Kitty image placeholders",
         "license": "MIT",
         "url": "https://github.com/ghostty-org/ghostty",

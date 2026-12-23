@@ -27,13 +27,13 @@
                 "last"
             ],
             "optional": false,
-            "text": "A workspace number from 1, or last"
+            "text": "A workspace number (starting at 1) or last"
         },
         {
             "name": "optional-profile",
             "values": [],
             "optional": true,
-            "text": "A profile's id, or its position in the profile menu from 1"
+            "text": "A profile ID or menu position (starting at 1)"
         },
         {
             "name": "copy-mode",
@@ -544,7 +544,7 @@
         {
             "name": "copy",
             "title": "Copy",
-            "description": "Copy the selection. \"copy if-selection\" lets the key through to the app when nothing is selected.",
+            "description": "Copy the selection. Use \"copy if-selection\" to pass the shortcut to the program when nothing is selected.",
             "argument": "copy-mode",
             "category": "Clipboard",
             "defaultKeys": [
@@ -561,7 +561,7 @@
         {
             "name": "copy-formatted",
             "title": "Copy with formatting",
-            "description": "Copy the selection with its colors and styles, for pasting into a document or an email.",
+            "description": "Copy the selected text with its colors and formatting.",
             "argument": null,
             "category": "Clipboard",
             "defaultKeys": []
@@ -569,7 +569,7 @@
         {
             "name": "paste",
             "title": "Paste",
-            "description": "Paste the clipboard.",
+            "description": "Paste text from the clipboard.",
             "argument": null,
             "category": "Clipboard",
             "defaultKeys": [
@@ -590,7 +590,7 @@
         {
             "name": "find",
             "title": "Find",
-            "description": "Open the find box.",
+            "description": "Search the terminal's text, including scrollback.",
             "argument": null,
             "category": "Find and scroll",
             "defaultKeys": [
@@ -603,7 +603,7 @@
         {
             "name": "zoom-in",
             "title": "Zoom in",
-            "description": "Make the text 10% bigger.",
+            "description": "Zoom in one step (for example, from 110% to 120%).",
             "argument": null,
             "category": "Zoom",
             "defaultKeys": [
@@ -628,7 +628,7 @@
         {
             "name": "zoom-out",
             "title": "Zoom out",
-            "description": "Make the text 10% smaller.",
+            "description": "Zoom out one step (for example, from 110% to 100%).",
             "argument": null,
             "category": "Zoom",
             "defaultKeys": [
@@ -653,7 +653,7 @@
         {
             "name": "reset-zoom",
             "title": "Reset zoom",
-            "description": "Set the text back to 100%, the configured font size.",
+            "description": "Return to the configured font size (100%).",
             "argument": null,
             "category": "Zoom",
             "defaultKeys": [
@@ -678,7 +678,7 @@
         {
             "name": "scroll-page-up",
             "title": "Scroll page up",
-            "description": "Scroll back a page.",
+            "description": "Scroll up one page.",
             "argument": null,
             "category": "Find and scroll",
             "defaultKeys": [
@@ -691,7 +691,7 @@
         {
             "name": "scroll-page-down",
             "title": "Scroll page down",
-            "description": "Scroll forward a page.",
+            "description": "Scroll down one page.",
             "argument": null,
             "category": "Find and scroll",
             "defaultKeys": [
@@ -704,7 +704,7 @@
         {
             "name": "scroll-to-top",
             "title": "Scroll to top",
-            "description": "Scroll to the start of the scrollback.",
+            "description": "Scroll to the oldest line in scrollback.",
             "argument": null,
             "category": "Find and scroll",
             "defaultKeys": [
@@ -717,7 +717,7 @@
         {
             "name": "scroll-to-bottom",
             "title": "Scroll to bottom",
-            "description": "Scroll to the prompt.",
+            "description": "Return to the latest output.",
             "argument": null,
             "category": "Find and scroll",
             "defaultKeys": [
@@ -730,7 +730,7 @@
         {
             "name": "jump-to-prompt",
             "title": "Jump to prompt",
-            "description": "Scroll to the previous prompt with \"jump-to-prompt previous\", or to the next one with \"jump-to-prompt next\". Without prompt marks, the view scrolls a line. Needs shell integration.",
+            "description": "Jump to the previous or next shell prompt. Without prompt marks from shell integration, scroll one line instead.",
             "argument": "prompt-direction",
             "category": "Find and scroll",
             "defaultKeys": [
@@ -747,7 +747,7 @@
         {
             "name": "select-output",
             "title": "Select command output",
-            "description": "Select the output of the command at the top of the view, or of the last command when the view is at the bottom. Needs shell integration.",
+            "description": "Select the last command's output. When scrolled up, use the command at the top of the view instead. Requires shell integration.",
             "argument": null,
             "category": "Find and scroll",
             "defaultKeys": []
@@ -755,7 +755,7 @@
         {
             "name": "copy-output",
             "title": "Copy command output",
-            "description": "Copy the output of the command at the top of the view, or of the last command when the view is at the bottom. Needs shell integration.",
+            "description": "Copy the last command's output. When scrolled up, use the command at the top of the view instead. Requires shell integration.",
             "argument": null,
             "category": "Clipboard",
             "defaultKeys": []
@@ -763,7 +763,7 @@
         {
             "name": "new-tab",
             "title": "New tab",
-            "description": "Open a tab in the focused pane, or a workspace when \"Tabs inside panes\" is off. With a profile, the tab starts that profile, named by its id or its position in the menu.",
+            "description": "Open a tab in the focused pane. By default it uses the current profile. Turn off \"Tabs inside panes\" to open a new workspace instead.",
             "argument": "optional-profile",
             "category": "Tabs",
             "defaultKeys": [
@@ -812,7 +812,7 @@
         {
             "name": "new-workspace",
             "title": "New workspace",
-            "description": "Open a workspace with the default profile.",
+            "description": "Show the start page for a new workspace. If it's turned off, open the workspace with the default profile.",
             "argument": null,
             "category": "Workspaces and windows",
             "defaultKeys": [
@@ -825,7 +825,7 @@
         {
             "name": "new-window",
             "title": "New window",
-            "description": "Open a window with the default profile.",
+            "description": "Open a window with the workspace start page. If it's turned off, open the default profile instead.",
             "argument": null,
             "category": "Workspaces and windows",
             "defaultKeys": [
@@ -838,7 +838,7 @@
         {
             "name": "reopen-workspace",
             "title": "Reopen closed workspace",
-            "description": "Bring back the workspace closed last: its tabs, splits, and folders.",
+            "description": "Reopen the last workspace you closed, including its tabs, splits, and folders.",
             "argument": null,
             "category": "Workspaces and windows",
             "defaultKeys": []
@@ -846,7 +846,7 @@
         {
             "name": "reopen-window",
             "title": "Reopen closed window",
-            "description": "Bring back the window closed last, where it was: its workspaces, tabs, splits, and folders.",
+            "description": "Reopen the last window you closed in its original position, along with its workspaces, tabs, splits, and folders.",
             "argument": null,
             "category": "Workspaces and windows",
             "defaultKeys": []
@@ -854,7 +854,7 @@
         {
             "name": "duplicate-tab",
             "title": "Duplicate tab",
-            "description": "Open the focused tab's command again, next to it.",
+            "description": "Open a new tab with the same launch command as the focused tab.",
             "argument": null,
             "category": "Tabs",
             "defaultKeys": [
@@ -867,7 +867,7 @@
         {
             "name": "close-tab",
             "title": "Close tab",
-            "description": "Close the focused tab. Closing a pane's last tab also closes the pane.",
+            "description": "Close the focused tab. If it's the last tab in a pane, the pane closes too.",
             "argument": null,
             "category": "Tabs",
             "defaultKeys": [
@@ -880,7 +880,7 @@
         {
             "name": "next-tab",
             "title": "Next tab",
-            "description": "Go to the focused pane's next tab, or to the next workspace when the pane has one tab.",
+            "description": "Go to the next tab in this pane. If there's only one tab, go to the next workspace.",
             "argument": null,
             "category": "Tabs",
             "defaultKeys": [
@@ -893,7 +893,7 @@
         {
             "name": "previous-tab",
             "title": "Previous tab",
-            "description": "Go to the focused pane's previous tab, or to the previous workspace when the pane has one tab.",
+            "description": "Go to the previous tab in this pane. If there's only one tab, go to the previous workspace.",
             "argument": null,
             "category": "Tabs",
             "defaultKeys": [
@@ -906,7 +906,7 @@
         {
             "name": "go-to-workspace",
             "title": "Go to workspace",
-            "description": "Show workspace N, counting from 1. \"last\" shows the last workspace.",
+            "description": "Switch to a workspace by position.",
             "argument": "workspace",
             "category": "Workspaces and windows",
             "defaultKeys": [
@@ -951,7 +951,7 @@
         {
             "name": "split",
             "title": "Split",
-            "description": "Split the focused pane: right, down, left, or up.",
+            "description": "Open a new pane in the chosen direction using the focused tab's profile.",
             "argument": "direction",
             "category": "Panes",
             "defaultKeys": [
@@ -968,7 +968,7 @@
         {
             "name": "duplicate-pane",
             "title": "Duplicate pane",
-            "description": "Split, running the focused tab's command again.",
+            "description": "Open a pane with the focused tab's launch command. Wide panes split to the right and tall panes split down.",
             "argument": null,
             "category": "Panes",
             "defaultKeys": [
@@ -981,7 +981,7 @@
         {
             "name": "focus",
             "title": "Focus pane",
-            "description": "Focus the neighboring pane: left, right, up, or down.",
+            "description": "Move keyboard focus to the neighboring pane in the chosen direction.",
             "argument": "direction",
             "category": "Panes",
             "defaultKeys": [
@@ -1006,7 +1006,7 @@
         {
             "name": "resize",
             "title": "Resize pane",
-            "description": "Move the focused pane's divider: left, right, up, or down.",
+            "description": "Move the focused pane's divider by one step. You can change the step size in Settings > Layout > Pane behavior.",
             "argument": "direction",
             "category": "Panes",
             "defaultKeys": [
@@ -1031,7 +1031,7 @@
         {
             "name": "maximize-pane",
             "title": "Maximize pane",
-            "description": "Fill the workspace with the focused pane, hiding the others. Trigger again to show them. Focusing another pane shows them too.",
+            "description": "Fill the workspace with the focused pane. Repeat the action or focus another pane to bring the others back.",
             "argument": null,
             "category": "Panes",
             "defaultKeys": []
@@ -1039,7 +1039,7 @@
         {
             "name": "close-pane",
             "title": "Close pane",
-            "description": "Close the focused pane and every tab in it, asking first if a command is running in any of them.",
+            "description": "Close the pane and all its tabs. With \"Ask before closing\" on, Zinc asks first if there are multiple tabs or a command is running.",
             "argument": null,
             "category": "Panes",
             "defaultKeys": []
@@ -1047,7 +1047,7 @@
         {
             "name": "profile-menu",
             "title": "Profile menu",
-            "description": "Open the ▾ menu of profiles.",
+            "description": "Open the list of profiles to start a new terminal.",
             "argument": null,
             "category": "Tabs",
             "defaultKeys": [
@@ -1060,7 +1060,7 @@
         {
             "name": "command-palette",
             "title": "Command palette",
-            "description": "Search every command.",
+            "description": "Search for a command, profile, or workspace.",
             "argument": null,
             "category": "Zinc",
             "defaultKeys": [
@@ -1073,7 +1073,7 @@
         {
             "name": "tab-switcher",
             "title": "Go to tab…",
-            "description": "Search this window's tabs by title, folder, or running command, as typing \"@\" in the palette does. Tabs with a dot come first.",
+            "description": "Find a tab by title, workspace, folder, or running command. Typing \"@\" in the command palette opens the same list.",
             "argument": null,
             "category": "Tabs",
             "defaultKeys": [
@@ -1086,7 +1086,7 @@
         {
             "name": "next-attention",
             "title": "Next tab needing attention",
-            "description": "Go to the next tab with a dot: programs that exited with an error first, then failed commands, the bell, programs' notifications, and finished commands.",
+            "description": "Jump to a tab marked with a dot. Zinc checks for program errors first, then failed commands, bells, notifications, and finished commands.",
             "argument": null,
             "category": "Tabs",
             "defaultKeys": []
@@ -1094,7 +1094,7 @@
         {
             "name": "toggle-sidebar",
             "title": "Toggle sidebar",
-            "description": "When workspace-tabs = \"left\", cycle the workspace list through full, rail, and auto-hide. \"toggle-sidebar rail\" or \"toggle-sidebar auto-hide\" switches between that mode and full.",
+            "description": "Cycle through all three sidebar modes. Use \"rail\" (icons only) or \"auto-hide\" to switch between that mode and the full sidebar. Requires the sidebar layout.",
             "argument": "optional-sidebar-mode",
             "category": "Sidebar and title bar",
             "defaultKeys": [
@@ -1107,7 +1107,7 @@
         {
             "name": "toggle-title-bar",
             "title": "Toggle title bar",
-            "description": "When workspace-tabs = \"left\", auto-hide the title bar, or show the title bar again.",
+            "description": "Switch between showing the title bar and hiding it automatically. Requires the sidebar layout.",
             "argument": null,
             "category": "Sidebar and title bar",
             "defaultKeys": []
@@ -1115,7 +1115,7 @@
         {
             "name": "focus-mode",
             "title": "Focus mode",
-            "description": "When workspace-tabs = \"left\", auto-hide the title bar and the workspace list. Trigger again to bring them back.",
+            "description": "Auto-hide the sidebar and title bar together. Repeat to restore their previous settings. Requires the sidebar layout.",
             "argument": null,
             "category": "Sidebar and title bar",
             "defaultKeys": []
@@ -1123,7 +1123,7 @@
         {
             "name": "reload-config",
             "title": "Reload config",
-            "description": "Read config.toml again.",
+            "description": "Reload settings from config.toml.",
             "argument": null,
             "category": "Zinc",
             "defaultKeys": []
@@ -1131,7 +1131,7 @@
         {
             "name": "open-settings",
             "title": "Settings",
-            "description": "Open the settings window.",
+            "description": "Open Settings.",
             "argument": null,
             "category": "Zinc",
             "defaultKeys": [
@@ -1152,7 +1152,7 @@
         {
             "name": "quit-fresh",
             "title": "Quit without saving windows",
-            "description": "Close every window and exit without saving the windows, so Zinc starts with a new window next time.",
+            "description": "Quit Zinc and start with a fresh window next time, even if you usually reopen windows.",
             "argument": null,
             "category": "Zinc",
             "defaultKeys": []
