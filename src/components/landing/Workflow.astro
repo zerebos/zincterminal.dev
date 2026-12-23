@@ -21,9 +21,9 @@ const points = [
 // The app draws prod, a colored workspace that isn't selected, as its color at half strength over mica.
 // Each mark starts at a different point in the pulse, as if they lit up at different times.
 const marks: Mark[] = [
-    {x: 335, y: 153, width: 26, height: 26},
-    {x: 335, y: 220, width: 26, height: 26, phase: 550},
-    {x: 335, y: 286, width: 26, height: 26, phase: 1100, behind: "color-mix(in srgb, #D45400 50%, var(--mica))"}
+    {x: 379, y: 174, width: 30, height: 30},
+    {x: 379, y: 250, width: 30, height: 30, phase: 550},
+    {x: 379, y: 326, width: 30, height: 30, phase: 1100, behind: "color-mix(in srgb, #D45400 50%, var(--mica))"}
 ];
 
 const script: CodeLine[] = [
@@ -51,7 +51,7 @@ const copy = script.map(line => line.map(part => typeof part === "string" ? part
             width={1100}
             sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 1240px) calc(100vw - 80px), 1160px"
             marks={marks}
-            alt="The zinc workspace has build, server, and notes tabs in the left pane. A red line marks a failed test run in build. The right pane shows git log. In the sidebar, api has a red dot, docs a green one, and prod an amber one."
+            alt="The build, server, and notes tabs share the left pane. A red line marks a failed test in build. Git history stays visible on the right in WSL. The sidebar shows a red dot for api, green for docs, and amber for prod."
         />
         <div>
             <ul class="attn" aria-label="Workspace activity">
