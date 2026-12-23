@@ -12,7 +12,7 @@ Follow along as we set up your first workspace, split it into panes, and open a 
 <a href={links.gettingStarted}>Get started &rarr;</a>
 </Note>
 
-Looking for the installer or portable ZIP? [Download and install Zinc](#install).
+Looking for the installer or portable zip? [Download and install Zinc](#install).
 
 ## Workspaces, panes, and tabs
 
@@ -41,7 +41,7 @@ Say you set the workspace folder to `C:\src\website`, then run `cd tests`. With 
 
 Without a workspace folder, both start in your current folder. If the shell doesn't report where you are, Zinc falls back to the workspace folder or, if there isn't one, the profile's starting folder.
 
-You can change this in `Settings > Layout > Panes > New tabs and splits start`. New tabs in a workspace with its own folder always use that folder.
+You can change this in `Settings > Layout > Tabs and splits > Starting folder for new tabs and splits`. New tabs in a workspace with its own folder always use that folder.
 
 ### Splitting and moving {#panes}
 
@@ -64,7 +64,7 @@ To move everything into a new window, right-click the workspace and choose **Mov
 
 Press <kbd>Ctrl+Shift+T</kbd> to open a tab in the focused pane. Use <kbd>Ctrl+Tab</kbd> to switch to the next tab in that pane. If there's only one tab, <kbd>Ctrl+Tab</kbd> switches to the next workspace instead.
 
-Prefer one terminal per pane? Turn off **Tabs inside panes** in `Settings > Layout > Panes`. Now <kbd>Ctrl+Shift+T</kbd> opens a new workspace.
+Prefer one terminal per pane? Turn off **Tabs inside panes** in `Settings > Layout > Tabs and splits`. Now <kbd>Ctrl+Shift+T</kbd> opens a new workspace.
 
 ### Organizing the sidebar
 
@@ -84,7 +84,7 @@ By default, Zinc restores your windows, workspaces, panes, and tabs when you ope
 
 If your shell reports its current folder, Zinc reopens the tab there. Otherwise, it uses the folder the tab started in. See [which shells report their folder](#which-shells) or [set up folder reporting yourself](#folder-reporting).
 
-To start with a new window each time, choose **Start fresh** in `Settings > Layout > When you come back > Reopen windows`.
+To start with a new window each time, choose **Start fresh** in `Settings > General > Startup and exit > When Zinc starts`.
 
 ## In the terminal {#terminal}
 
@@ -98,6 +98,8 @@ Choose **Select output** to see what you'll be copying. If the shell reported th
 | --- | --- |
 | Move the cursor in a command you're typing | Click where you want to edit (requires [shell integration](#shell-integration)) |
 | Select text | Drag to select, double-click a word, or triple-click a line |
+| Select a rectangle (like one column of a table) | Hold <kbd>Alt</kbd> and drag |
+| Move the end of a selection | Hold <kbd>Shift</kbd> and click or drag |
 | Copy a selection | <kbd>Ctrl+C</kbd> or <kbd>Ctrl+Shift+C</kbd> |
 | Paste | <kbd>Ctrl+V</kbd>, <kbd>Ctrl+Shift+V</kbd>, or <kbd>Shift+Insert</kbd> |
 | Open the menu at the cursor | <kbd>Shift+F10</kbd> |
@@ -105,13 +107,19 @@ Choose **Select output** to see what you'll be copying. If the shell reported th
 | Reset the zoom | <kbd>Ctrl+0</kbd> |
 | Scroll a page at a time | <kbd>Shift+PgUp</kbd> or <kbd>Shift+PgDn</kbd> |
 
+To select more than fits in the pane, drag past the top or bottom edge. The farther you drag, the faster Zinc scrolls. If the pane fills the screen, hold the pointer at the edge for a moment to speed up.
+
+<kbd>Shift</kbd> keeps the kind of selection you started with. Double-click a word, then hold <kbd>Shift</kbd> and click another word to select both and everything in between. If you started with a rectangle, you can move the opposite corner with <kbd>Shift</kbd> alone. Use <kbd>Alt+Shift</kbd> and click to turn an existing selection into a rectangle.
+
 When nothing is selected, <kbd>Ctrl+C</kbd> goes to the running program. If you're trying to stop a command and it keeps running, check whether you have text selected.
 
 To keep the terminal's colors and font when pasting into a document, select some text, right-click it, and choose **Copy with formatting**. Turn on `Settings > Terminal > Clipboard > Copy with formatting` to do this every time.
 
+If Zinc warns that pasting could run commands immediately, press <kbd>Ctrl+Enter</kbd> to paste. Pressing <kbd>Enter</kbd> on its own cancels the paste by default.
+
 Prefer to paste with a right-click? Choose **Copy or paste** in `Settings > Terminal > Mouse > Right-click`. A right-click copies the selection if you have one and pastes otherwise. You can still open the menu with <kbd>Shift+F10</kbd>.
 
-When a program like Vim handles the mouse, hold <kbd>Shift</kbd> while dragging to select text in Zinc. <kbd>Ctrl+Wheel</kbd> still zooms the pane.
+When a program like Vim handles the mouse, hold <kbd>Shift</kbd> and drag to start a new selection in Zinc. For a rectangle, hold <kbd>Alt+Shift</kbd> and drag. <kbd>Ctrl+Wheel</kbd> still zooms the pane.
 
 ### Links and file paths {#links}
 
@@ -119,7 +127,7 @@ Hold <kbd>Ctrl</kbd> to underline links and click one to open it. Zinc recognize
 
 Web links open in your browser and email links open in your mail app. A file link shows the file in Explorer without running it. Zinc understands paths from WSL, Git Bash, and MSYS2.
 
-To open links with a plain click, choose **A click** in `Settings > Terminal > Mouse > Open links with`.
+To open links with a plain click, choose **Single click** in `Settings > Terminal > Mouse > Open links with`.
 
 You can also drag a file from Explorer into the terminal to insert its path. Drop `C:\src\website\index.html` into a WSL shell, for example, and you'll usually get `/mnt/c/src/website/index.html`.
 
@@ -145,11 +153,11 @@ Looking for a tab? Type `@` in the palette or press <kbd>Ctrl+Shift+O</kbd> to s
 
 Some actions ask for a little more information right in the palette.
 
-- **Color scheme for this tab** previews each scheme as you move through the list. Press <kbd>Esc</kbd> to go back to the original colors.
-- **Default color scheme** saves your choice in `config.toml`. Profiles can still use their own schemes.
-- **New tab running** opens a tab with the same shell and runs a command (like `npm test`). If Zinc knows your current folder, the new tab starts there too.
-- **New tab in folder** opens a tab in the folder you enter. You can use `~/src` or a path relative to your current folder.
-- **Workspace icon** and **Workspace folder** let you change either one without leaving the terminal.
+- **Change tab color scheme** previews each scheme as you move through the list. Press <kbd>Esc</kbd> to go back to the original colors.
+- **Change default color scheme** saves your choice in `config.toml`. Profiles can still use their own schemes.
+- **Run command in new tab** opens a tab with the same shell and runs a command (like `npm test`). If Zinc knows your current folder, the new tab starts there too.
+- **Open new tab in folder** accepts paths like `~/src` or a path relative to your current folder.
+- **Change workspace icon** and **Set workspace folder** let you change either one without leaving the terminal.
 
 ## Keyboard shortcuts
 
@@ -175,7 +183,7 @@ See <a href={links.keys}>Keys and actions</a> for the full list of defaults. You
 
 Say you'd rather close a tab with <kbd>Ctrl+W</kbd> than <kbd>Ctrl+Shift+W</kbd>.
 
-In `Settings > Keyboard`, search for **Close tab**. Click **+** beside it, press <kbd>Ctrl+W</kbd>, then click **Add**. If another action already uses that shortcut, Zinc tells you which one and offers to **Replace** it.
+In `Settings > Keyboard`, search for **Close tab**. Click **+** beside it, press <kbd>Ctrl+W</kbd>, then click **Add**. If another action already uses that shortcut, choose **Reassign** to move the shortcut to **Close tab**.
 
 Both shortcuts now close a tab. To keep just the new one, click <kbd>Ctrl+Shift+W</kbd> to remove it. The reset arrow beside **Close tab** brings back the defaults.
 
@@ -423,7 +431,7 @@ The **Undo** button at the bottom of Settings restores `config.toml` to the way 
 
 ### The config file {#config-file}
 
-Open `Settings > About > Config file` and click **Open in editor**. By default, the file is at `%APPDATA%\Zinc\config.toml`.
+Open `Settings > General > Configuration > Config file` and click **Open in editor**. By default, the file is at `%APPDATA%\Zinc\config.toml`.
 
 Zinc uses [TOML](https://toml.io). The [config reference](/docs/config) lists the keys you can use. Here's how to set the font size for all your terminals and give Ubuntu a larger font.
 
@@ -449,7 +457,7 @@ New config files start with this line so editors like VS Code with Even Better T
 
 ### Color schemes
 
-Open `Settings > Appearance > Colors > Color scheme` to browse [Lit Cell and Lit Cell Light](/lit-cell) and about 1,200 schemes from iTerm2-Color-Schemes. Click a scheme to preview it, then click **Use** to keep it.
+Open `Settings > Appearance > Colors > Color scheme` to browse [Lit Cell and Lit Cell Light](/lit-cell) and over 1,000 other schemes from iTerm2-Color-Schemes. Click a scheme to preview it, then click **Use** to keep it. If you use separate schemes for light and dark mode, choose **Use for light** or **Use for dark**.
 
 Like a scheme but wish the background were a little darker? Click the pencil on its card. For a bundled scheme, Zinc saves your edits to a copy. Choose **Restore the original** to go back.
 
@@ -478,6 +486,8 @@ To add your own schemes, save each one as a separate file in Ghostty's theme for
 
 Shaders add visual effects to the terminal. Open `Settings > Appearance > Shaders` and choose **Edit shaders**. Click a shader to preview it, then click **Add** to keep it.
 
+Shaders require **Low-latency drawing** in `Settings > Advanced > Rendering`. If you need to turn it on, open a new terminal afterward.
+
 | Shader | Effect | Animated |
 | --- | --- | --- |
 | `scanlines` | Soft dark lines and a light vignette | |
@@ -494,17 +504,17 @@ You can combine shaders, too. Zinc runs them in the order you list them.
 files = ["crt", "cursor-trail"]
 ```
 
-Zinc supports GLSL shaders written in Shadertoy's format, including shaders made for Ghostty. Choose **Add a file** or **Add a folder** from the shader library's dropdown to browse your own collection.
+Zinc supports GLSL shaders written in Shadertoy's format, including shaders made for Ghostty. Choose **Add a file** or **Add a folder** from the shader library's **Folders and files** menu to browse your own collection.
 
 Zinc finds shaders in the `shaders` folder next to `config.toml` automatically. A file there named `crt.glsl` takes the place of the bundled `crt` shader. If a shader doesn't compile, Zinc skips it and tells you which line caused the problem.
 
 ### Backing up your settings {#backup}
 
-Choose **Export settings** in `Settings > About > Settings backup` to save your settings, color schemes, shaders, and window layouts in a ZIP file.
+Choose **Export settings** in `Settings > General > Configuration > Settings backup` to save your settings, color schemes, shaders, and any saved window layout in a zip file.
 
 If you use files outside your settings folder, like a shared config you `include`, Zinc lists them after the export. Copy those files separately.
 
-On the other PC, choose **Import settings** on the same page. Zinc saves a copy of your current settings in the `backups` folder next to `config.toml` before replacing them. If the backup includes a window layout and **Reopen windows** is on, Zinc restores the layout the next time it starts.
+On the other PC, choose **Import settings** on the same page. Zinc saves a copy of your current settings in the `backups` folder next to `config.toml` before replacing them. If you import a window layout, it replaces your saved layout the next time Zinc starts. Choose **Reopen windows** under **When Zinc starts** to open those windows at startup.
 
 ## Zinc in Windows {#windows}
 
@@ -521,14 +531,14 @@ By default, the quick terminal opens on the monitor your pointer is on and hides
 Drag an edge to resize it. Zinc remembers the size on each monitor. Double-click an edge to reset it to the size in `Settings > Quick terminal > Placement`.
 
 <Note title="Shortcut not working?">
-Another app may already be using it. If Zinc shows a notice, close the other app and switch back to Zinc to try again. You can also change the shortcut in `Settings > Quick terminal > Summon > Hotkey`.
+Another app may already be using it. If Zinc shows a notice, close the other app and switch back to Zinc to try again. You can also change the shortcut in `Settings > Quick terminal > Summon > Global shortcut`.
 </Note>
 
 ### In the tray {#tray}
 
 If you closed the last window and Zinc is still in the system tray, click its icon to bring your windows back. To close everything, including the quick terminal, right-click the icon and choose **Quit Zinc**.
 
-In `Settings > Layout > When you come back`, you can choose when Zinc runs.
+In `Settings > General > Startup and exit`, you can choose when Zinc runs.
 
 - **When the last window closes** defaults to **Automatic**. Zinc stays in the tray if you've set a quick terminal shortcut and quits otherwise. Choose **Quit** or **Stay in the tray** to do the same thing every time.
 - **When you sign in to Windows** lets you start Zinc in the tray or open your windows right away. Choose **Start in the tray** if you just want the quick terminal ready when you sign in.
@@ -539,7 +549,7 @@ Opening Zinc again from the Start menu or a shortcut gives you a new window in t
 
 Right-click Zinc on the taskbar and choose a recent folder or profile to open it in a new workspace. You can also reopen a workspace or window you just closed, open a new window, toggle the quick terminal, or open Settings.
 
-To open a workspace straight from File Explorer, turn on **Open in Zinc from File Explorer** in `Settings > Layout > When you come back`. Then right-click a folder or drive and choose **Open in Zinc**. On Windows 11, look under **Show more options**.
+To open a workspace straight from File Explorer, turn on **Open in Zinc from File Explorer** in `Settings > General > Windows integration`. Then right-click a folder or drive and choose **Open in Zinc**. On Windows 11, look under **Show more options**.
 
 For shortcuts and scripts, see [Starting Zinc](#starting-zinc).
 
@@ -547,7 +557,7 @@ For shortcuts and scripts, see [Starting Zinc](#starting-zinc).
 
 If you start `cmd` from the Windows Run dialog or double-click a batch file, Windows can open it in Zinc.
 
-Turn on **Default terminal app** in `Settings > Layout > When you come back`.
+Turn on **Default terminal app** in `Settings > General > Windows integration`.
 
 <Note title="If the switch is disabled">
 Zinc uses the console host that comes with Windows Terminal. Click **Open Windows Settings** and choose **Windows Terminal** as the default terminal app. Preview and Canary work too. Switch back to Zinc and turn on **Default terminal app**.
@@ -561,7 +571,7 @@ If you open the same few terminals every time you work on a project, you can hav
 
 ### Turn it on {#turn-on}
 
-Turn on **Remote control** in `Settings > Terminal > Command line` or add this to `config.toml`.
+Turn on **Remote control** in `Settings > Advanced > Command line` or add this to `config.toml`.
 
 ```toml title="config.toml"
 [cli]
@@ -593,9 +603,9 @@ Notice that `zn workspace new` returns the ID of the first **terminal** in the w
 
 Run `zn list` to see your open windows, workspaces, panes, and terminals, each with its own ID. IDs stay the same until you close the item or quit Zinc.
 
-Inside Zinc, commands use the terminal you run them from and its pane, workspace, or window. To work somewhere else, pass an ID with `--terminal`, `--pane`, `--workspace`, or `--window`.
+Inside Zinc, commands use the terminal you run them from and its pane, workspace, or window. To work somewhere else, choose one target with `--terminal`, `--pane`, `--workspace`, or `--window`. If you give more than one, Zinc uses the first in that list, regardless of command-line order. List commands combine filters.
 
-For example, if `zn list` shows pane 4, `zn terminal new --pane 4 --profile wsl:Fedora` opens a Fedora tab there.
+For example, if `zn list` shows pane 4, `zn terminal new --pane 4 --profile wsl:Fedora` opens a Fedora tab there. If **Tabs inside panes** is off, Zinc opens a new workspace instead.
 
 Outside Zinc, commands that need a target default to the last window you used. Zinc reports the target on stderr.
 
@@ -645,7 +655,7 @@ With the [debug log](#debug-log) on, Zinc logs which `zn` commands you run but l
 | `0` | Success |
 | `1` | Zinc declined the request or the command failed |
 | `2` | Invalid arguments |
-| `3` | Zinc isn't running |
+| `3` | `zn` couldn't connect to Zinc or the connection closed before Zinc replied |
 | `4` | Remote control is off |
 
 ## Installing and updating
@@ -658,16 +668,16 @@ Screen readers can read tabs, menus, and Settings, but they can't read terminal 
 
 ### Install
 
-Choose the installer for automatic updates or the portable ZIP to run Zinc without installing it.
+Choose the installer for automatic updates or the portable zip to run Zinc without installing it.
 
-| Your PC | Installer | Portable ZIP |
+| Your PC | Installer | Portable zip |
 | --- | --- | --- |
-| x64 (most PCs) | <a href={links.download}>x64 installer</a> | <a href={links.downloadPortable}>x64 ZIP</a> |
-| ARM64 (Windows on Arm) | <a href={links.downloadArm64}>ARM64 installer</a> | <a href={links.downloadArm64Portable}>ARM64 ZIP</a> |
+| x64 (most PCs) | <a href={links.download}>x64 installer</a> | <a href={links.downloadPortable}>x64 zip</a> |
+| ARM64 (Windows on Arm) | <a href={links.downloadArm64}>ARM64 installer</a> | <a href={links.downloadArm64Portable}>ARM64 zip</a> |
 
 **Installer.** Run the installer to set up Zinc for your Windows account. You don't need administrator rights.
 
-**Portable ZIP.** Right-click the ZIP, choose **Extract All**, then open `zinc.exe` in the extracted folder. Keep the other files alongside it.
+**Portable zip.** Right-click the zip, choose **Extract All**, then open `zinc.exe` in the extracted folder. Keep the other files alongside it.
 
 <Note title="Zinc isn't signed yet">
 You may see "Windows protected your PC" the first time you run Zinc.
@@ -693,7 +703,7 @@ Closing the last window can leave Zinc running in the [system tray](#tray). If y
 
 To check for an update yourself, go to `Settings > About > Updates` and click **Check for updates**. You can turn off automatic checks there, too.
 
-**Using the portable ZIP?** Download the [latest ZIP](#install) and extract it to a new folder. Portable copies don't update themselves.
+**Using the portable zip?** Download the [latest zip](#install) and extract it to a new folder. Portable copies don't update themselves.
 
 See the [changelog](/changelog) for what's new in each release.
 
@@ -701,7 +711,7 @@ See the [changelog](/changelog) for what's new in each release.
 
 ### Not starting or crashing
 
-If you're using the [portable ZIP](#install), right-click it and choose **Extract All**. Running `zinc.exe` from inside the ZIP or moving it to your desktop on its own leaves behind files Zinc needs.
+If you're using the [portable zip](#install), right-click it and choose **Extract All**. Running `zinc.exe` from inside the zip or moving it to your desktop on its own leaves behind files Zinc needs.
 
 After a crash, check `%APPDATA%\Zinc\crash.log`. Zinc writes to it even when the debug log is off.
 
@@ -724,17 +734,17 @@ You can open `%TEMP%\zinc-startup.log` in Notepad.
 
 If you see boxes in place of icons in your prompt, add a font that includes those icons to `Settings > Appearance > Font > Fallback fonts`.
 
-For other drawing problems, try one of these settings under `Settings > Terminal > Troubleshooting`.
+For other drawing problems, try one of these settings under `Settings > Advanced > Rendering`.
 
 | What you see | What to try |
 | --- | --- |
 | The terminal stops updating or draws over old text | Turn off **Low-latency drawing** and open a new tab. |
-| A tab flashes when you switch back to it | Turn off **Free memory of hidden tabs**. Hidden tabs will keep their graphics memory. This setting only applies with **Low-latency drawing** on. |
+| A tab flashes when you switch back to it | Turn off **Free graphics memory when hidden**. Hidden tabs will keep their graphics memory. This setting only applies with **Low-latency drawing** on. |
 | Graphics glitches in a virtual machine or over Remote Desktop | Turn on **Software rendering** and open a new tab. Drawing with the CPU can be slower. |
 
 ### High memory usage
 
-Under `Settings > About > Troubleshooting`, **Memory** shows how much memory Zinc itself uses and how much the programs running in your terminals use. If memory usage keeps climbing, click **Measure again** and then **Copy details** to include the latest reading in a bug report.
+Under `Settings > Advanced > Troubleshooting`, **Memory usage** shows how much memory Zinc itself uses and how much the programs running in your terminals use. If memory usage keeps climbing, click **Measure again** and then **Copy details** to include the latest reading in a bug report.
 
 ### Trying the default settings {#zinc-config}
 
@@ -745,12 +755,12 @@ set "ZINC_CONFIG=%TEMP%\zinc-test-%RANDOM%.toml"
 zinc.exe
 ```
 
-This copy of Zinc uses a separate config file and doesn't save its windows. If the problem goes away, open `Settings > About > Config file` in the test window and click **Open in editor**. Copy a few settings at a time from [your usual config file](#config-file) until the problem comes back.
+This copy of Zinc uses a separate config file and doesn't save its windows. If the problem goes away, open `Settings > General > Configuration > Config file` in the test window and click **Open in editor**. Copy a few settings at a time from [your usual config file](#config-file) until the problem comes back.
 
 ### The debug log {#debug-log}
 
-Turn on **Debug log** in `Settings > About > Troubleshooting`, reproduce the problem, then click **Copy log**. The copy includes your Zinc and Windows versions. You can turn logging off again once you're done.
+Turn on **Debug log** in `Settings > Advanced > Troubleshooting`, reproduce the problem, then click **Copy log**. The copy includes your Zinc and Windows versions. You can turn logging off again once you're done.
 
 The log is in `%APPDATA%\Zinc\logs\zinc.log` unless you set `ZINC_LOG` to a different path.
 
-Before you <a href={links.zincIssues}>open an issue on GitHub</a>, check the log for anything you'd rather keep private. Include what you did and what happened. For drawing problems, the results from **Run benchmark** in `Settings > About` help too.
+Before you <a href={links.zincIssues}>open an issue on GitHub</a>, check the log for anything you'd rather keep private. Include what you did and what happened. For drawing problems, the results from **Run benchmark** in `Settings > Advanced > Troubleshooting` help too.
