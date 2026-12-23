@@ -20,7 +20,7 @@
     },
     "default-profile": {
       "type": "string",
-      "description": "New tabs open with the profile that has this id."
+      "description": "The profile Zinc uses for new windows and workspaces."
     },
     "profile-order": {
       "type": "array",
@@ -28,6 +28,9 @@
         "type": "string"
       },
       "description": "The menus list profiles in this order, by id."
+    },
+    "window": {
+      "$ref": "#/definitions/window"
     },
     "font": {
       "$ref": "#/definitions/font"
@@ -38,14 +41,8 @@
     "terminal": {
       "$ref": "#/definitions/terminal"
     },
-    "window": {
-      "$ref": "#/definitions/window"
-    },
     "shaders": {
       "$ref": "#/definitions/shaders"
-    },
-    "cli": {
-      "$ref": "#/definitions/cli"
     },
     "notify": {
       "$ref": "#/definitions/notify"
@@ -53,11 +50,14 @@
     "quick-terminal": {
       "$ref": "#/definitions/quick-terminal"
     },
-    "updates": {
-      "$ref": "#/definitions/updates"
+    "cli": {
+      "$ref": "#/definitions/cli"
     },
     "debug": {
       "$ref": "#/definitions/debug"
+    },
+    "updates": {
+      "$ref": "#/definitions/updates"
     },
     "keys": {
       "type": "object",
@@ -98,7 +98,7 @@
         "visual-studio": {
           "type": "boolean",
           "title": "Visual Studio developer shells",
-          "description": "Adds Developer PowerShell and Developer Command Prompt for each Visual Studio install, Build Tools included.",
+          "description": "Adds Developer PowerShell and Developer Command Prompt for each installation, including Build Tools.",
           "default": false
         },
         "ssh": {
@@ -125,6 +125,430 @@
   },
   "additionalProperties": false,
   "definitions": {
+    "window": {
+      "type": "object",
+      "properties": {
+        "save-state": {
+          "enum": [
+            "always",
+            "never"
+          ],
+          "x-taplo": {
+            "docs": {
+              "enumValues": [
+                "Reopen windows. Restores workspaces, splits, tabs, and folders. Commands and terminal output aren't restored.",
+                "Start fresh"
+              ]
+            }
+          },
+          "title": "When Zinc starts",
+          "description": "- Reopen windows (\"always\"). Restores workspaces, splits, tabs, and folders. Commands and terminal output aren't restored.\n- Start fresh (\"never\")",
+          "markdownDescription": "- Reopen windows (`\"always\"`). Restores workspaces, splits, tabs, and folders. Commands and terminal output aren't restored.\n- Start fresh (`\"never\"`)",
+          "default": "always"
+        },
+        "quit-after-last-window-closed": {
+          "type": "boolean",
+          "title": "When the last window closes",
+          "description": "- Automatic (omit this key). Zinc stays in the tray if the quick terminal is visible or its shortcut is available. Otherwise it quits.\n- Quit (true)\n- Stay in the tray (false). Click the tray icon to open a window.",
+          "markdownDescription": "- Automatic (omit this key). Zinc stays in the tray if the quick terminal is visible or its shortcut is available. Otherwise it quits.\n- Quit (`true`)\n- Stay in the tray (`false`). Click the tray icon to open a window."
+        },
+        "launch-at-login": {
+          "enum": [
+            "off",
+            "tray",
+            "windows"
+          ],
+          "x-taplo": {
+            "docs": {
+              "enumValues": [
+                "Don't start Zinc",
+                "Start in the tray. The quick terminal shortcut works without an open window.",
+                "Open Zinc. The \"When Zinc starts\" setting determines which windows open."
+              ]
+            }
+          },
+          "title": "When you sign in to Windows",
+          "description": "- Don't start Zinc (\"off\")\n- Start in the tray (\"tray\"). The quick terminal shortcut works without an open window.\n- Open Zinc (\"windows\"). The \"When Zinc starts\" setting determines which windows open.",
+          "markdownDescription": "- Don't start Zinc (`\"off\"`)\n- Start in the tray (`\"tray\"`). The quick terminal shortcut works without an open window.\n- Open Zinc (`\"windows\"`). The \"When Zinc starts\" setting determines which windows open.",
+          "default": "off"
+        },
+        "confirm-close": {
+          "type": "boolean",
+          "title": "Ask before closing",
+          "description": "Applies when closing multiple tabs at once or interrupting a running command. Zinc uses shell integration to detect running commands.",
+          "default": true
+        },
+        "confirm-quit": {
+          "type": "boolean",
+          "title": "Ask before quitting",
+          "description": "Only when a command is running. This includes restarts for updates.",
+          "default": true
+        },
+        "explorer-menu": {
+          "type": "boolean",
+          "title": "Open in Zinc from File Explorer",
+          "description": "Right-click a folder or drive to open it in Zinc. On Windows 11, look under \"Show more options\".",
+          "default": false
+        },
+        "appearance": {
+          "enum": [
+            "system",
+            "light",
+            "dark"
+          ],
+          "x-taplo": {
+            "docs": {
+              "enumValues": [
+                "Same as Windows. Zinc follows \"Choose your mode\" in Windows Settings > Personalization > Colors.",
+                "Light",
+                "Dark"
+              ]
+            }
+          },
+          "title": "Light or dark",
+          "description": "Restart Zinc to change the window theme. With \"Follow light and dark mode\" on, the terminal switches schemes right away.",
+          "default": "system"
+        },
+        "accent": {
+          "enum": [
+            "zinc",
+            "windows"
+          ],
+          "x-taplo": {
+            "docs": {
+              "enumValues": [
+                "Zinc green",
+                "Windows accent color. Zinc uses the accent color from Windows Settings > Personalization > Colors."
+              ]
+            }
+          },
+          "title": "Accent color",
+          "description": "Colors selections, focus lines, switches, and buttons. Restart Zinc to apply.",
+          "default": "zinc"
+        },
+        "backdrop": {
+          "enum": [
+            "mica",
+            "acrylic",
+            "none"
+          ],
+          "x-taplo": {
+            "docs": {
+              "enumValues": [
+                "Mica. Uses your wallpaper for a tint and keeps the window opaque.",
+                "Acrylic (frosted). Blurs the windows behind Zinc.",
+                "Clear. Shows the windows behind Zinc without blurring them."
+              ]
+            }
+          },
+          "title": "Window background",
+          "description": "- \"mica\". Uses your wallpaper for a tint and keeps the window opaque.\n- Acrylic (frosted) (\"acrylic\"). Blurs the windows behind Zinc.\n- Clear (\"none\"). Shows the windows behind Zinc without blurring them.",
+          "markdownDescription": "- `\"mica\"`. Uses your wallpaper for a tint and keeps the window opaque.\n- Acrylic (frosted) (`\"acrylic\"`). Blurs the windows behind Zinc.\n- Clear (`\"none\"`). Shows the windows behind Zinc without blurring them.",
+          "default": "mica"
+        },
+        "backdrop-tint": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "title": "Window tint",
+          "description": "Lower values make acrylic and clear backgrounds more transparent.",
+          "default": 0.3
+        },
+        "backdrop-color": {
+          "type": "string",
+          "pattern": "^#?[0-9a-fA-F]{6}$",
+          "title": "Window tint color",
+          "description": "Applies to acrylic and clear backgrounds."
+        },
+        "workspace-tabs": {
+          "enum": [
+            "top",
+            "left"
+          ],
+          "x-taplo": {
+            "docs": {
+              "enumValues": [
+                "Along the top",
+                "In a sidebar"
+              ]
+            }
+          },
+          "title": "Workspaces",
+          "description": "Applies to new windows.",
+          "default": "left"
+        },
+        "sidebar": {
+          "enum": [
+            "full",
+            "rail",
+            "auto-hide"
+          ],
+          "x-taplo": {
+            "docs": {
+              "enumValues": [
+                "Full",
+                "Icons only",
+                "Auto-hide. Move the pointer to the left edge of the window to show the sidebar."
+              ]
+            }
+          },
+          "title": "Sidebar",
+          "description": "Applies only when \"Workspaces\" is \"In a sidebar\".",
+          "default": "full"
+        },
+        "title-bar": {
+          "enum": [
+            "show",
+            "auto-hide"
+          ],
+          "x-taplo": {
+            "docs": {
+              "enumValues": [
+                "Shown",
+                "Auto-hide. Move the pointer to the top of the window to show the title bar."
+              ]
+            }
+          },
+          "title": "Title bar",
+          "description": "Applies only when \"Workspaces\" is \"In a sidebar\".",
+          "default": "show"
+        },
+        "new-workspace-page": {
+          "type": "boolean",
+          "title": "Start page for new workspaces",
+          "description": "Choose a profile, folder, and workspace name, or press Enter to start with the default profile.",
+          "default": true
+        },
+        "workspace-colors": {
+          "enum": [
+            "off",
+            "folder",
+            "cycle"
+          ],
+          "x-taplo": {
+            "docs": {
+              "enumValues": [
+                "None",
+                "By folder. Workspaces with the same folder get the same color.",
+                "Cycle through colors"
+              ]
+            }
+          },
+          "title": "Automatic workspace colors",
+          "description": "- None (\"off\")\n- By folder (\"folder\"). Workspaces with the same folder get the same color.\n- Cycle through colors (\"cycle\")",
+          "markdownDescription": "- None (`\"off\"`)\n- By folder (`\"folder\"`). Workspaces with the same folder get the same color.\n- Cycle through colors (`\"cycle\"`)",
+          "default": "off"
+        },
+        "start-in": {
+          "enum": [
+            "current",
+            "profile"
+          ],
+          "x-taplo": {
+            "docs": {
+              "enumValues": [
+                "Current folder. Splits start in the current folder. New tabs use the workspace folder if set, otherwise the current folder.",
+                "Profile's starting folder. New tabs and splits use the workspace folder if set. Otherwise they use the profile's starting folder."
+              ]
+            }
+          },
+          "title": "Starting folder for new tabs and splits",
+          "description": "When \"Tabs inside panes\" is off, this only affects splits.",
+          "default": "current"
+        },
+        "pane-tabs": {
+          "type": "boolean",
+          "title": "Tabs inside panes",
+          "description": "New tabs open in the focused pane. Turn this off to open a new workspace instead.",
+          "default": true
+        },
+        "pane-tabs-as": {
+          "enum": [
+            "tabs",
+            "menu"
+          ],
+          "x-taplo": {
+            "docs": {
+              "enumValues": [
+                "Tabs. As space runs out, tabs shrink to icons and then move into a menu.",
+                "A menu. Click the count next to the current tab (like \"2 of 5\") to switch tabs. Keyboard shortcuts still work."
+              ]
+            }
+          },
+          "title": "Show pane tabs as",
+          "description": "Applies only while \"Tabs inside panes\" is on.",
+          "default": "tabs"
+        },
+        "pane-headers": {
+          "enum": [
+            "auto",
+            "with-tabs",
+            "always",
+            "never"
+          ],
+          "x-taplo": {
+            "docs": {
+              "enumValues": [
+                "Automatic. Headers appear when you split the workspace or open a second tab in a pane.",
+                "With several tabs. Requires \"Tabs inside panes\".",
+                "Always",
+                "Never"
+              ]
+            }
+          },
+          "title": "Pane headers",
+          "description": "Shows the pane title or tabs above the terminal.",
+          "default": "always"
+        },
+        "pane-header-buttons": {
+          "enum": [
+            "always",
+            "focused",
+            "hover",
+            "hide"
+          ],
+          "x-taplo": {
+            "docs": {
+              "enumValues": [
+                "Always",
+                "Focused pane. Hover over another pane's header to see its buttons too.",
+                "On hover. With touch or a pen, use the command palette or the pane's right-click menu.",
+                "Hide"
+              ]
+            }
+          },
+          "title": "Header buttons",
+          "description": "Controls when the split, maximize, and other pane buttons appear.",
+          "default": "focused"
+        },
+        "pane-gap": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 32,
+          "title": "Gap between panes",
+          "description": "Set the gap to 0 to replace rounded cards with a thin divider.",
+          "default": 6
+        },
+        "pane-gap-edges": {
+          "type": "boolean",
+          "title": "Gap at the workspace edges",
+          "description": "Keeps the outer edges in place when you split a pane. Requires \"Gap between panes\" above 0.",
+          "default": true
+        },
+        "pane-focus": {
+          "enum": [
+            "ring",
+            "tab-accent",
+            "none"
+          ],
+          "x-taplo": {
+            "docs": {
+              "enumValues": [
+                "Ring. Outlines the focused pane in the accent color.",
+                "Tab accent. Adds a line in the accent color along the top of the focused pane.",
+                "None. Dimming is the only focus indicator left. Setting \"Unfocused panes\" to 1 turns that off too."
+              ]
+            }
+          },
+          "title": "Pane focus indicator",
+          "description": "- \"ring\". Outlines the focused pane in the accent color.\n- \"tab-accent\". Adds a line in the accent color along the top of the focused pane.\n- \"none\". Dimming is the only focus indicator left. Setting \"Unfocused panes\" to 1 turns that off too.",
+          "markdownDescription": "- `\"ring\"`. Outlines the focused pane in the accent color.\n- `\"tab-accent\"`. Adds a line in the accent color along the top of the focused pane.\n- `\"none\"`. Dimming is the only focus indicator left. Setting \"Unfocused panes\" to 1 turns that off too.",
+          "default": "ring"
+        },
+        "unfocused-pane-opacity": {
+          "type": "number",
+          "title": "Unfocused panes",
+          "description": "Lower values dim unfocused panes. Set this to 1 to turn off dimming.",
+          "default": 0.7
+        },
+        "unfocused-pane-fill": {
+          "type": "string",
+          "pattern": "^#?[0-9a-fA-F]{6}$",
+          "title": "Dimming color",
+          "description": "Unfocused panes fade toward this color."
+        },
+        "divider-color": {
+          "type": "string",
+          "pattern": "^#?[0-9a-fA-F]{6}$",
+          "title": "Divider color",
+          "description": "Only visible when \"Gap between panes\" is 0."
+        },
+        "pane-animations": {
+          "type": "boolean",
+          "title": "Pane animations",
+          "description": "Panes slide into place when you split, close, maximize, or move them. Requires \"Animation effects\" in Windows Settings.",
+          "default": true
+        },
+        "pane-resize-step": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 50,
+          "title": "Resize step",
+          "description": "Each resize shortcut moves the divider by this percentage of the split's width or height.",
+          "default": 5
+        },
+        "focus-follows-mouse": {
+          "type": "boolean",
+          "title": "Focus follows mouse",
+          "description": "Moving the pointer into a pane gives it keyboard focus.",
+          "default": false
+        },
+        "low-latency-drawing": {
+          "type": "boolean",
+          "title": "Low-latency drawing",
+          "description": "Shows typed characters about one frame sooner. Turn this off if text looks wrong or stops updating. Applies to new terminals.",
+          "default": true
+        },
+        "free-hidden-memory": {
+          "type": "boolean",
+          "title": "Free graphics memory when hidden",
+          "description": "Applies to hidden tabs, minimized windows, and the hidden quick terminal. Turn this off if switching tabs causes a flash. Requires \"Low-latency drawing\".",
+          "default": true
+        },
+        "free-hidden-after": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 1
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "title": "Free memory after",
+          "description": "Enter a delay in seconds or include a unit (like 45s or 2m).",
+          "markdownDescription": "Enter a delay in seconds or include a unit (like `45s` or `2m`).",
+          "default": 60
+        },
+        "software-rendering": {
+          "type": "boolean",
+          "title": "Software rendering",
+          "description": "Uses the CPU instead of the GPU. This can be slower, but may fix display issues in virtual machines or over Remote Desktop. Applies to new terminals.",
+          "default": false
+        },
+        "tab-groups": {
+          "description": "An old name for pane-tabs. It still works.",
+          "deprecated": true
+        },
+        "pane-tab-strip": {
+          "description": "An old name for pane-headers. It still works.",
+          "deprecated": true
+        },
+        "group-tab-strip": {
+          "description": "An old name for pane-headers. It still works.",
+          "deprecated": true
+        },
+        "unfocused-split-opacity": {
+          "description": "An old name for unfocused-pane-opacity. It still works.",
+          "deprecated": true
+        },
+        "unfocused-split-fill": {
+          "description": "An old name for unfocused-pane-fill. It still works.",
+          "deprecated": true
+        }
+      },
+      "additionalProperties": false
+    },
     "font": {
       "type": "object",
       "properties": {
@@ -155,7 +579,22 @@
                 "bold",
                 "extra-bold",
                 "black"
-              ]
+              ],
+              "x-taplo": {
+                "docs": {
+                  "enumValues": [
+                    "Thin",
+                    "Extra light",
+                    "Light",
+                    "Normal",
+                    "Medium",
+                    "Semibold",
+                    "Bold",
+                    "Extra bold",
+                    "Black"
+                  ]
+                }
+              }
             },
             {
               "type": "integer",
@@ -163,8 +602,9 @@
               "maximum": 999
             }
           ],
-          "title": "Weight",
-          "description": "How heavy normal text is. A font without that weight shows its nearest one.",
+          "title": "Regular weight",
+          "description": "\"thin\", \"extra-light\", \"light\", \"normal\", \"medium\", \"semibold\", \"bold\", \"extra-bold\", \"black\"",
+          "markdownDescription": "`\"thin\"`, `\"extra-light\"`, `\"light\"`, `\"normal\"`, `\"medium\"`, `\"semibold\"`, `\"bold\"`, `\"extra-bold\"`, `\"black\"`",
           "default": "normal"
         },
         "bold-weight": {
@@ -180,7 +620,22 @@
                 "bold",
                 "extra-bold",
                 "black"
-              ]
+              ],
+              "x-taplo": {
+                "docs": {
+                  "enumValues": [
+                    "Thin",
+                    "Extra light",
+                    "Light",
+                    "Normal",
+                    "Medium",
+                    "Semibold",
+                    "Bold",
+                    "Extra bold",
+                    "Black"
+                  ]
+                }
+              }
             },
             {
               "type": "integer",
@@ -189,14 +644,15 @@
             }
           ],
           "title": "Bold weight",
-          "description": "How heavy bold text is.",
+          "description": "\"thin\", \"extra-light\", \"light\", \"normal\", \"medium\", \"semibold\", \"bold\", \"extra-bold\", \"black\"",
+          "markdownDescription": "`\"thin\"`, `\"extra-light\"`, `\"light\"`, `\"normal\"`, `\"medium\"`, `\"semibold\"`, `\"bold\"`, `\"extra-bold\"`, `\"black\"`",
           "default": "bold"
         },
         "ligatures": {
           "type": "boolean",
           "title": "Ligatures",
-          "description": "Fonts that have them (Cascadia Code, JetBrains Mono, Fira Code) join =>, !=, ->, and the like into one shape. Each character keeps its own cell, and the character under the cursor isn't joined.",
-          "markdownDescription": "Fonts that have them (Cascadia Code, JetBrains Mono, Fira Code) join `=>`, `!=`, `->`, and the like into one shape. Each character keeps its own cell, and the character under the cursor isn't joined.",
+          "description": "Combine characters like => and != into a single symbol when the font supports it. Move the cursor over the symbol to see the character underneath.",
+          "markdownDescription": "Combine characters like `=>` and `!=` into a single symbol when the font supports it. Move the cursor over the symbol to see the character underneath.",
           "default": false
         },
         "fallback": {
@@ -212,7 +668,7 @@
             }
           ],
           "title": "Fallback fonts",
-          "description": "Zinc tries these fonts in order for characters your font lacks, before Windows picks one. Separate them with commas."
+          "description": "For missing characters, Zinc tries these fonts in order before asking Windows to pick one. Separate font names with commas."
         },
         "adjust-cell-height": {
           "anyOf": [
@@ -224,7 +680,8 @@
             }
           ],
           "title": "Line height",
-          "description": "Adds room between lines, as a percentage (20%) or in pixels (2). A negative value gives less room. Text stays centered."
+          "description": "Add space between lines in pixels (2) or as a percentage (20%). Use a negative value to bring lines closer together.",
+          "markdownDescription": "Add space between lines in pixels (`2`) or as a percentage (`20%`). Use a negative value to bring lines closer together."
         },
         "builtin-glyphs": {
           "type": "boolean",
@@ -242,7 +699,8 @@
             }
           ],
           "title": "Line thickness",
-          "description": "Makes built-in lines thicker or thinner, in pixels (1, -1) or as a percentage (20%)."
+          "description": "Adjust built-in lines in pixels (1 or -1) or as a percentage (20%).",
+          "markdownDescription": "Adjust built-in lines in pixels (`1` or `-1`) or as a percentage (`20%`)."
         }
       },
       "additionalProperties": false
@@ -253,18 +711,18 @@
         "theme": {
           "type": "string",
           "title": "Color scheme",
-          "description": "About 1,200 schemes are included. Add your own to the themes folder next to config.toml."
+          "description": "Add your own schemes to the themes folder next to config.toml."
         },
         "palette-generate": {
           "type": "boolean",
           "title": "Match 256 colors to the scheme",
-          "description": "Programs that use the extended 256 colors (vim and htop themes) get shades made from the scheme's 16 colors instead of the standard ones.",
+          "description": "Builds the rest of the 256-color palette from the scheme's 16 colors.",
           "default": false
         },
         "palette-harmonious": {
           "type": "boolean",
-          "title": "Shades from background to text in light schemes",
-          "description": "When off, shades run from dark to light, which is what programs expect.",
+          "title": "Reverse shades in light schemes",
+          "description": "Shades run from light to dark. Turn this off for programs that expect dark to light.",
           "default": false
         },
         "background": {
@@ -286,19 +744,19 @@
           "type": "string",
           "pattern": "^#?[0-9a-fA-F]{6}$",
           "title": "Cursor text",
-          "description": "Colors the character under a block cursor. If the scheme doesn't set one either, it's the background color."
+          "description": "If the scheme doesn't specify a color, the character under a block cursor uses the cell's background color."
         },
         "selection-background": {
           "type": "string",
           "pattern": "^#?[0-9a-fA-F]{6}$",
-          "title": "Selection",
-          "description": "Colors the background of selected text. If the scheme doesn't set one either, selection inverts the colors."
+          "title": "Selection background",
+          "description": "Without a selection background, Zinc swaps the text and background colors."
         },
         "selection-foreground": {
           "type": "string",
           "pattern": "^#?[0-9a-fA-F]{6}$",
           "title": "Selected text",
-          "description": "If the scheme doesn't set one either, the text keeps its color, or inverts with the selection when \"Selection\" has no color either."
+          "description": "Overrides the text color even when the selection colors are reversed."
         },
         "pane-header": {
           "anyOf": [
@@ -308,7 +766,17 @@
                 "subtle",
                 "standard",
                 "strong"
-              ]
+              ],
+              "x-taplo": {
+                "docs": {
+                  "enumValues": [
+                    "Same as the terminal. Shades inactive tabs and hides the card border.",
+                    "Subtle",
+                    "Standard",
+                    "Strong"
+                  ]
+                }
+              }
             },
             {
               "type": "string",
@@ -319,8 +787,8 @@
               "pattern": "^#?[0-9a-fA-F]{6}$"
             }
           ],
-          "title": "Pane headers",
-          "description": "Colors the row behind pane titles and tabs. On cards, the border is a step stronger.",
+          "title": "Pane header background",
+          "description": "Sets the background behind pane titles and tabs. Card borders use a stronger shade.",
           "default": "terminal"
         },
         "minimum-contrast": {
@@ -328,40 +796,38 @@
           "minimum": 1,
           "maximum": 21,
           "title": "Minimum contrast",
-          "description": "Text that reads poorly against its background turns black or white. 1 turns it off, 4.5 is the usual accessibility level, and 21 makes all text black or white.",
+          "description": "Text turns black or white if its contrast falls below this ratio. A common accessibility target is 4.5. Set it to 1 to turn this off or 21 to make all text black or white.",
           "default": 1
         },
         "bold-is-bright": {
           "type": "boolean",
           "title": "Bold in bright colors",
-          "description": "Bold text in the first eight colors shows their bright versions, as older terminals did.",
+          "description": "Uses the bright versions of the first eight colors for bold text.",
           "default": false
         },
         "bold": {
           "type": "string",
           "pattern": "^#?[0-9a-fA-F]{6}$",
           "title": "Bold text color",
-          "description": "Colors bold text that's in the default text color."
+          "description": "Applies only to bold text that uses the default text color."
         },
         "faint-opacity": {
           "type": "number",
           "minimum": 0.1,
           "maximum": 1,
           "title": "Faint text",
-          "description": "How bright dim text is. At 1, dim text is as bright as other text.",
+          "description": "At 1, dim text is as bright as normal text.",
           "default": 0.5
         },
         "find-highlight": {
           "type": "string",
           "pattern": "^#?[0-9a-fA-F]{6}$",
-          "title": "Find highlight",
-          "description": "Colors the background of each match of Find."
+          "title": "Find highlight"
         },
         "find-highlight-current": {
           "type": "string",
           "pattern": "^#?[0-9a-fA-F]{6}$",
-          "title": "Current match",
-          "description": "Colors the background of the match Find is on."
+          "title": "Current Find match"
         },
         "cursor-opacity": {
           "type": "number",
@@ -400,7 +866,7 @@
               "additionalProperties": false
             }
           ],
-          "description": "Palette colors by number (palette.1 = \"#AC4242\") are set in config.toml."
+          "description": "Set palette colors by number, as in palette.1 = \"#AC4242\"."
         }
       },
       "additionalProperties": false
@@ -415,14 +881,24 @@
             "underline",
             "block-hollow"
           ],
+          "x-taplo": {
+            "docs": {
+              "enumValues": [
+                "Block",
+                "Bar",
+                "Underline",
+                "Hollow block"
+              ]
+            }
+          },
           "title": "Cursor shape",
-          "description": "A program can pick its own shape, as vim's insert mode often does.",
+          "description": "Programs like Vim can change the cursor shape.",
           "default": "block"
         },
         "cursor-blink": {
           "type": "boolean",
           "title": "Blinking cursor",
-          "description": "A program can turn blinking on or off for itself.",
+          "description": "Programs can turn blinking on or off.",
           "default": false
         },
         "cursor-style-at-prompt": {
@@ -433,8 +909,19 @@
             "underline",
             "block-hollow"
           ],
+          "x-taplo": {
+            "docs": {
+              "enumValues": [
+                "Same as cursor shape",
+                "Bar",
+                "Block",
+                "Underline",
+                "Hollow block"
+              ]
+            }
+          },
           "title": "Cursor at the prompt",
-          "description": "The cursor takes this shape while the shell waits for a command. A program's own cursor still wins. Needs shell integration.",
+          "description": "Requires shell integration. Programs can still override the cursor shape.",
           "default": "same"
         },
         "padding-x": {
@@ -455,8 +942,7 @@
               "maxItems": 2
             }
           ],
-          "title": "Padding left and right",
-          "description": "Adds space between the window's edge and the text.",
+          "title": "Left and right padding",
           "default": 6
         },
         "padding-y": {
@@ -477,14 +963,13 @@
               "maxItems": 2
             }
           ],
-          "title": "Padding top and bottom",
-          "description": "Adds space between the window's edge and the text.",
+          "title": "Top and bottom padding",
           "default": 6
         },
         "padding-balance": {
           "type": "boolean",
           "title": "Even padding",
-          "description": "Splits the leftover space between both sides. When off, all of it goes to the right and bottom.",
+          "description": "Splits extra space evenly between opposite sides. Turn this off to leave it on the right and bottom.",
           "default": false
         },
         "shell-integration": {
@@ -492,8 +977,16 @@
             "auto",
             "off"
           ],
+          "x-taplo": {
+            "docs": {
+              "enumValues": [
+                "On",
+                "Off"
+              ]
+            }
+          },
           "title": "Shell integration",
-          "description": "Marks prompts and commands in PowerShell, bash, zsh, cmd, and elvish (WSL too), so you can jump between prompts, copy a command's output, and see which commands failed.",
+          "description": "Jump between prompts and copy a command's output in PowerShell, bash, zsh, cmd, and Elvish (including shells in WSL). Applies to new tabs.",
           "default": "auto"
         },
         "command-marks": {
@@ -502,8 +995,17 @@
             "all",
             "none"
           ],
+          "x-taplo": {
+            "docs": {
+              "enumValues": [
+                "Failed commands",
+                "Every command",
+                "None"
+              ]
+            }
+          },
           "title": "Command marks",
-          "description": "Shows a bar beside the output of these commands.",
+          "description": "Marks command output with a bar in the margin. Requires shell integration.",
           "default": "failures"
         },
         "close-on-exit": {
@@ -512,25 +1014,36 @@
             "always",
             "never"
           ],
+          "x-taplo": {
+            "docs": {
+              "enumValues": [
+                "Close on success. If the program fails, the tab stays open until you press a key.",
+                "Always close",
+                "Keep the tab open. Press any key to close the tab."
+              ]
+            }
+          },
           "title": "When the program ends",
+          "description": "- Close on success (\"success\"). If the program fails, the tab stays open until you press a key.\n- Always close (\"always\")\n- Keep the tab open (\"never\"). Press any key to close the tab.",
+          "markdownDescription": "- Close on success (`\"success\"`). If the program fails, the tab stays open until you press a key.\n- Always close (`\"always\"`)\n- Keep the tab open (`\"never\"`). Press any key to close the tab.",
           "default": "success"
         },
         "reload-environment": {
           "type": "boolean",
-          "title": "Pick up environment changes",
-          "description": "New tabs read PATH and other variables from Windows as they start, so an installer's changes work without restarting Zinc.",
+          "title": "Refresh environment variables",
+          "description": "New tabs pick up changes to PATH and other Windows environment variables without restarting Zinc.",
           "default": true
         },
         "program-titles": {
           "type": "boolean",
-          "title": "Program titles",
-          "description": "Shells and programs set the tab's title (often the folder or the running command). When off, tabs show the profile's name.",
+          "title": "Program tab titles",
+          "description": "Lets programs set their own tab title, even when \"Shell tab titles\" is on.",
           "default": true
         },
         "shell-titles": {
           "type": "boolean",
-          "title": "Folder and command as the title",
-          "description": "Shows the folder at the prompt, and the running command otherwise. A program's own title still wins. Needs shell integration.",
+          "title": "Shell tab titles",
+          "description": "Shows the current folder at the prompt and the command while it runs. Requires shell integration.",
           "default": true
         },
         "scrollback-lines": {
@@ -538,7 +1051,7 @@
           "minimum": 0,
           "maximum": 100000,
           "title": "Scrollback lines",
-          "description": "How far back you can scroll.",
+          "description": "Lowering this limit discards the oldest lines when the terminal next receives output.",
           "default": 10000
         },
         "mouse-pointer": {
@@ -546,18 +1059,28 @@
             "arrow",
             "text"
           ],
+          "x-taplo": {
+            "docs": {
+              "enumValues": [
+                "Arrow",
+                "I-beam"
+              ]
+            }
+          },
           "title": "Pointer over text",
+          "description": "- \"arrow\"\n- I-beam (\"text\")",
+          "markdownDescription": "- `\"arrow\"`\n- I-beam (`\"text\"`)",
           "default": "arrow"
         },
         "word-boundaries": {
           "type": "string",
           "title": "Word boundaries",
-          "description": "These characters end a word when you double-click. Space and tab always do. When this is empty, Zinc uses the characters shown."
+          "description": "Double-click selects a word up to one of these characters, a space, or a tab. Leave this blank to use the characters shown."
         },
         "click-to-move": {
           "type": "boolean",
           "title": "Click to move the cursor",
-          "description": "At a shell prompt, clicking in the command you're typing moves the cursor there. Needs shell integration.",
+          "description": "Click anywhere in the command you're typing to move the cursor there. Requires shell integration.",
           "default": true
         },
         "right-click": {
@@ -566,8 +1089,17 @@
             "copy-paste",
             "paste"
           ],
+          "x-taplo": {
+            "docs": {
+              "enumValues": [
+                "Context menu",
+                "Copy or paste. Copies the selection or pastes if nothing is selected.",
+                "Paste"
+              ]
+            }
+          },
           "title": "Right-click",
-          "description": "Shift+F10 or the Menu key opens the menu anywhere.",
+          "description": "Shift+F10 or the Menu key always opens the context menu.",
           "default": "menu"
         },
         "link-click": {
@@ -576,26 +1108,36 @@
             "alt",
             "click"
           ],
+          "x-taplo": {
+            "docs": {
+              "enumValues": [
+                "Ctrl+click. Holding Ctrl underlines the links.",
+                "Alt+click. Holding Alt underlines the links.",
+                "Single click. Drag across a link to select it. Programs that capture the mouse still get the click."
+              ]
+            }
+          },
           "title": "Open links with",
-          "description": "Web links and files in the terminal open with this.",
+          "description": "- Ctrl+click (\"ctrl\"). Holding Ctrl underlines the links.\n- Alt+click (\"alt\"). Holding Alt underlines the links.\n- Single click (\"click\"). Drag across a link to select it. Programs that capture the mouse still get the click.",
+          "markdownDescription": "- Ctrl+click (`\"ctrl\"`). Holding Ctrl underlines the links.\n- Alt+click (`\"alt\"`). Holding Alt underlines the links.\n- Single click (`\"click\"`). Drag across a link to select it. Programs that capture the mouse still get the click.",
           "default": "ctrl"
         },
         "middle-click-paste": {
           "type": "boolean",
-          "title": "Middle-click pastes",
-          "description": "Pastes the clipboard unless the program uses the mouse.",
+          "title": "Paste on middle-click",
+          "description": "Programs that capture the mouse handle the click instead.",
           "default": false
         },
         "copy-on-select": {
           "type": "boolean",
           "title": "Copy on select",
-          "description": "Copies text as soon as you select it. The selection stays.",
+          "description": "Text stays selected after it's copied.",
           "default": false
         },
         "copy-formatting": {
           "type": "boolean",
           "title": "Copy with formatting",
-          "description": "Copies colors and styles too, for documents and email. Apps that take plain text still get plain text.",
+          "description": "Includes colors and text styles when you paste into apps that support them.",
           "default": false
         },
         "paste-warning": {
@@ -604,20 +1146,30 @@
             "multiline",
             "never"
           ],
-          "title": "Paste warning",
-          "description": "Asks before pasting text with more than one line.",
+          "x-taplo": {
+            "docs": {
+              "enumValues": [
+                "Automatic. Asks before pasting text with a line break unless the program has enabled bracketed paste.",
+                "Always. Asks before pasting text with a line break, even if it's only at the end.",
+                "Never. You may still see a warning for pastes over 5 KB if \"Large paste warning\" is on."
+              ]
+            }
+          },
+          "title": "Multiline paste warning",
+          "description": "- Automatic (\"auto\"). Asks before pasting text with a line break unless the program has enabled bracketed paste.\n- Always (\"multiline\"). Asks before pasting text with a line break, even if it's only at the end.\n- \"never\". You may still see a warning for pastes over 5 KB if \"Large paste warning\" is on.",
+          "markdownDescription": "- Automatic (`\"auto\"`). Asks before pasting text with a line break unless the program has enabled bracketed paste.\n- Always (`\"multiline\"`). Asks before pasting text with a line break, even if it's only at the end.\n- `\"never\"`. You may still see a warning for pastes over 5 KB if \"Large paste warning\" is on.",
           "default": "auto"
         },
         "large-paste-warning": {
           "type": "boolean",
-          "title": "Large pastes",
+          "title": "Large paste warning",
           "description": "Asks before pasting more than 5 KB.",
           "default": true
         },
         "clipboard-write": {
           "type": "boolean",
-          "title": "Programs may copy",
-          "description": "Copying with OSC 52, as tmux, Neovim, and remote shells do.",
+          "title": "Write to clipboard",
+          "description": "Allow programs like tmux and Neovim to copy text to your clipboard using OSC 52, even over SSH.",
           "default": true
         },
         "clipboard-read": {
@@ -626,8 +1178,17 @@
             "allow",
             "deny"
           ],
-          "title": "Programs reading the clipboard",
-          "description": "Anything running, including a remote host, could read the clipboard.",
+          "x-taplo": {
+            "docs": {
+              "enumValues": [
+                "Ask each time. Zinc asks whether to let the program read the clipboard once, for the tab, or not at all.",
+                "Allow",
+                "Deny"
+              ]
+            }
+          },
+          "title": "Read from clipboard",
+          "description": "Programs can request the contents of your clipboard using OSC 52. This includes programs running on remote machines.",
           "default": "ask"
         },
         "bell": {
@@ -636,321 +1197,37 @@
             "flash",
             "none"
           ],
-          "title": "Bell",
-          "description": "Says what happens when a program rings the bell, for example at a failed tab completion.",
+          "x-taplo": {
+            "docs": {
+              "enumValues": [
+                "Tab dot. Shows a dot on an unfocused tab. The taskbar button also flashes if Zinc is in the background.",
+                "Flash the pane. Also shows a dot on an unfocused tab and flashes the taskbar button if Zinc is in the background.",
+                "None. Turns off visual alerts. \"Bell sound\" still works."
+              ]
+            }
+          },
+          "title": "Bell alerts",
+          "description": "- Tab dot (\"attention\"). Shows a dot on an unfocused tab. The taskbar button also flashes if Zinc is in the background.\n- Flash the pane (\"flash\"). Also shows a dot on an unfocused tab and flashes the taskbar button if Zinc is in the background.\n- \"none\". Turns off visual alerts. \"Bell sound\" still works.",
+          "markdownDescription": "- Tab dot (`\"attention\"`). Shows a dot on an unfocused tab. The taskbar button also flashes if Zinc is in the background.\n- Flash the pane (`\"flash\"`). Also shows a dot on an unfocused tab and flashes the taskbar button if Zinc is in the background.\n- `\"none\"`. Turns off visual alerts. \"Bell sound\" still works.",
           "default": "attention"
         },
         "bell-sound": {
           "type": "boolean",
           "title": "Bell sound",
-          "description": "Plays Windows' default sound too.",
+          "description": "Plays the Windows default sound even when \"Bell alerts\" is set to \"None\".",
           "default": false
         },
         "screen-flash-bell": {
           "type": "boolean",
           "title": "Visual bell",
-          "description": "Programs that flash the screen instead of beeping (Git Bash does) ring Zinc's bell, as set in \"Bell\".",
+          "description": "Treat screen flashes from programs like Git Bash as a bell. The same alert and sound settings apply.",
           "default": true
         },
         "input-method": {
           "type": "boolean",
           "title": "Input methods",
-          "description": "Type Japanese, Chinese, Korean, and more with Windows' input methods (IME). Turn it off if keys behave oddly.",
+          "description": "Use Windows input methods (IME) to type in languages like Japanese, Chinese, and Korean. Turn this off if keystrokes behave unexpectedly.",
           "default": true
-        }
-      },
-      "additionalProperties": false
-    },
-    "window": {
-      "type": "object",
-      "properties": {
-        "appearance": {
-          "enum": [
-            "system",
-            "light",
-            "dark"
-          ],
-          "title": "Light or dark",
-          "description": "Sets the look of Zinc's windows, menus, and dialogs, and which scheme the terminal uses while \"Follow light and dark mode\" is on. The terminal changes right away, and the windows after you restart Zinc.",
-          "default": "system"
-        },
-        "accent": {
-          "enum": [
-            "zinc",
-            "windows"
-          ],
-          "title": "Accent color",
-          "description": "Colors selections, focus lines, switches, and buttons. Restart Zinc to apply.",
-          "default": "zinc"
-        },
-        "backdrop": {
-          "enum": [
-            "mica",
-            "acrylic",
-            "none"
-          ],
-          "title": "Window background",
-          "description": "What's behind everything in the window: tabs, sidebar, and terminal.",
-          "default": "mica"
-        },
-        "backdrop-tint": {
-          "type": "number",
-          "minimum": 0,
-          "maximum": 1,
-          "title": "Window tint",
-          "description": "How much color an acrylic or clear background carries. Lower is more see-through.",
-          "default": 0.3
-        },
-        "backdrop-color": {
-          "type": "string",
-          "pattern": "^#?[0-9a-fA-F]{6}$",
-          "title": "Window tint color",
-          "description": "The color an acrylic or clear background is tinted with."
-        },
-        "workspace-tabs": {
-          "enum": [
-            "top",
-            "left"
-          ],
-          "title": "Workspaces",
-          "description": "Shows workspaces as tabs along the top, or as a list in a sidebar. Applies to windows opened from now on.",
-          "default": "left"
-        },
-        "sidebar": {
-          "enum": [
-            "full",
-            "rail",
-            "auto-hide"
-          ],
-          "title": "Sidebar",
-          "description": "Applies only when \"Workspaces\" is \"In a sidebar\".",
-          "default": "full"
-        },
-        "title-bar": {
-          "enum": [
-            "show",
-            "auto-hide"
-          ],
-          "title": "Title bar",
-          "description": "Applies only when \"Workspaces\" is \"In a sidebar\".",
-          "default": "show"
-        },
-        "new-workspace-page": {
-          "type": "boolean",
-          "title": "Start page for new workspaces",
-          "description": "Lets you choose a profile, a folder, and a name when you open a workspace. Enter starts the default profile.",
-          "default": true
-        },
-        "workspace-colors": {
-          "enum": [
-            "off",
-            "folder",
-            "cycle"
-          ],
-          "title": "Colors for new workspaces",
-          "description": "New workspaces you don't color yourself take their colors from this.",
-          "default": "off"
-        },
-        "start-in": {
-          "enum": [
-            "current",
-            "profile"
-          ],
-          "title": "New tabs and splits start",
-          "description": "New tabs in a workspace with its own folder start there. Without \"Tabs inside panes\", this is for splits only, because a new tab is a new workspace.",
-          "default": "current"
-        },
-        "pane-tabs": {
-          "type": "boolean",
-          "title": "Tabs inside panes",
-          "description": "Each pane can hold several tabs.",
-          "default": true
-        },
-        "pane-tabs-as": {
-          "enum": [
-            "tabs",
-            "menu"
-          ],
-          "title": "Show pane tabs as",
-          "description": "Applies only while \"Tabs inside panes\" is on.",
-          "default": "tabs"
-        },
-        "pane-headers": {
-          "enum": [
-            "auto",
-            "with-tabs",
-            "always",
-            "never"
-          ],
-          "title": "Pane headers",
-          "description": "The row above a pane shows its tabs, or its title when it has one tab.",
-          "default": "always"
-        },
-        "pane-header-buttons": {
-          "enum": [
-            "always",
-            "focused",
-            "hover",
-            "hide"
-          ],
-          "title": "Header buttons",
-          "description": "Shows split, maximize, and other buttons on the right of a pane's header, with a program's progress beside them.",
-          "default": "focused"
-        },
-        "pane-gap": {
-          "type": "integer",
-          "minimum": 0,
-          "maximum": 32,
-          "title": "Gap between panes",
-          "description": "Above 0, panes are rounded cards with space between them. At 0 they meet at a thin divider.",
-          "default": 6
-        },
-        "pane-gap-edges": {
-          "type": "boolean",
-          "title": "Gap at the workspace edges",
-          "description": "Puts the same gap around the outside, split or not, so splitting never moves a pane's outer edges. Applies only when \"Gap between panes\" is above 0.",
-          "default": true
-        },
-        "pane-focus": {
-          "enum": [
-            "ring",
-            "tab-accent",
-            "none"
-          ],
-          "title": "Show focus with",
-          "description": "How the focused pane stands out from the others.",
-          "default": "ring"
-        },
-        "pane-animations": {
-          "type": "boolean",
-          "title": "Pane animations",
-          "description": "Panes slide into place when you split, close, maximize, or move them. They don't while \"Animation effects\" is off in Windows Settings.",
-          "default": true
-        },
-        "pane-resize-step": {
-          "type": "number",
-          "minimum": 1,
-          "maximum": 50,
-          "title": "Resize step",
-          "description": "How far a resize key moves the divider, as a share of the panes it splits.",
-          "default": 5
-        },
-        "unfocused-pane-opacity": {
-          "type": "number",
-          "title": "Unfocused panes",
-          "description": "How bright unfocused panes stay. At 1, they aren't dimmed.",
-          "default": 0.7
-        },
-        "unfocused-pane-fill": {
-          "type": "string",
-          "pattern": "^#?[0-9a-fA-F]{6}$",
-          "title": "Dimming color",
-          "description": "Unfocused panes fade toward this color."
-        },
-        "divider-color": {
-          "type": "string",
-          "pattern": "^#?[0-9a-fA-F]{6}$",
-          "title": "Divider color",
-          "description": "Colors the line between split panes when \"Gap between panes\" is 0."
-        },
-        "save-state": {
-          "enum": [
-            "always",
-            "never"
-          ],
-          "title": "Reopen windows",
-          "description": "Windows, workspaces, splits, and tabs come back in their folders.",
-          "default": "always"
-        },
-        "quit-after-last-window-closed": {
-          "type": "boolean",
-          "title": "When the last window closes"
-        },
-        "launch-at-login": {
-          "enum": [
-            "off",
-            "tray",
-            "windows"
-          ],
-          "title": "When you sign in to Windows",
-          "default": "off"
-        },
-        "explorer-menu": {
-          "type": "boolean",
-          "title": "Open in Zinc from File Explorer",
-          "description": "Adds \"Open in Zinc\" to the right-click menu of folders and drives. On Windows 11 it's under \"Show more options\".",
-          "default": false
-        },
-        "confirm-close": {
-          "type": "boolean",
-          "title": "Ask before closing",
-          "description": "Asks when a tab, pane, workspace, or window you close still runs a command or holds two or more tabs. Zinc knows a command is running through shell integration.",
-          "default": true
-        },
-        "confirm-quit": {
-          "type": "boolean",
-          "title": "Ask before quitting with a running command",
-          "description": "Asks when you quit Zinc, or restart it for an update, while a command still runs.",
-          "default": true
-        },
-        "focus-follows-mouse": {
-          "type": "boolean",
-          "title": "Focus follows mouse",
-          "description": "Moving the pointer into a pane focuses it.",
-          "default": false
-        },
-        "low-latency-drawing": {
-          "type": "boolean",
-          "title": "Low-latency drawing",
-          "description": "What you type shows up about one screen refresh sooner. Turn it off if a terminal draws wrong or stops drawing, and open an issue. Applies to terminals opened from now on.",
-          "default": true
-        },
-        "free-hidden-memory": {
-          "type": "boolean",
-          "title": "Free memory of hidden tabs",
-          "description": "Background tabs, minimized windows, and the dismissed quick terminal give back their graphics memory and rebuild it when you return. Turn it off if switching tabs flashes. Applies only while \"Low-latency drawing\" is on.",
-          "default": true
-        },
-        "free-hidden-after": {
-          "anyOf": [
-            {
-              "type": "number",
-              "minimum": 1
-            },
-            {
-              "type": "string"
-            }
-          ],
-          "title": "Free memory after",
-          "description": "This is in seconds unless you add a unit, like 45s or 2m.",
-          "markdownDescription": "This is in seconds unless you add a unit, like `45s` or `2m`.",
-          "default": 60
-        },
-        "software-rendering": {
-          "type": "boolean",
-          "title": "Software rendering",
-          "description": "Draws with the processor instead of the graphics card, which is slower. Use it for broken graphics drivers, some virtual machines, and remote desktop glitches. Applies to terminals opened from now on.",
-          "default": false
-        },
-        "tab-groups": {
-          "description": "An old name for pane-tabs. It still works.",
-          "deprecated": true
-        },
-        "pane-tab-strip": {
-          "description": "An old name for pane-headers. It still works.",
-          "deprecated": true
-        },
-        "group-tab-strip": {
-          "description": "An old name for pane-headers. It still works.",
-          "deprecated": true
-        },
-        "unfocused-split-opacity": {
-          "description": "An old name for unfocused-pane-opacity. It still works.",
-          "deprecated": true
-        },
-        "unfocused-split-fill": {
-          "description": "An old name for unfocused-pane-fill. It still works.",
-          "deprecated": true
         }
       },
       "additionalProperties": false
@@ -971,7 +1248,7 @@
             }
           ],
           "title": "Custom shaders",
-          "description": "Effects drawn over the terminal, such as CRT screens, glow, and cursor trails. They're GLSL files written for Ghostty or Shadertoy, and they run in order."
+          "description": "Add effects like cursor trails or a CRT glow. GLSL shaders written for Ghostty or Shadertoy run in the order listed."
         },
         "animation": {
           "enum": [
@@ -979,8 +1256,18 @@
             "always",
             false
           ],
-          "title": "Animation",
-          "description": "Says when animated shaders move. The others redraw only when the terminal changes.",
+          "x-taplo": {
+            "docs": {
+              "enumValues": [
+                "While focused. Animations pause in unfocused terminals. The text still updates.",
+                "Always. Animations keep running in unfocused terminals.",
+                "Never. Animated shaders, including cursor effects, only redraw when the terminal changes."
+              ]
+            }
+          },
+          "title": "Shader animation",
+          "description": "- While focused (true). Animations pause in unfocused terminals. The text still updates.\n- \"always\". Animations keep running in unfocused terminals.\n- Never (false). Animated shaders, including cursor effects, only redraw when the terminal changes.",
+          "markdownDescription": "- While focused (`true`). Animations pause in unfocused terminals. The text still updates.\n- `\"always\"`. Animations keep running in unfocused terminals.\n- Never (`false`). Animated shaders, including cursor effects, only redraw when the terminal changes.",
           "default": true
         },
         "folders": {
@@ -995,25 +1282,7 @@
               }
             }
           ],
-          "description": "Zinc offers the shaders in these folders to choose from. Add and remove folders on the shaders page, in the library's … menu."
-        }
-      },
-      "additionalProperties": false
-    },
-    "cli": {
-      "type": "object",
-      "properties": {
-        "remote-control": {
-          "type": "boolean",
-          "title": "Remote control",
-          "description": "Lets zn, Zinc's command-line tool, open, arrange, and close tabs, type into them, and read them. Any program running as you could use zn.",
-          "default": false
-        },
-        "path": {
-          "type": "boolean",
-          "title": "Use zn in other terminals",
-          "description": "Adds zn to your PATH, so other terminals find zn too. Zinc's own terminals always do. Shells started from now on see the change.",
-          "default": false
+          "description": "Add folders to the shader library. You can also manage them from the Folders and files menu."
         }
       },
       "additionalProperties": false
@@ -1028,8 +1297,18 @@
             "toast-always",
             "never"
           ],
-          "title": "Long command finishes",
-          "description": "Says what happens when a long command finishes in a pane you weren't looking at.",
+          "x-taplo": {
+            "docs": {
+              "enumValues": [
+                "Tab dot. Shows a dot on the tab. The taskbar button also flashes if another window is active.",
+                "When another window is active. Shows a dot on the tab. You only get a Windows notification if you're working in a different window.",
+                "Always notify. Shows a dot and a Windows notification even if you're working in another tab or pane in the same window.",
+                "None"
+              ]
+            }
+          },
+          "title": "When a command finishes",
+          "description": "Applies to long commands that finish in an unfocused tab. Requires shell integration.",
           "default": "badge"
         },
         "command-finished-after": {
@@ -1042,9 +1321,9 @@
               "type": "string"
             }
           ],
-          "title": "Counts as long after",
-          "description": "This is in seconds unless you add a unit, like 45s or 2m.",
-          "markdownDescription": "This is in seconds unless you add a unit, like `45s` or `2m`.",
+          "title": "Minimum command duration",
+          "description": "Enter a time in seconds or include a unit (like 45s or 2m). Set to 0 to include short commands too.",
+          "markdownDescription": "Enter a time in seconds or include a unit (like `45s` or `2m`). Set to 0 to include short commands too.",
           "default": 10
         },
         "command-finished-sound": {
@@ -1053,8 +1332,17 @@
             "notification",
             "beep"
           ],
-          "title": "Sound",
-          "description": "Plays when a long command finishes out of view. A Windows notification has its own sound.",
+          "x-taplo": {
+            "docs": {
+              "enumValues": [
+                "None",
+                "Windows notification sound",
+                "Windows default beep"
+              ]
+            }
+          },
+          "title": "Command completion sound",
+          "description": "Plays with the tab dot. If a Windows notification appears, its sound plays instead.",
           "default": "off"
         },
         "programs": {
@@ -1064,27 +1352,36 @@
             "toast-always",
             "never"
           ],
+          "x-taplo": {
+            "docs": {
+              "enumValues": [
+                "Tab dot. Shows a dot on the tab. The taskbar button also flashes if another window is active.",
+                "When another window is active. Shows a dot on the tab. You only get a Windows notification if you're working in a different window.",
+                "Always notify. Shows a dot and a Windows notification even if you're working in another tab or pane in the same window.",
+                "None"
+              ]
+            }
+          },
           "title": "Program notifications",
-          "description": "Says what happens when a program asks for a notification with OSC 9 or 777, for example when a build script finishes.",
+          "description": "Applies to notifications from programs using OSC 9 or OSC 777. Zinc ignores requests from the focused tab.",
           "default": "badge"
         },
         "finished-color": {
           "type": "string",
           "pattern": "^#?[0-9a-fA-F]{6}$",
           "title": "Finished",
-          "description": "A command finished, or a program sent a notification."
+          "description": "Also used for program notifications."
         },
         "bell-color": {
           "type": "string",
           "pattern": "^#?[0-9a-fA-F]{6}$",
-          "title": "Bell",
-          "description": "A program rang the bell."
+          "title": "Bell"
         },
         "failed-color": {
           "type": "string",
           "pattern": "^#?[0-9a-fA-F]{6}$",
           "title": "Failed",
-          "description": "A command failed, or a program exited with an error."
+          "description": "Also used when a program exits with an error."
         }
       },
       "additionalProperties": false
@@ -1094,9 +1391,9 @@
       "properties": {
         "hotkey": {
           "type": "string",
-          "title": "Hotkey",
-          "description": "Shows and hides the quick terminal from anywhere, for example win+grave or ctrl+alt+t.",
-          "markdownDescription": "Shows and hides the quick terminal from anywhere, for example `win+grave` or `ctrl+alt+t`.",
+          "title": "Global shortcut",
+          "description": "Show or hide the quick terminal from any app with a shortcut like win+grave or ctrl+alt+t.",
+          "markdownDescription": "Show or hide the quick terminal from any app with a shortcut like `win+grave` or `ctrl+alt+t`.",
           "default": "win+grave"
         },
         "position": {
@@ -1107,7 +1404,20 @@
             "right",
             "center"
           ],
+          "x-taplo": {
+            "docs": {
+              "enumValues": [
+                "Top",
+                "Bottom",
+                "Left",
+                "Right",
+                "Center"
+              ]
+            }
+          },
           "title": "Position",
+          "description": "\"top\", \"bottom\", \"left\", \"right\", \"center\"",
+          "markdownDescription": "`\"top\"`, `\"bottom\"`, `\"left\"`, `\"right\"`, `\"center\"`",
           "default": "center"
         },
         "screen": {
@@ -1115,7 +1425,17 @@
             "mouse",
             "main"
           ],
+          "x-taplo": {
+            "docs": {
+              "enumValues": [
+                "Screen under the pointer",
+                "Main screen"
+              ]
+            }
+          },
           "title": "Screen",
+          "description": "- Screen under the pointer (\"mouse\")\n- Main screen (\"main\")",
+          "markdownDescription": "- Screen under the pointer (`\"mouse\"`)\n- Main screen (`\"main\"`)",
           "default": "mouse"
         },
         "size": {
@@ -1133,8 +1453,8 @@
             }
           ],
           "title": "Size",
-          "description": "Sets the quick terminal's size along its edge, as a percentage or in pixels (50%, 600px). When empty, the size is 50%, or 70% by 60% at \"Center\".",
-          "markdownDescription": "Sets the quick terminal's size along its edge, as a percentage or in pixels (`50%`, `600px`). When empty, the size is 50%, or 70% by 60% at \"Center\"."
+          "description": "Enter one or two dimensions (like 70% or 70%, 600px). For \"Top\" and \"Bottom\", height comes first. For other positions, width comes first.",
+          "markdownDescription": "Enter one or two dimensions (like `70%` or `70%, 600px`). For \"Top\" and \"Bottom\", height comes first. For other positions, width comes first."
         },
         "autohide": {
           "type": "boolean",
@@ -1145,21 +1465,29 @@
           "type": "number",
           "minimum": 0,
           "maximum": 2,
-          "title": "Animation",
-          "description": "How long the quick terminal takes to fade in and out. At 0 it appears at once.",
+          "title": "Fade duration",
+          "description": "Set to 0 to turn off the animation.",
           "default": 0.2
         }
       },
       "additionalProperties": false
     },
-    "updates": {
+    "cli": {
       "type": "object",
       "properties": {
-        "check": {
+        "remote-control": {
           "type": "boolean",
-          "title": "Check for updates automatically",
-          "description": "Zinc checks once a day. New versions download in the background, and you choose when to restart. Only a copy installed with Zinc's installer updates itself.",
-          "default": true
+          "title": "Remote control",
+          "description": "Any program running under your account can use zn to open, arrange, and close tabs, read their contents, and send keystrokes.",
+          "markdownDescription": "Any program running under your account can use `zn` to open, arrange, and close tabs, read their contents, and send keystrokes.",
+          "default": false
+        },
+        "path": {
+          "type": "boolean",
+          "title": "Use zn in other terminals",
+          "description": "Adds zn to your PATH for new shells. Shells opened in Zinc already have it.",
+          "markdownDescription": "Adds `zn` to your PATH for new shells. Shells opened in Zinc already have it.",
+          "default": false
         }
       },
       "additionalProperties": false
@@ -1170,8 +1498,20 @@
         "logging": {
           "type": "boolean",
           "title": "Debug log",
-          "description": "Keeps a record of what Zinc does, to send with a bug report. Turn it on, make the problem happen, then copy the log.",
+          "description": "For a bug report, turn this on, reproduce the problem, then choose \"Copy log\".",
           "default": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "updates": {
+      "type": "object",
+      "properties": {
+        "check": {
+          "type": "boolean",
+          "title": "Check for updates automatically",
+          "description": "Zinc checks daily and downloads updates in the background. Updates install when you quit or restart Zinc.",
+          "default": true
         }
       },
       "additionalProperties": false
@@ -1189,28 +1529,28 @@
         "name": {
           "type": "string",
           "title": "Name",
-          "description": "Menus and tabs show this name."
+          "description": "Shown in menus and tabs."
         },
         "command": {
           "type": "string",
           "title": "Command",
-          "description": "The profile's tabs run this shell or other program."
+          "description": "The shell or program to run when a tab opens."
         },
         "working-directory": {
           "type": "string",
           "title": "Starting folder",
-          "description": "The profile's tabs start in this folder. Write ~ for your home folder, or a path, which can use %VARIABLES%. In a WSL profile, ~ is your home folder in Linux, and a path that starts with / is a folder in the distro.",
-          "markdownDescription": "The profile's tabs start in this folder. Write `~` for your home folder, or a path, which can use `%VARIABLES%`. In a WSL profile, `~` is your home folder in Linux, and a path that starts with `/` is a folder in the distro."
+          "description": "Use ~ for your home folder or a path like %USERPROFILE%\\Projects. In WSL, ~ and paths starting with / refer to folders in the Linux distribution.",
+          "markdownDescription": "Use `~` for your home folder or a path like `%USERPROFILE%\\Projects`. In WSL, `~` and paths starting with `/` refer to folders in the Linux distribution."
         },
         "icon": {
           "type": "string",
           "title": "Icon",
-          "description": "The profile's tabs show this image file. Without one, they show the program's own icon."
+          "description": "Enter the path to an image or leave this blank to use the program's icon."
         },
         "hidden": {
           "type": "boolean",
-          "title": "Hidden",
-          "description": "Keeps the profile out of the menus. Its tabs still reopen.",
+          "title": "Hide from menus",
+          "description": "Saved tabs using this profile still reopen.",
           "default": false
         },
         "font": {

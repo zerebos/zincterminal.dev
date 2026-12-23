@@ -1,6 +1,10 @@
 {
     "sections": [
         {
+            "id": "general",
+            "title": "General"
+        },
+        {
             "id": "appearance",
             "title": "Appearance"
         },
@@ -29,17 +33,191 @@
             "title": "Quick terminal"
         },
         {
+            "id": "advanced",
+            "title": "Advanced"
+        },
+        {
             "id": "about",
             "title": "About"
         }
     ],
     "settings": [
         {
+            "key": "window.save-state",
+            "section": "general",
+            "group": "Startup and exit",
+            "label": "When Zinc starts",
+            "description": "",
+            "searchTerms": "restore session",
+            "kind": "choice",
+            "default": "always",
+            "choices": [
+                {
+                    "label": "Reopen windows",
+                    "value": "always",
+                    "detail": "Restores workspaces, splits, tabs, and folders. Commands and terminal output aren't restored."
+                },
+                {
+                    "label": "Start fresh",
+                    "value": "never",
+                    "detail": null
+                }
+            ],
+            "unit": null,
+            "minimum": 0,
+            "maximum": null,
+            "step": 1,
+            "placeholder": null,
+            "nullLabel": null,
+            "numbersAsNumbers": false,
+            "example": null,
+            "defaultText": null,
+            "profileOverridable": false
+        },
+        {
+            "key": "window.quit-after-last-window-closed",
+            "section": "general",
+            "group": "Startup and exit",
+            "label": "When the last window closes",
+            "description": "",
+            "searchTerms": "",
+            "kind": "choice",
+            "default": null,
+            "choices": [
+                {
+                    "label": "Automatic",
+                    "value": null,
+                    "detail": "Zinc stays in the tray if the quick terminal is visible or its shortcut is available. Otherwise it quits."
+                },
+                {
+                    "label": "Quit",
+                    "value": true,
+                    "detail": null
+                },
+                {
+                    "label": "Stay in the tray",
+                    "value": false,
+                    "detail": "Click the tray icon to open a window."
+                }
+            ],
+            "unit": null,
+            "minimum": 0,
+            "maximum": null,
+            "step": 1,
+            "placeholder": null,
+            "nullLabel": null,
+            "numbersAsNumbers": false,
+            "example": null,
+            "defaultText": null,
+            "profileOverridable": false
+        },
+        {
+            "key": "window.launch-at-login",
+            "section": "general",
+            "group": "Startup and exit",
+            "label": "When you sign in to Windows",
+            "description": "",
+            "searchTerms": "",
+            "kind": "choice",
+            "default": "off",
+            "choices": [
+                {
+                    "label": "Don't start Zinc",
+                    "value": "off",
+                    "detail": null
+                },
+                {
+                    "label": "Start in the tray",
+                    "value": "tray",
+                    "detail": "The quick terminal shortcut works without an open window."
+                },
+                {
+                    "label": "Open Zinc",
+                    "value": "windows",
+                    "detail": "The \"When Zinc starts\" setting determines which windows open."
+                }
+            ],
+            "unit": null,
+            "minimum": 0,
+            "maximum": null,
+            "step": 1,
+            "placeholder": null,
+            "nullLabel": null,
+            "numbersAsNumbers": false,
+            "example": null,
+            "defaultText": null,
+            "profileOverridable": false
+        },
+        {
+            "key": "window.confirm-close",
+            "section": "general",
+            "group": "Closing",
+            "label": "Ask before closing",
+            "description": "Applies when closing multiple tabs at once or interrupting a running command. Zinc uses shell integration to detect running commands.",
+            "searchTerms": "",
+            "kind": "toggle",
+            "default": true,
+            "choices": [],
+            "unit": null,
+            "minimum": 0,
+            "maximum": null,
+            "step": 1,
+            "placeholder": null,
+            "nullLabel": null,
+            "numbersAsNumbers": false,
+            "example": null,
+            "defaultText": null,
+            "profileOverridable": false
+        },
+        {
+            "key": "window.confirm-quit",
+            "section": "general",
+            "group": "Closing",
+            "label": "Ask before quitting",
+            "description": "Only when a command is running. This includes restarts for updates.",
+            "searchTerms": "",
+            "kind": "toggle",
+            "default": true,
+            "choices": [],
+            "unit": null,
+            "minimum": 0,
+            "maximum": null,
+            "step": 1,
+            "placeholder": null,
+            "nullLabel": null,
+            "numbersAsNumbers": false,
+            "example": null,
+            "defaultText": null,
+            "profileOverridable": false
+        },
+        {
+            "key": "window.explorer-menu",
+            "section": "general",
+            "group": "Windows integration",
+            "label": "Open in Zinc from File Explorer",
+            "description": "Right-click a folder or drive to open it in Zinc. On Windows 11, look under \"Show more options\".",
+            "searchTerms": "",
+            "kind": "toggle",
+            "default": false,
+            "choices": [],
+            "unit": null,
+            "minimum": 0,
+            "maximum": null,
+            "step": 1,
+            "placeholder": null,
+            "nullLabel": null,
+            "numbersAsNumbers": false,
+            "example": null,
+            "defaultText": null,
+            "profileOverridable": false
+        },
+        {
             "key": "font.family",
             "section": "appearance",
             "group": "Font",
             "label": "Font",
             "description": "Any monospace font. Nerd Fonts also show prompt icons.",
+            "searchTerms": "",
             "kind": "font",
             "default": "Cascadia Mono NF",
             "choices": [],
@@ -60,6 +238,7 @@
             "group": "Font",
             "label": "Size",
             "description": "Ctrl+0 returns to this size.",
+            "searchTerms": "",
             "kind": "number",
             "default": 10.5,
             "choices": [],
@@ -78,8 +257,9 @@
             "key": "font.weight",
             "section": "appearance",
             "group": "Font",
-            "label": "Weight",
-            "description": "How heavy normal text is. A font without that weight shows its nearest one.",
+            "label": "Regular weight",
+            "description": "",
+            "searchTerms": "",
             "kind": "choice",
             "default": "normal",
             "choices": [
@@ -145,7 +325,8 @@
             "section": "appearance",
             "group": "Font",
             "label": "Bold weight",
-            "description": "How heavy bold text is.",
+            "description": "",
+            "searchTerms": "",
             "kind": "choice",
             "default": "bold",
             "choices": [
@@ -211,7 +392,8 @@
             "section": "appearance",
             "group": "Font",
             "label": "Ligatures",
-            "description": "Fonts that have them (Cascadia Code, JetBrains Mono, Fira Code) join `=>`, `!=`, `->`, and the like into one shape. Each character keeps its own cell, and the character under the cursor isn't joined.",
+            "description": "Combine characters like `=>` and `!=` into a single symbol when the font supports it. Move the cursor over the symbol to see the character underneath.",
+            "searchTerms": "",
             "kind": "toggle",
             "default": false,
             "choices": [],
@@ -231,7 +413,8 @@
             "section": "appearance",
             "group": "Font",
             "label": "Fallback fonts",
-            "description": "Zinc tries these fonts in order for characters your font lacks, before Windows picks one. Separate them with commas.",
+            "description": "For missing characters, Zinc tries these fonts in order before asking Windows to pick one. Separate font names with commas.",
+            "searchTerms": "",
             "kind": "text",
             "default": null,
             "choices": [],
@@ -251,7 +434,8 @@
             "section": "appearance",
             "group": "Font",
             "label": "Line height",
-            "description": "Adds room between lines, as a percentage (20%) or in pixels (2). A negative value gives less room. Text stays centered.",
+            "description": "Add space between lines in pixels (`2`) or as a percentage (`20%`). Use a negative value to bring lines closer together.",
+            "searchTerms": "",
             "kind": "text",
             "default": null,
             "choices": [],
@@ -272,6 +456,7 @@
             "group": "Font",
             "label": "Built-in glyphs",
             "description": "Zinc draws box lines, blocks, and Powerline shapes itself, so they join up in any font.",
+            "searchTerms": "",
             "kind": "toggle",
             "default": true,
             "choices": [],
@@ -291,7 +476,8 @@
             "section": "appearance",
             "group": "Font",
             "label": "Line thickness",
-            "description": "Makes built-in lines thicker or thinner, in pixels (1, -1) or as a percentage (20%).",
+            "description": "Adjust built-in lines in pixels (`1` or `-1`) or as a percentage (`20%`).",
+            "searchTerms": "",
             "kind": "text",
             "default": null,
             "choices": [],
@@ -311,7 +497,8 @@
             "section": "appearance",
             "group": "Colors",
             "label": "Color scheme",
-            "description": "About 1,200 schemes are included. Add your own to the themes folder next to config.toml.",
+            "description": "Add your own schemes to the themes folder next to config.toml.",
+            "searchTerms": "",
             "kind": "scheme",
             "default": null,
             "choices": [],
@@ -331,7 +518,8 @@
             "section": "appearance",
             "group": "Colors",
             "label": "Match 256 colors to the scheme",
-            "description": "Programs that use the extended 256 colors (vim and htop themes) get shades made from the scheme's 16 colors instead of the standard ones.",
+            "description": "Builds the rest of the 256-color palette from the scheme's 16 colors.",
+            "searchTerms": "",
             "kind": "toggle",
             "default": false,
             "choices": [],
@@ -350,8 +538,9 @@
             "key": "colors.palette-harmonious",
             "section": "appearance",
             "group": "Colors",
-            "label": "Shades from background to text in light schemes",
-            "description": "When off, shades run from dark to light, which is what programs expect.",
+            "label": "Reverse shades in light schemes",
+            "description": "Shades run from light to dark. Turn this off for programs that expect dark to light.",
+            "searchTerms": "",
             "kind": "toggle",
             "default": false,
             "choices": [],
@@ -372,6 +561,7 @@
             "group": "Colors",
             "label": "Background",
             "description": "",
+            "searchTerms": "",
             "kind": "color",
             "default": null,
             "choices": [],
@@ -392,6 +582,7 @@
             "group": "Colors",
             "label": "Text",
             "description": "",
+            "searchTerms": "",
             "kind": "color",
             "default": null,
             "choices": [],
@@ -412,6 +603,7 @@
             "group": "Colors",
             "label": "Cursor",
             "description": "",
+            "searchTerms": "",
             "kind": "color",
             "default": null,
             "choices": [],
@@ -431,7 +623,8 @@
             "section": "appearance",
             "group": "Colors",
             "label": "Cursor text",
-            "description": "Colors the character under a block cursor. If the scheme doesn't set one either, it's the background color.",
+            "description": "If the scheme doesn't specify a color, the character under a block cursor uses the cell's background color.",
+            "searchTerms": "",
             "kind": "color",
             "default": null,
             "choices": [],
@@ -450,8 +643,9 @@
             "key": "colors.selection-background",
             "section": "appearance",
             "group": "Colors",
-            "label": "Selection",
-            "description": "Colors the background of selected text. If the scheme doesn't set one either, selection inverts the colors.",
+            "label": "Selection background",
+            "description": "Without a selection background, Zinc swaps the text and background colors.",
+            "searchTerms": "",
             "kind": "color",
             "default": null,
             "choices": [],
@@ -471,7 +665,8 @@
             "section": "appearance",
             "group": "Colors",
             "label": "Selected text",
-            "description": "If the scheme doesn't set one either, the text keeps its color, or inverts with the selection when \"Selection\" has no color either.",
+            "description": "Overrides the text color even when the selection colors are reversed.",
+            "searchTerms": "",
             "kind": "color",
             "default": null,
             "choices": [],
@@ -490,15 +685,16 @@
             "key": "colors.pane-header",
             "section": "appearance",
             "group": "Colors",
-            "label": "Pane headers",
-            "description": "Colors the row behind pane titles and tabs. On cards, the border is a step stronger.",
+            "label": "Pane header background",
+            "description": "Sets the background behind pane titles and tabs. Card borders use a stronger shade.",
+            "searchTerms": "",
             "kind": "color",
             "default": "terminal",
             "choices": [
                 {
                     "label": "Same as the terminal",
                     "value": "terminal",
-                    "detail": "The row matches the terminal's background, and hidden tabs get a shade so the shown tab still stands out. Cards then have no border."
+                    "detail": "Shades inactive tabs and hides the card border."
                 },
                 {
                     "label": "Subtle",
@@ -532,7 +728,8 @@
             "section": "appearance",
             "group": "Readability",
             "label": "Minimum contrast",
-            "description": "Text that reads poorly against its background turns black or white. 1 turns it off, 4.5 is the usual accessibility level, and 21 makes all text black or white.",
+            "description": "Text turns black or white if its contrast falls below this ratio. A common accessibility target is 4.5. Set it to 1 to turn this off or 21 to make all text black or white.",
+            "searchTerms": "",
             "kind": "number",
             "default": 1,
             "choices": [],
@@ -552,7 +749,8 @@
             "section": "appearance",
             "group": "Readability",
             "label": "Bold in bright colors",
-            "description": "Bold text in the first eight colors shows their bright versions, as older terminals did.",
+            "description": "Uses the bright versions of the first eight colors for bold text.",
+            "searchTerms": "",
             "kind": "toggle",
             "default": false,
             "choices": [],
@@ -572,7 +770,8 @@
             "section": "appearance",
             "group": "Readability",
             "label": "Bold text color",
-            "description": "Colors bold text that's in the default text color.",
+            "description": "Applies only to bold text that uses the default text color.",
+            "searchTerms": "",
             "kind": "color",
             "default": null,
             "choices": [],
@@ -592,7 +791,8 @@
             "section": "appearance",
             "group": "Readability",
             "label": "Faint text",
-            "description": "How bright dim text is. At 1, dim text is as bright as other text.",
+            "description": "At 1, dim text is as bright as normal text.",
+            "searchTerms": "",
             "kind": "number",
             "default": 0.5,
             "choices": [],
@@ -612,7 +812,8 @@
             "section": "appearance",
             "group": "Readability",
             "label": "Find highlight",
-            "description": "Colors the background of each match of Find.",
+            "description": "",
+            "searchTerms": "",
             "kind": "color",
             "default": null,
             "choices": [],
@@ -631,8 +832,9 @@
             "key": "colors.find-highlight-current",
             "section": "appearance",
             "group": "Readability",
-            "label": "Current match",
-            "description": "Colors the background of the match Find is on.",
+            "label": "Current Find match",
+            "description": "",
+            "searchTerms": "",
             "kind": "color",
             "default": null,
             "choices": [],
@@ -652,7 +854,8 @@
             "section": "appearance",
             "group": "Cursor",
             "label": "Cursor shape",
-            "description": "A program can pick its own shape, as vim's insert mode often does.",
+            "description": "Programs like Vim can change the cursor shape.",
+            "searchTerms": "",
             "kind": "choice",
             "default": "block",
             "choices": [
@@ -693,7 +896,8 @@
             "section": "appearance",
             "group": "Cursor",
             "label": "Blinking cursor",
-            "description": "A program can turn blinking on or off for itself.",
+            "description": "Programs can turn blinking on or off.",
+            "searchTerms": "",
             "kind": "toggle",
             "default": false,
             "choices": [],
@@ -714,6 +918,7 @@
             "group": "Cursor",
             "label": "Cursor opacity",
             "description": "At 1, the cursor is solid. Lower values let the character under a block cursor show in its own color.",
+            "searchTerms": "",
             "kind": "number",
             "default": 1,
             "choices": [],
@@ -733,19 +938,20 @@
             "section": "appearance",
             "group": "Cursor",
             "label": "Cursor at the prompt",
-            "description": "The cursor takes this shape while the shell waits for a command. A program's own cursor still wins. Needs shell integration.",
+            "description": "Requires shell integration. Programs can still override the cursor shape.",
+            "searchTerms": "",
             "kind": "choice",
             "default": "same",
             "choices": [
                 {
-                    "label": "Same as above",
+                    "label": "Same as cursor shape",
                     "value": "same",
                     "detail": null
                 },
                 {
                     "label": "Bar",
                     "value": "bar",
-                    "detail": "A bar looks like the cursor in a text box."
+                    "detail": null
                 },
                 {
                     "label": "Block",
@@ -779,7 +985,8 @@
             "section": "appearance",
             "group": "Window",
             "label": "Light or dark",
-            "description": "Sets the look of Zinc's windows, menus, and dialogs, and which scheme the terminal uses while \"Follow light and dark mode\" is on. The terminal changes right away, and the windows after you restart Zinc.",
+            "description": "Restart Zinc to change the window theme. With \"Follow light and dark mode\" on, the terminal switches schemes right away.",
+            "searchTerms": "",
             "kind": "choice",
             "default": "system",
             "choices": [
@@ -816,6 +1023,7 @@
             "group": "Window",
             "label": "Accent color",
             "description": "Colors selections, focus lines, switches, and buttons. Restart Zinc to apply.",
+            "searchTerms": "",
             "kind": "choice",
             "default": "zinc",
             "choices": [
@@ -825,7 +1033,7 @@
                     "detail": null
                 },
                 {
-                    "label": "Windows' accent",
+                    "label": "Windows accent color",
                     "value": "windows",
                     "detail": "Zinc uses the accent color from Windows Settings > Personalization > Colors."
                 }
@@ -846,24 +1054,25 @@
             "section": "appearance",
             "group": "Background",
             "label": "Window background",
-            "description": "What's behind everything in the window: tabs, sidebar, and terminal.",
+            "description": "",
+            "searchTerms": "",
             "kind": "choice",
             "default": "mica",
             "choices": [
                 {
                     "label": "Mica",
                     "value": "mica",
-                    "detail": "Mica isn't see-through. It takes a tint from your wallpaper, as Windows apps do."
+                    "detail": "Uses your wallpaper for a tint and keeps the window opaque."
                 },
                 {
                     "label": "Acrylic (frosted)",
                     "value": "acrylic",
-                    "detail": "The windows behind show, blurred."
+                    "detail": "Blurs the windows behind Zinc."
                 },
                 {
                     "label": "Clear",
                     "value": "none",
-                    "detail": "The windows behind show as they are."
+                    "detail": "Shows the windows behind Zinc without blurring them."
                 }
             ],
             "unit": null,
@@ -882,7 +1091,8 @@
             "section": "appearance",
             "group": "Background",
             "label": "Window tint",
-            "description": "How much color an acrylic or clear background carries. Lower is more see-through.",
+            "description": "Lower values make acrylic and clear backgrounds more transparent.",
+            "searchTerms": "",
             "kind": "number",
             "default": 0.3,
             "choices": [],
@@ -902,7 +1112,8 @@
             "section": "appearance",
             "group": "Background",
             "label": "Window tint color",
-            "description": "The color an acrylic or clear background is tinted with.",
+            "description": "Applies to acrylic and clear backgrounds.",
+            "searchTerms": "",
             "kind": "color",
             "default": null,
             "choices": [],
@@ -923,6 +1134,7 @@
             "group": "Background",
             "label": "Terminal background opacity",
             "description": "At 1, the background is solid. Lower values let the window background show behind the text. Colored cells stay solid.",
+            "searchTerms": "",
             "kind": "number",
             "default": 1,
             "choices": [],
@@ -942,7 +1154,8 @@
             "section": "appearance",
             "group": "Shaders",
             "label": "Custom shaders",
-            "description": "Effects drawn over the terminal, such as CRT screens, glow, and cursor trails. They're GLSL files written for Ghostty or Shadertoy, and they run in order.",
+            "description": "Add effects like cursor trails or a CRT glow. GLSL shaders written for Ghostty or Shadertoy run in the order listed.",
+            "searchTerms": "",
             "kind": "files",
             "default": null,
             "choices": [],
@@ -961,25 +1174,26 @@
             "key": "shaders.animation",
             "section": "appearance",
             "group": "Shaders",
-            "label": "Animation",
-            "description": "Says when animated shaders move. The others redraw only when the terminal changes.",
+            "label": "Shader animation",
+            "description": "",
+            "searchTerms": "",
             "kind": "choice",
             "default": true,
             "choices": [
                 {
                     "label": "While focused",
                     "value": true,
-                    "detail": "Shaders in unfocused terminals pause where they are. The text under them still updates."
+                    "detail": "Animations pause in unfocused terminals. The text still updates."
                 },
                 {
                     "label": "Always",
                     "value": "always",
-                    "detail": "Every terminal with shaders keeps redrawing, focused or not."
+                    "detail": "Animations keep running in unfocused terminals."
                 },
                 {
                     "label": "Never",
                     "value": false,
-                    "detail": "Animated shaders hold still too, cursor effects included, and redraw only when the terminal changes."
+                    "detail": "Animated shaders, including cursor effects, only redraw when the terminal changes."
                 }
             ],
             "unit": null,
@@ -996,9 +1210,10 @@
         {
             "key": "terminal.padding-x",
             "section": "appearance",
-            "group": "Spacing",
-            "label": "Padding left and right",
-            "description": "Adds space between the window's edge and the text.",
+            "group": "Terminal spacing",
+            "label": "Left and right padding",
+            "description": "",
+            "searchTerms": "",
             "kind": "number",
             "default": 6,
             "choices": [],
@@ -1016,9 +1231,10 @@
         {
             "key": "terminal.padding-y",
             "section": "appearance",
-            "group": "Spacing",
-            "label": "Padding top and bottom",
-            "description": "Adds space between the window's edge and the text.",
+            "group": "Terminal spacing",
+            "label": "Top and bottom padding",
+            "description": "",
+            "searchTerms": "",
             "kind": "number",
             "default": 6,
             "choices": [],
@@ -1036,9 +1252,10 @@
         {
             "key": "terminal.padding-balance",
             "section": "appearance",
-            "group": "Spacing",
+            "group": "Terminal spacing",
             "label": "Even padding",
-            "description": "Splits the leftover space between both sides. When off, all of it goes to the right and bottom.",
+            "description": "Splits extra space evenly between opposite sides. Turn this off to leave it on the right and bottom.",
+            "searchTerms": "",
             "kind": "toggle",
             "default": false,
             "choices": [],
@@ -1058,7 +1275,8 @@
             "section": "layout",
             "group": "Workspaces",
             "label": "Workspaces",
-            "description": "Shows workspaces as tabs along the top, or as a list in a sidebar. Applies to windows opened from now on.",
+            "description": "Applies to new windows.",
+            "searchTerms": "",
             "kind": "choice",
             "default": "left",
             "choices": [
@@ -1090,6 +1308,7 @@
             "group": "Workspaces",
             "label": "Sidebar",
             "description": "Applies only when \"Workspaces\" is \"In a sidebar\".",
+            "searchTerms": "",
             "kind": "choice",
             "default": "full",
             "choices": [
@@ -1106,7 +1325,7 @@
                 {
                     "label": "Auto-hide",
                     "value": "auto-hide",
-                    "detail": "The sidebar slides out when the pointer reaches the window's left edge."
+                    "detail": "Move the pointer to the left edge of the window to show the sidebar."
                 }
             ],
             "unit": null,
@@ -1126,6 +1345,7 @@
             "group": "Workspaces",
             "label": "Title bar",
             "description": "Applies only when \"Workspaces\" is \"In a sidebar\".",
+            "searchTerms": "",
             "kind": "choice",
             "default": "show",
             "choices": [
@@ -1137,7 +1357,7 @@
                 {
                     "label": "Auto-hide",
                     "value": "auto-hide",
-                    "detail": "The title bar slides down when the pointer reaches the window's top edge."
+                    "detail": "Move the pointer to the top of the window to show the title bar."
                 }
             ],
             "unit": null,
@@ -1156,7 +1376,8 @@
             "section": "layout",
             "group": "Workspaces",
             "label": "Start page for new workspaces",
-            "description": "Lets you choose a profile, a folder, and a name when you open a workspace. Enter starts the default profile.",
+            "description": "Choose a profile, folder, and workspace name, or press Enter to start with the default profile.",
+            "searchTerms": "",
             "kind": "toggle",
             "default": true,
             "choices": [],
@@ -1175,8 +1396,9 @@
             "key": "window.workspace-colors",
             "section": "layout",
             "group": "Workspaces",
-            "label": "Colors for new workspaces",
-            "description": "New workspaces you don't color yourself take their colors from this.",
+            "label": "Automatic workspace colors",
+            "description": "",
+            "searchTerms": "",
             "kind": "choice",
             "default": "off",
             "choices": [
@@ -1188,12 +1410,12 @@
                 {
                     "label": "By folder",
                     "value": "folder",
-                    "detail": "A workspace with a folder gets that folder's color, the same one every time."
+                    "detail": "Workspaces with the same folder get the same color."
                 },
                 {
-                    "label": "One after another",
+                    "label": "Cycle through colors",
                     "value": "cycle",
-                    "detail": "Each new workspace takes the next color."
+                    "detail": null
                 }
             ],
             "unit": null,
@@ -1210,21 +1432,22 @@
         {
             "key": "window.start-in",
             "section": "layout",
-            "group": "Panes",
-            "label": "New tabs and splits start",
-            "description": "New tabs in a workspace with its own folder start there. Without \"Tabs inside panes\", this is for splits only, because a new tab is a new workspace.",
+            "group": "Tabs and splits",
+            "label": "Starting folder for new tabs and splits",
+            "description": "When \"Tabs inside panes\" is off, this only affects splits.",
+            "searchTerms": "",
             "kind": "choice",
             "default": "current",
             "choices": [
                 {
-                    "label": "Where you are",
+                    "label": "Current folder",
                     "value": "current",
-                    "detail": "Otherwise, a new tab or split starts in the focused terminal's current folder."
+                    "detail": "Splits start in the current folder. New tabs use the workspace folder if set, otherwise the current folder."
                 },
                 {
-                    "label": "In the profile's folder",
+                    "label": "Profile's starting folder",
                     "value": "profile",
-                    "detail": "Otherwise, a new tab or split starts in its profile's folder."
+                    "detail": "New tabs and splits use the workspace folder if set. Otherwise they use the profile's starting folder."
                 }
             ],
             "unit": null,
@@ -1241,9 +1464,10 @@
         {
             "key": "window.pane-tabs",
             "section": "layout",
-            "group": "Panes",
+            "group": "Tabs and splits",
             "label": "Tabs inside panes",
-            "description": "Each pane can hold several tabs.",
+            "description": "New tabs open in the focused pane. Turn this off to open a new workspace instead.",
+            "searchTerms": "",
             "kind": "toggle",
             "default": true,
             "choices": [],
@@ -1261,21 +1485,22 @@
         {
             "key": "window.pane-tabs-as",
             "section": "layout",
-            "group": "Panes",
+            "group": "Tabs and splits",
             "label": "Show pane tabs as",
             "description": "Applies only while \"Tabs inside panes\" is on.",
+            "searchTerms": "",
             "kind": "choice",
             "default": "tabs",
             "choices": [
                 {
                     "label": "Tabs",
                     "value": "tabs",
-                    "detail": "A pane's header shows a row of tabs. When the tabs don't fit, they shorten, then show only their icons, then fold into a menu."
+                    "detail": "As space runs out, tabs shrink to icons and then move into a menu."
                 },
                 {
                     "label": "A menu",
                     "value": "menu",
-                    "detail": "A pane's header shows the current tab, then a count (\"2 of 5\") that opens a menu of every tab. Switch tabs with the menu or with keys."
+                    "detail": "Click the count next to the current tab (like \"2 of 5\") to switch tabs. Keyboard shortcuts still work."
                 }
             ],
             "unit": null,
@@ -1292,21 +1517,22 @@
         {
             "key": "window.pane-headers",
             "section": "layout",
-            "group": "Panes",
+            "group": "Pane appearance",
             "label": "Pane headers",
-            "description": "The row above a pane shows its tabs, or its title when it has one tab.",
+            "description": "Shows the pane title or tabs above the terminal.",
+            "searchTerms": "",
             "kind": "choice",
             "default": "always",
             "choices": [
                 {
                     "label": "Automatic",
                     "value": "auto",
-                    "detail": "Every pane gets a header once its workspace is split, and so does any pane with two or more tabs."
+                    "detail": "Headers appear when you split the workspace or open a second tab in a pane."
                 },
                 {
                     "label": "With several tabs",
                     "value": "with-tabs",
-                    "detail": "Only panes with two or more tabs get a header."
+                    "detail": "Requires \"Tabs inside panes\"."
                 },
                 {
                     "label": "Always",
@@ -1333,26 +1559,27 @@
         {
             "key": "window.pane-header-buttons",
             "section": "layout",
-            "group": "Panes",
+            "group": "Pane appearance",
             "label": "Header buttons",
-            "description": "Shows split, maximize, and other buttons on the right of a pane's header, with a program's progress beside them.",
+            "description": "Controls when the split, maximize, and other pane buttons appear.",
+            "searchTerms": "",
             "kind": "choice",
             "default": "focused",
             "choices": [
                 {
                     "label": "Always",
                     "value": "always",
-                    "detail": "Every pane shows the buttons."
+                    "detail": null
                 },
                 {
                     "label": "Focused pane",
                     "value": "focused",
-                    "detail": "The focused pane shows the buttons, and the other panes show them while the pointer is over their header."
+                    "detail": "Hover over another pane's header to see its buttons too."
                 },
                 {
                     "label": "On hover",
                     "value": "hover",
-                    "detail": "A pane shows the buttons only while the pointer is over its header. Touch and pen have no hover. The command palette and a pane's right-click menu have every action."
+                    "detail": "With touch or a pen, use the command palette or the pane's right-click menu."
                 },
                 {
                     "label": "Hide",
@@ -1374,9 +1601,10 @@
         {
             "key": "window.pane-gap",
             "section": "layout",
-            "group": "Panes",
+            "group": "Pane appearance",
             "label": "Gap between panes",
-            "description": "Above 0, panes are rounded cards with space between them. At 0 they meet at a thin divider.",
+            "description": "Set the gap to 0 to replace rounded cards with a thin divider.",
+            "searchTerms": "",
             "kind": "number",
             "default": 6,
             "choices": [],
@@ -1394,9 +1622,10 @@
         {
             "key": "window.pane-gap-edges",
             "section": "layout",
-            "group": "Panes",
+            "group": "Pane appearance",
             "label": "Gap at the workspace edges",
-            "description": "Puts the same gap around the outside, split or not, so splitting never moves a pane's outer edges. Applies only when \"Gap between panes\" is above 0.",
+            "description": "Keeps the outer edges in place when you split a pane. Requires \"Gap between panes\" above 0.",
+            "searchTerms": "",
             "kind": "toggle",
             "default": true,
             "choices": [],
@@ -1414,26 +1643,27 @@
         {
             "key": "window.pane-focus",
             "section": "layout",
-            "group": "Panes",
-            "label": "Show focus with",
-            "description": "How the focused pane stands out from the others.",
+            "group": "Pane appearance",
+            "label": "Pane focus indicator",
+            "description": "",
+            "searchTerms": "",
             "kind": "choice",
             "default": "ring",
             "choices": [
                 {
                     "label": "Ring",
                     "value": "ring",
-                    "detail": "The focused pane gets an accent-colored outline."
+                    "detail": "Outlines the focused pane in the accent color."
                 },
                 {
                     "label": "Tab accent",
                     "value": "tab-accent",
-                    "detail": "The focused pane gets an accent-colored line along its top."
+                    "detail": "Adds a line in the accent color along the top of the focused pane."
                 },
                 {
                     "label": "None",
                     "value": "none",
-                    "detail": "Only the dimming of other panes (\"Unfocused panes\") marks the focused pane. With \"Unfocused panes\" at 1, nothing does."
+                    "detail": "Dimming is the only focus indicator left. Setting \"Unfocused panes\" to 1 turns that off too."
                 }
             ],
             "unit": null,
@@ -1448,51 +1678,12 @@
             "profileOverridable": false
         },
         {
-            "key": "window.pane-animations",
-            "section": "layout",
-            "group": "Panes",
-            "label": "Pane animations",
-            "description": "Panes slide into place when you split, close, maximize, or move them. They don't while \"Animation effects\" is off in Windows Settings.",
-            "kind": "toggle",
-            "default": true,
-            "choices": [],
-            "unit": null,
-            "minimum": 0,
-            "maximum": null,
-            "step": 1,
-            "placeholder": null,
-            "nullLabel": null,
-            "numbersAsNumbers": false,
-            "example": null,
-            "defaultText": null,
-            "profileOverridable": false
-        },
-        {
-            "key": "window.pane-resize-step",
-            "section": "layout",
-            "group": "Panes",
-            "label": "Resize step",
-            "description": "How far a resize key moves the divider, as a share of the panes it splits.",
-            "kind": "number",
-            "default": 5,
-            "choices": [],
-            "unit": "%",
-            "minimum": 1,
-            "maximum": 50,
-            "step": 1,
-            "placeholder": null,
-            "nullLabel": null,
-            "numbersAsNumbers": false,
-            "example": null,
-            "defaultText": null,
-            "profileOverridable": false
-        },
-        {
             "key": "window.unfocused-pane-opacity",
             "section": "layout",
-            "group": "Panes",
+            "group": "Pane appearance",
             "label": "Unfocused panes",
-            "description": "How bright unfocused panes stay. At 1, they aren't dimmed.",
+            "description": "Lower values dim unfocused panes. Set this to 1 to turn off dimming.",
+            "searchTerms": "",
             "kind": "number",
             "default": 0.7,
             "choices": [],
@@ -1510,9 +1701,10 @@
         {
             "key": "window.unfocused-pane-fill",
             "section": "layout",
-            "group": "Panes",
+            "group": "Pane appearance",
             "label": "Dimming color",
             "description": "Unfocused panes fade toward this color.",
+            "searchTerms": "",
             "kind": "color",
             "default": null,
             "choices": [],
@@ -1530,9 +1722,10 @@
         {
             "key": "window.divider-color",
             "section": "layout",
-            "group": "Panes",
+            "group": "Pane appearance",
             "label": "Divider color",
-            "description": "Colors the line between split panes when \"Gap between panes\" is 0.",
+            "description": "Only visible when \"Gap between panes\" is 0.",
+            "searchTerms": "",
             "kind": "color",
             "default": null,
             "choices": [],
@@ -1548,25 +1741,15 @@
             "profileOverridable": false
         },
         {
-            "key": "window.save-state",
+            "key": "window.pane-animations",
             "section": "layout",
-            "group": "When you come back",
-            "label": "Reopen windows",
-            "description": "Windows, workspaces, splits, and tabs come back in their folders.",
-            "kind": "choice",
-            "default": "always",
-            "choices": [
-                {
-                    "label": "Reopen them",
-                    "value": "always",
-                    "detail": null
-                },
-                {
-                    "label": "Start fresh",
-                    "value": "never",
-                    "detail": null
-                }
-            ],
+            "group": "Pane behavior",
+            "label": "Pane animations",
+            "description": "Panes slide into place when you split, close, maximize, or move them. Requires \"Animation effects\" in Windows Settings.",
+            "searchTerms": "",
+            "kind": "toggle",
+            "default": true,
+            "choices": [],
             "unit": null,
             "minimum": 0,
             "maximum": null,
@@ -1579,33 +1762,18 @@
             "profileOverridable": false
         },
         {
-            "key": "window.quit-after-last-window-closed",
+            "key": "window.pane-resize-step",
             "section": "layout",
-            "group": "When you come back",
-            "label": "When the last window closes",
-            "description": "",
-            "kind": "choice",
-            "default": null,
-            "choices": [
-                {
-                    "label": "Automatic",
-                    "value": null,
-                    "detail": "While the quick terminal's hotkey is set, Zinc stays in the tray so the hotkey keeps working. Otherwise it quits."
-                },
-                {
-                    "label": "Quit",
-                    "value": true,
-                    "detail": null
-                },
-                {
-                    "label": "Stay in the tray",
-                    "value": false,
-                    "detail": "Click the tray icon to open a window again."
-                }
-            ],
-            "unit": null,
-            "minimum": 0,
-            "maximum": null,
+            "group": "Pane behavior",
+            "label": "Resize step",
+            "description": "Each resize shortcut moves the divider by this percentage of the split's width or height.",
+            "searchTerms": "",
+            "kind": "number",
+            "default": 5,
+            "choices": [],
+            "unit": "%",
+            "minimum": 1,
+            "maximum": 50,
             "step": 1,
             "placeholder": null,
             "nullLabel": null,
@@ -1615,89 +1783,14 @@
             "profileOverridable": false
         },
         {
-            "key": "window.launch-at-login",
+            "key": "window.focus-follows-mouse",
             "section": "layout",
-            "group": "When you come back",
-            "label": "When you sign in to Windows",
-            "description": "",
-            "kind": "choice",
-            "default": "off",
-            "choices": [
-                {
-                    "label": "Don't start Zinc",
-                    "value": "off",
-                    "detail": null
-                },
-                {
-                    "label": "Start in the tray",
-                    "value": "tray",
-                    "detail": "No window opens. The quick terminal's hotkey works, and the tray icon opens your windows."
-                },
-                {
-                    "label": "Open my windows",
-                    "value": "windows",
-                    "detail": "Your windows open as you left them, or a new window opens."
-                }
-            ],
-            "unit": null,
-            "minimum": 0,
-            "maximum": null,
-            "step": 1,
-            "placeholder": null,
-            "nullLabel": null,
-            "numbersAsNumbers": false,
-            "example": null,
-            "defaultText": null,
-            "profileOverridable": false
-        },
-        {
-            "key": "window.explorer-menu",
-            "section": "layout",
-            "group": "When you come back",
-            "label": "Open in Zinc from File Explorer",
-            "description": "Adds \"Open in Zinc\" to the right-click menu of folders and drives. On Windows 11 it's under \"Show more options\".",
+            "group": "Pane behavior",
+            "label": "Focus follows mouse",
+            "description": "Moving the pointer into a pane gives it keyboard focus.",
+            "searchTerms": "",
             "kind": "toggle",
             "default": false,
-            "choices": [],
-            "unit": null,
-            "minimum": 0,
-            "maximum": null,
-            "step": 1,
-            "placeholder": null,
-            "nullLabel": null,
-            "numbersAsNumbers": false,
-            "example": null,
-            "defaultText": null,
-            "profileOverridable": false
-        },
-        {
-            "key": "window.confirm-close",
-            "section": "layout",
-            "group": "Closing",
-            "label": "Ask before closing",
-            "description": "Asks when a tab, pane, workspace, or window you close still runs a command or holds two or more tabs. Zinc knows a command is running through shell integration.",
-            "kind": "toggle",
-            "default": true,
-            "choices": [],
-            "unit": null,
-            "minimum": 0,
-            "maximum": null,
-            "step": 1,
-            "placeholder": null,
-            "nullLabel": null,
-            "numbersAsNumbers": false,
-            "example": null,
-            "defaultText": null,
-            "profileOverridable": false
-        },
-        {
-            "key": "window.confirm-quit",
-            "section": "layout",
-            "group": "Closing",
-            "label": "Ask before quitting with a running command",
-            "description": "Asks when you quit Zinc, or restart it for an update, while a command still runs.",
-            "kind": "toggle",
-            "default": true,
             "choices": [],
             "unit": null,
             "minimum": 0,
@@ -1715,7 +1808,8 @@
             "section": "terminal",
             "group": "Shell",
             "label": "Shell integration",
-            "description": "Marks prompts and commands in PowerShell, bash, zsh, cmd, and elvish (WSL too), so you can jump between prompts, copy a command's output, and see which commands failed.",
+            "description": "Jump between prompts and copy a command's output in PowerShell, bash, zsh, cmd, and Elvish (including shells in WSL). Applies to new tabs.",
+            "searchTerms": "",
             "kind": "choice",
             "default": "auto",
             "choices": [
@@ -1746,7 +1840,8 @@
             "section": "terminal",
             "group": "Shell",
             "label": "Command marks",
-            "description": "Shows a bar beside the output of these commands.",
+            "description": "Marks command output with a bar in the margin. Requires shell integration.",
+            "searchTerms": "",
             "kind": "choice",
             "default": "failures",
             "choices": [
@@ -1783,13 +1878,14 @@
             "group": "Shell",
             "label": "When the program ends",
             "description": "",
+            "searchTerms": "",
             "kind": "choice",
             "default": "success",
             "choices": [
                 {
-                    "label": "Close if it succeeded",
+                    "label": "Close on success",
                     "value": "success",
-                    "detail": "When the program fails, the pane stays open so you can read why. Any key then closes the pane."
+                    "detail": "If the program fails, the tab stays open until you press a key."
                 },
                 {
                     "label": "Always close",
@@ -1797,9 +1893,9 @@
                     "detail": null
                 },
                 {
-                    "label": "Keep it open",
+                    "label": "Keep the tab open",
                     "value": "never",
-                    "detail": "Any key closes the pane."
+                    "detail": "Press any key to close the tab."
                 }
             ],
             "unit": null,
@@ -1817,8 +1913,9 @@
             "key": "terminal.reload-environment",
             "section": "terminal",
             "group": "Shell",
-            "label": "Pick up environment changes",
-            "description": "New tabs read PATH and other variables from Windows as they start, so an installer's changes work without restarting Zinc.",
+            "label": "Refresh environment variables",
+            "description": "New tabs pick up changes to PATH and other Windows environment variables without restarting Zinc.",
+            "searchTerms": "",
             "kind": "toggle",
             "default": true,
             "choices": [],
@@ -1837,8 +1934,9 @@
             "key": "terminal.program-titles",
             "section": "terminal",
             "group": "Shell",
-            "label": "Program titles",
-            "description": "Shells and programs set the tab's title (often the folder or the running command). When off, tabs show the profile's name.",
+            "label": "Program tab titles",
+            "description": "Lets programs set their own tab title, even when \"Shell tab titles\" is on.",
+            "searchTerms": "",
             "kind": "toggle",
             "default": true,
             "choices": [],
@@ -1857,8 +1955,9 @@
             "key": "terminal.shell-titles",
             "section": "terminal",
             "group": "Shell",
-            "label": "Folder and command as the title",
-            "description": "Shows the folder at the prompt, and the running command otherwise. A program's own title still wins. Needs shell integration.",
+            "label": "Shell tab titles",
+            "description": "Shows the current folder at the prompt and the command while it runs. Requires shell integration.",
+            "searchTerms": "",
             "kind": "toggle",
             "default": true,
             "choices": [],
@@ -1878,7 +1977,8 @@
             "section": "terminal",
             "group": "Scrollback",
             "label": "Scrollback lines",
-            "description": "How far back you can scroll.",
+            "description": "Lowering this limit discards the oldest lines when the terminal next receives output.",
+            "searchTerms": "",
             "kind": "number",
             "default": 10000,
             "choices": [],
@@ -1899,6 +1999,7 @@
             "group": "Mouse",
             "label": "Pointer over text",
             "description": "",
+            "searchTerms": "",
             "kind": "choice",
             "default": "arrow",
             "choices": [
@@ -1929,7 +2030,8 @@
             "section": "terminal",
             "group": "Mouse",
             "label": "Word boundaries",
-            "description": "These characters end a word when you double-click. Space and tab always do. When this is empty, Zinc uses the characters shown.",
+            "description": "Double-click selects a word up to one of these characters, a space, or a tab. Leave this blank to use the characters shown.",
+            "searchTerms": "",
             "kind": "text",
             "default": null,
             "choices": [],
@@ -1949,7 +2051,8 @@
             "section": "terminal",
             "group": "Mouse",
             "label": "Click to move the cursor",
-            "description": "At a shell prompt, clicking in the command you're typing moves the cursor there. Needs shell integration.",
+            "description": "Click anywhere in the command you're typing to move the cursor there. Requires shell integration.",
+            "searchTerms": "",
             "kind": "toggle",
             "default": true,
             "choices": [],
@@ -1969,19 +2072,20 @@
             "section": "terminal",
             "group": "Mouse",
             "label": "Right-click",
-            "description": "Shift+F10 or the Menu key opens the menu anywhere.",
+            "description": "Shift+F10 or the Menu key always opens the context menu.",
+            "searchTerms": "",
             "kind": "choice",
             "default": "menu",
             "choices": [
                 {
-                    "label": "Menu",
+                    "label": "Context menu",
                     "value": "menu",
-                    "detail": "A right-click opens the menu too. It has copy, paste, find, the link or command you clicked, split, and close."
+                    "detail": null
                 },
                 {
                     "label": "Copy or paste",
                     "value": "copy-paste",
-                    "detail": "A right-click copies the selection, or pastes when nothing is selected."
+                    "detail": "Copies the selection or pastes if nothing is selected."
                 },
                 {
                     "label": "Paste",
@@ -2005,7 +2109,8 @@
             "section": "terminal",
             "group": "Mouse",
             "label": "Open links with",
-            "description": "Web links and files in the terminal open with this.",
+            "description": "",
+            "searchTerms": "",
             "kind": "choice",
             "default": "ctrl",
             "choices": [
@@ -2020,9 +2125,9 @@
                     "detail": "Holding Alt underlines the links."
                 },
                 {
-                    "label": "A click",
+                    "label": "Single click",
                     "value": "click",
-                    "detail": "Dragging across a link still selects it. A program using the mouse still gets the click."
+                    "detail": "Drag across a link to select it. Programs that capture the mouse still get the click."
                 }
             ],
             "unit": null,
@@ -2040,8 +2145,9 @@
             "key": "terminal.middle-click-paste",
             "section": "terminal",
             "group": "Mouse",
-            "label": "Middle-click pastes",
-            "description": "Pastes the clipboard unless the program uses the mouse.",
+            "label": "Paste on middle-click",
+            "description": "Programs that capture the mouse handle the click instead.",
+            "searchTerms": "",
             "kind": "toggle",
             "default": false,
             "choices": [],
@@ -2057,31 +2163,12 @@
             "profileOverridable": true
         },
         {
-            "key": "window.focus-follows-mouse",
-            "section": "terminal",
-            "group": "Mouse",
-            "label": "Focus follows mouse",
-            "description": "Moving the pointer into a pane focuses it.",
-            "kind": "toggle",
-            "default": false,
-            "choices": [],
-            "unit": null,
-            "minimum": 0,
-            "maximum": null,
-            "step": 1,
-            "placeholder": null,
-            "nullLabel": null,
-            "numbersAsNumbers": false,
-            "example": null,
-            "defaultText": null,
-            "profileOverridable": false
-        },
-        {
             "key": "terminal.copy-on-select",
             "section": "terminal",
             "group": "Clipboard",
             "label": "Copy on select",
-            "description": "Copies text as soon as you select it. The selection stays.",
+            "description": "Text stays selected after it's copied.",
+            "searchTerms": "",
             "kind": "toggle",
             "default": false,
             "choices": [],
@@ -2101,7 +2188,8 @@
             "section": "terminal",
             "group": "Clipboard",
             "label": "Copy with formatting",
-            "description": "Copies colors and styles too, for documents and email. Apps that take plain text still get plain text.",
+            "description": "Includes colors and text styles when you paste into apps that support them.",
+            "searchTerms": "",
             "kind": "toggle",
             "default": false,
             "choices": [],
@@ -2120,25 +2208,26 @@
             "key": "terminal.paste-warning",
             "section": "terminal",
             "group": "Clipboard",
-            "label": "Paste warning",
-            "description": "Asks before pasting text with more than one line.",
+            "label": "Multiline paste warning",
+            "description": "",
+            "searchTerms": "",
             "kind": "choice",
             "default": "auto",
             "choices": [
                 {
                     "label": "Automatic",
                     "value": "auto",
-                    "detail": "Zinc asks only when the program would take each line as Enter and run it. A program that marks pastes (bracketed paste) gets no warning."
+                    "detail": "Asks before pasting text with a line break unless the program has enabled bracketed paste."
                 },
                 {
                     "label": "Always",
                     "value": "multiline",
-                    "detail": "Zinc asks even when the program marks pastes (bracketed paste)."
+                    "detail": "Asks before pasting text with a line break, even if it's only at the end."
                 },
                 {
                     "label": "Never",
                     "value": "never",
-                    "detail": null
+                    "detail": "You may still see a warning for pastes over 5 KB if \"Large paste warning\" is on."
                 }
             ],
             "unit": null,
@@ -2156,8 +2245,9 @@
             "key": "terminal.large-paste-warning",
             "section": "terminal",
             "group": "Clipboard",
-            "label": "Large pastes",
+            "label": "Large paste warning",
             "description": "Asks before pasting more than 5 KB.",
+            "searchTerms": "",
             "kind": "toggle",
             "default": true,
             "choices": [],
@@ -2176,8 +2266,9 @@
             "key": "terminal.clipboard-write",
             "section": "terminal",
             "group": "Clipboard",
-            "label": "Programs may copy",
-            "description": "Copying with OSC 52, as tmux, Neovim, and remote shells do.",
+            "label": "Write to clipboard",
+            "description": "Allow programs like tmux and Neovim to copy text to your clipboard using OSC 52, even over SSH.",
+            "searchTerms": "OSC52",
             "kind": "toggle",
             "default": true,
             "choices": [],
@@ -2196,8 +2287,9 @@
             "key": "terminal.clipboard-read",
             "section": "terminal",
             "group": "Clipboard",
-            "label": "Programs reading the clipboard",
-            "description": "Anything running, including a remote host, could read the clipboard.",
+            "label": "Read from clipboard",
+            "description": "Programs can request the contents of your clipboard using OSC 52. This includes programs running on remote machines.",
+            "searchTerms": "OSC52",
             "kind": "choice",
             "default": "ask",
             "choices": [
@@ -2232,25 +2324,26 @@
             "key": "terminal.bell",
             "section": "terminal",
             "group": "Bell",
-            "label": "Bell",
-            "description": "Says what happens when a program rings the bell, for example at a failed tab completion.",
+            "label": "Bell alerts",
+            "description": "",
+            "searchTerms": "",
             "kind": "choice",
             "default": "attention",
             "choices": [
                 {
                     "label": "Tab dot",
                     "value": "attention",
-                    "detail": "When you aren't looking at the program's pane, a dot shows on the pane's tab and the taskbar button flashes."
+                    "detail": "Shows a dot on an unfocused tab. The taskbar button also flashes if Zinc is in the background."
                 },
                 {
                     "label": "Flash the pane",
                     "value": "flash",
-                    "detail": "The program's pane flashes, and its tab also gets a dot, as with \"Tab dot\"."
+                    "detail": "Also shows a dot on an unfocused tab and flashes the taskbar button if Zinc is in the background."
                 },
                 {
                     "label": "None",
                     "value": "none",
-                    "detail": null
+                    "detail": "Turns off visual alerts. \"Bell sound\" still works."
                 }
             ],
             "unit": null,
@@ -2269,7 +2362,8 @@
             "section": "terminal",
             "group": "Bell",
             "label": "Bell sound",
-            "description": "Plays Windows' default sound too.",
+            "description": "Plays the Windows default sound even when \"Bell alerts\" is set to \"None\".",
+            "searchTerms": "",
             "kind": "toggle",
             "default": false,
             "choices": [],
@@ -2289,7 +2383,8 @@
             "section": "terminal",
             "group": "Bell",
             "label": "Visual bell",
-            "description": "Programs that flash the screen instead of beeping (Git Bash does) ring Zinc's bell, as set in \"Bell\".",
+            "description": "Treat screen flashes from programs like Git Bash as a bell. The same alert and sound settings apply.",
+            "searchTerms": "",
             "kind": "toggle",
             "default": true,
             "choices": [],
@@ -2303,53 +2398,14 @@
             "example": null,
             "defaultText": null,
             "profileOverridable": true
-        },
-        {
-            "key": "cli.remote-control",
-            "section": "terminal",
-            "group": "Command line",
-            "label": "Remote control",
-            "description": "Lets zn, Zinc's command-line tool, open, arrange, and close tabs, type into them, and read them. Any program running as you could use zn.",
-            "kind": "toggle",
-            "default": false,
-            "choices": [],
-            "unit": null,
-            "minimum": 0,
-            "maximum": null,
-            "step": 1,
-            "placeholder": null,
-            "nullLabel": null,
-            "numbersAsNumbers": false,
-            "example": null,
-            "defaultText": null,
-            "profileOverridable": false
-        },
-        {
-            "key": "cli.path",
-            "section": "terminal",
-            "group": "Command line",
-            "label": "Use zn in other terminals",
-            "description": "Adds zn to your PATH, so other terminals find zn too. Zinc's own terminals always do. Shells started from now on see the change.",
-            "kind": "toggle",
-            "default": false,
-            "choices": [],
-            "unit": null,
-            "minimum": 0,
-            "maximum": null,
-            "step": 1,
-            "placeholder": null,
-            "nullLabel": null,
-            "numbersAsNumbers": false,
-            "example": null,
-            "defaultText": null,
-            "profileOverridable": false
         },
         {
             "key": "terminal.input-method",
             "section": "terminal",
-            "group": "Troubleshooting",
+            "group": "Input",
             "label": "Input methods",
-            "description": "Type Japanese, Chinese, Korean, and more with Windows' input methods (IME). Turn it off if keys behave oddly.",
+            "description": "Use Windows input methods (IME) to type in languages like Japanese, Chinese, and Korean. Turn this off if keystrokes behave unexpectedly.",
+            "searchTerms": "",
             "kind": "toggle",
             "default": true,
             "choices": [],
@@ -2363,115 +2419,36 @@
             "example": null,
             "defaultText": null,
             "profileOverridable": true
-        },
-        {
-            "key": "window.low-latency-drawing",
-            "section": "terminal",
-            "group": "Troubleshooting",
-            "label": "Low-latency drawing",
-            "description": "What you type shows up about one screen refresh sooner. Turn it off if a terminal draws wrong or stops drawing, and open an issue. Applies to terminals opened from now on.",
-            "kind": "toggle",
-            "default": true,
-            "choices": [],
-            "unit": null,
-            "minimum": 0,
-            "maximum": null,
-            "step": 1,
-            "placeholder": null,
-            "nullLabel": null,
-            "numbersAsNumbers": false,
-            "example": null,
-            "defaultText": null,
-            "profileOverridable": false
-        },
-        {
-            "key": "window.free-hidden-memory",
-            "section": "terminal",
-            "group": "Troubleshooting",
-            "label": "Free memory of hidden tabs",
-            "description": "Background tabs, minimized windows, and the dismissed quick terminal give back their graphics memory and rebuild it when you return. Turn it off if switching tabs flashes. Applies only while \"Low-latency drawing\" is on.",
-            "kind": "toggle",
-            "default": true,
-            "choices": [],
-            "unit": null,
-            "minimum": 0,
-            "maximum": null,
-            "step": 1,
-            "placeholder": null,
-            "nullLabel": null,
-            "numbersAsNumbers": false,
-            "example": null,
-            "defaultText": null,
-            "profileOverridable": false
-        },
-        {
-            "key": "window.free-hidden-after",
-            "section": "terminal",
-            "group": "Troubleshooting",
-            "label": "Free memory after",
-            "description": "This is in seconds unless you add a unit, like `45s` or `2m`.",
-            "kind": "text",
-            "default": 60,
-            "choices": [],
-            "unit": null,
-            "minimum": 0,
-            "maximum": null,
-            "step": 1,
-            "placeholder": "60",
-            "nullLabel": null,
-            "numbersAsNumbers": true,
-            "example": null,
-            "defaultText": null,
-            "profileOverridable": false
-        },
-        {
-            "key": "window.software-rendering",
-            "section": "terminal",
-            "group": "Troubleshooting",
-            "label": "Software rendering",
-            "description": "Draws with the processor instead of the graphics card, which is slower. Use it for broken graphics drivers, some virtual machines, and remote desktop glitches. Applies to terminals opened from now on.",
-            "kind": "toggle",
-            "default": false,
-            "choices": [],
-            "unit": null,
-            "minimum": 0,
-            "maximum": null,
-            "step": 1,
-            "placeholder": null,
-            "nullLabel": null,
-            "numbersAsNumbers": false,
-            "example": null,
-            "defaultText": null,
-            "profileOverridable": false
         },
         {
             "key": "notify.command-finished",
             "section": "notifications",
             "group": "Long commands",
-            "label": "Long command finishes",
-            "description": "Says what happens when a long command finishes in a pane you weren't looking at.",
+            "label": "When a command finishes",
+            "description": "Applies to long commands that finish in an unfocused tab. Requires shell integration.",
+            "searchTerms": "",
             "kind": "choice",
             "default": "badge",
             "choices": [
                 {
                     "label": "Tab dot",
                     "value": "badge",
-                    "detail": "Zinc shows a dot on the pane's tab. The taskbar button also flashes if Zinc is in the background."
+                    "detail": "Shows a dot on the tab. The taskbar button also flashes if another window is active."
                 },
                 {
-                    "label": "Notification",
+                    "label": "When another window is active",
                     "value": "toast",
-                    "detail": "Zinc shows a dot on the pane's tab, and a Windows notification if Zinc is in the background."
+                    "detail": "Shows a dot on the tab. You only get a Windows notification if you're working in a different window."
                 },
                 {
                     "label": "Always notify",
                     "value": "toast-always",
-                    "detail": "Zinc shows a Windows notification whenever you aren't looking at the pane, even while you're using Zinc."
+                    "detail": "Shows a dot and a Windows notification even if you're working in another tab or pane in the same window."
                 },
                 {
                     "label": "None",
                     "value": "never",
-                    "detail": "Zinc shows neither a dot nor a notification."
+                    "detail": null
                 }
             ],
             "unit": null,
@@ -2489,8 +2466,9 @@
             "key": "notify.command-finished-after",
             "section": "notifications",
             "group": "Long commands",
-            "label": "Counts as long after",
-            "description": "This is in seconds unless you add a unit, like `45s` or `2m`.",
+            "label": "Minimum command duration",
+            "description": "Enter a time in seconds or include a unit (like `45s` or `2m`). Set to 0 to include short commands too.",
+            "searchTerms": "",
             "kind": "text",
             "default": 10,
             "choices": [],
@@ -2509,8 +2487,9 @@
             "key": "notify.command-finished-sound",
             "section": "notifications",
             "group": "Long commands",
-            "label": "Sound",
-            "description": "Plays when a long command finishes out of view. A Windows notification has its own sound.",
+            "label": "Command completion sound",
+            "description": "Plays with the tab dot. If a Windows notification appears, its sound plays instead.",
+            "searchTerms": "",
             "kind": "choice",
             "default": "off",
             "choices": [
@@ -2520,12 +2499,12 @@
                     "detail": null
                 },
                 {
-                    "label": "Windows' notification sound",
+                    "label": "Windows notification sound",
                     "value": "notification",
                     "detail": null
                 },
                 {
-                    "label": "Windows' default beep",
+                    "label": "Windows default beep",
                     "value": "beep",
                     "detail": null
                 }
@@ -2546,29 +2525,30 @@
             "section": "notifications",
             "group": "Programs",
             "label": "Program notifications",
-            "description": "Says what happens when a program asks for a notification with OSC 9 or 777, for example when a build script finishes.",
+            "description": "Applies to notifications from programs using OSC 9 or OSC 777. Zinc ignores requests from the focused tab.",
+            "searchTerms": "",
             "kind": "choice",
             "default": "badge",
             "choices": [
                 {
                     "label": "Tab dot",
                     "value": "badge",
-                    "detail": "Zinc shows a dot on the pane's tab. The taskbar button also flashes if Zinc is in the background."
+                    "detail": "Shows a dot on the tab. The taskbar button also flashes if another window is active."
                 },
                 {
-                    "label": "Notification",
+                    "label": "When another window is active",
                     "value": "toast",
-                    "detail": "Zinc shows a dot on the pane's tab, and a Windows notification if Zinc is in the background."
+                    "detail": "Shows a dot on the tab. You only get a Windows notification if you're working in a different window."
                 },
                 {
                     "label": "Always notify",
                     "value": "toast-always",
-                    "detail": "Zinc shows a Windows notification whenever you aren't looking at the pane, even while you're using Zinc."
+                    "detail": "Shows a dot and a Windows notification even if you're working in another tab or pane in the same window."
                 },
                 {
                     "label": "None",
                     "value": "never",
-                    "detail": "Zinc shows neither a dot nor a notification."
+                    "detail": null
                 }
             ],
             "unit": null,
@@ -2587,7 +2567,8 @@
             "section": "notifications",
             "group": "Dot colors",
             "label": "Finished",
-            "description": "A command finished, or a program sent a notification.",
+            "description": "Also used for program notifications.",
+            "searchTerms": "",
             "kind": "color",
             "default": null,
             "choices": [],
@@ -2607,7 +2588,8 @@
             "section": "notifications",
             "group": "Dot colors",
             "label": "Bell",
-            "description": "A program rang the bell.",
+            "description": "",
+            "searchTerms": "",
             "kind": "color",
             "default": null,
             "choices": [],
@@ -2627,7 +2609,8 @@
             "section": "notifications",
             "group": "Dot colors",
             "label": "Failed",
-            "description": "A command failed, or a program exited with an error.",
+            "description": "Also used when a program exits with an error.",
+            "searchTerms": "",
             "kind": "color",
             "default": null,
             "choices": [],
@@ -2646,8 +2629,9 @@
             "key": "quick-terminal.hotkey",
             "section": "quick",
             "group": "Summon",
-            "label": "Hotkey",
-            "description": "Shows and hides the quick terminal from anywhere, for example `win+grave` or `ctrl+alt+t`.",
+            "label": "Global shortcut",
+            "description": "Show or hide the quick terminal from any app with a shortcut like `win+grave` or `ctrl+alt+t`.",
+            "searchTerms": "quake",
             "kind": "text",
             "default": "win+grave",
             "choices": [],
@@ -2668,6 +2652,7 @@
             "group": "Placement",
             "label": "Position",
             "description": "",
+            "searchTerms": "",
             "kind": "choice",
             "default": "center",
             "choices": [
@@ -2714,18 +2699,19 @@
             "group": "Placement",
             "label": "Screen",
             "description": "",
+            "searchTerms": "",
             "kind": "choice",
             "default": "mouse",
             "choices": [
                 {
-                    "label": "With the pointer",
+                    "label": "Screen under the pointer",
                     "value": "mouse",
-                    "detail": "The quick terminal opens on the screen the pointer is on."
+                    "detail": null
                 },
                 {
-                    "label": "Main",
+                    "label": "Main screen",
                     "value": "main",
-                    "detail": "The quick terminal always opens on the main screen."
+                    "detail": null
                 }
             ],
             "unit": null,
@@ -2744,7 +2730,8 @@
             "section": "quick",
             "group": "Placement",
             "label": "Size",
-            "description": "Sets the quick terminal's size along its edge, as a percentage or in pixels (`50%`, `600px`). When empty, the size is 50%, or 70% by 60% at \"Center\".",
+            "description": "Enter one or two dimensions (like `70%` or `70%, 600px`). For \"Top\" and \"Bottom\", height comes first. For other positions, width comes first.",
+            "searchTerms": "",
             "kind": "text",
             "default": null,
             "choices": [],
@@ -2752,11 +2739,11 @@
             "minimum": 0,
             "maximum": null,
             "step": 1,
-            "placeholder": "50%",
+            "placeholder": "Automatic",
             "nullLabel": null,
             "numbersAsNumbers": false,
             "example": null,
-            "defaultText": "50%, or 70% by 60% at \"Center\"",
+            "defaultText": "Half the screen along an edge, or 70% wide and 60% tall when centered",
             "profileOverridable": false
         },
         {
@@ -2765,6 +2752,7 @@
             "group": "Behavior",
             "label": "Hide when it loses focus",
             "description": "",
+            "searchTerms": "",
             "kind": "toggle",
             "default": true,
             "choices": [],
@@ -2783,8 +2771,9 @@
             "key": "quick-terminal.animation-duration",
             "section": "quick",
             "group": "Behavior",
-            "label": "Animation",
-            "description": "How long the quick terminal takes to fade in and out. At 0 it appears at once.",
+            "label": "Fade duration",
+            "description": "Set to 0 to turn off the animation.",
+            "searchTerms": "",
             "kind": "number",
             "default": 0.2,
             "choices": [],
@@ -2800,11 +2789,54 @@
             "profileOverridable": false
         },
         {
-            "key": "updates.check",
-            "section": "about",
-            "group": "Updates",
-            "label": "Check for updates automatically",
-            "description": "Zinc checks once a day. New versions download in the background, and you choose when to restart. Only a copy installed with Zinc's installer updates itself.",
+            "key": "cli.remote-control",
+            "section": "advanced",
+            "group": "Command line",
+            "label": "Remote control",
+            "description": "Any program running under your account can use `zn` to open, arrange, and close tabs, read their contents, and send keystrokes.",
+            "searchTerms": "",
+            "kind": "toggle",
+            "default": false,
+            "choices": [],
+            "unit": null,
+            "minimum": 0,
+            "maximum": null,
+            "step": 1,
+            "placeholder": null,
+            "nullLabel": null,
+            "numbersAsNumbers": false,
+            "example": null,
+            "defaultText": null,
+            "profileOverridable": false
+        },
+        {
+            "key": "cli.path",
+            "section": "advanced",
+            "group": "Command line",
+            "label": "Use zn in other terminals",
+            "description": "Adds `zn` to your PATH for new shells. Shells opened in Zinc already have it.",
+            "searchTerms": "",
+            "kind": "toggle",
+            "default": false,
+            "choices": [],
+            "unit": null,
+            "minimum": 0,
+            "maximum": null,
+            "step": 1,
+            "placeholder": null,
+            "nullLabel": null,
+            "numbersAsNumbers": false,
+            "example": null,
+            "defaultText": null,
+            "profileOverridable": false
+        },
+        {
+            "key": "window.low-latency-drawing",
+            "section": "advanced",
+            "group": "Rendering",
+            "label": "Low-latency drawing",
+            "description": "Shows typed characters about one frame sooner. Turn this off if text looks wrong or stops updating. Applies to new terminals.",
+            "searchTerms": "",
             "kind": "toggle",
             "default": true,
             "choices": [],
@@ -2820,13 +2852,98 @@
             "profileOverridable": false
         },
         {
-            "key": "debug.logging",
-            "section": "about",
-            "group": "Troubleshooting",
-            "label": "Debug log",
-            "description": "Keeps a record of what Zinc does, to send with a bug report. Turn it on, make the problem happen, then copy the log.",
+            "key": "window.free-hidden-memory",
+            "section": "advanced",
+            "group": "Rendering",
+            "label": "Free graphics memory when hidden",
+            "description": "Applies to hidden tabs, minimized windows, and the hidden quick terminal. Turn this off if switching tabs causes a flash. Requires \"Low-latency drawing\".",
+            "searchTerms": "",
+            "kind": "toggle",
+            "default": true,
+            "choices": [],
+            "unit": null,
+            "minimum": 0,
+            "maximum": null,
+            "step": 1,
+            "placeholder": null,
+            "nullLabel": null,
+            "numbersAsNumbers": false,
+            "example": null,
+            "defaultText": null,
+            "profileOverridable": false
+        },
+        {
+            "key": "window.free-hidden-after",
+            "section": "advanced",
+            "group": "Rendering",
+            "label": "Free memory after",
+            "description": "Enter a delay in seconds or include a unit (like `45s` or `2m`).",
+            "searchTerms": "",
+            "kind": "text",
+            "default": 60,
+            "choices": [],
+            "unit": null,
+            "minimum": 0,
+            "maximum": null,
+            "step": 1,
+            "placeholder": "60",
+            "nullLabel": null,
+            "numbersAsNumbers": true,
+            "example": null,
+            "defaultText": null,
+            "profileOverridable": false
+        },
+        {
+            "key": "window.software-rendering",
+            "section": "advanced",
+            "group": "Rendering",
+            "label": "Software rendering",
+            "description": "Uses the CPU instead of the GPU. This can be slower, but may fix display issues in virtual machines or over Remote Desktop. Applies to new terminals.",
+            "searchTerms": "",
             "kind": "toggle",
             "default": false,
+            "choices": [],
+            "unit": null,
+            "minimum": 0,
+            "maximum": null,
+            "step": 1,
+            "placeholder": null,
+            "nullLabel": null,
+            "numbersAsNumbers": false,
+            "example": null,
+            "defaultText": null,
+            "profileOverridable": false
+        },
+        {
+            "key": "debug.logging",
+            "section": "advanced",
+            "group": "Troubleshooting",
+            "label": "Debug log",
+            "description": "For a bug report, turn this on, reproduce the problem, then choose \"Copy log\".",
+            "searchTerms": "",
+            "kind": "toggle",
+            "default": false,
+            "choices": [],
+            "unit": null,
+            "minimum": 0,
+            "maximum": null,
+            "step": 1,
+            "placeholder": null,
+            "nullLabel": null,
+            "numbersAsNumbers": false,
+            "example": null,
+            "defaultText": null,
+            "profileOverridable": false
+        },
+        {
+            "key": "updates.check",
+            "section": "about",
+            "group": "Updates",
+            "label": "Check for updates automatically",
+            "description": "Zinc checks daily and downloads updates in the background. Updates install when you quit or restart Zinc.",
+            "searchTerms": "",
+            "kind": "toggle",
+            "default": true,
             "choices": [],
             "unit": null,
             "minimum": 0,
@@ -2845,6 +2962,7 @@
             "group": "Find shells on this PC",
             "label": "WSL distributions",
             "description": "",
+            "searchTerms": "",
             "kind": "toggle",
             "default": true,
             "choices": [],
@@ -2865,6 +2983,7 @@
             "group": "Find shells on this PC",
             "label": "PowerShell 7 and Windows PowerShell",
             "description": "",
+            "searchTerms": "",
             "kind": "toggle",
             "default": true,
             "choices": [],
@@ -2885,6 +3004,7 @@
             "group": "Find shells on this PC",
             "label": "Command Prompt",
             "description": "",
+            "searchTerms": "",
             "kind": "toggle",
             "default": true,
             "choices": [],
@@ -2905,6 +3025,7 @@
             "group": "Find shells on this PC",
             "label": "Git Bash",
             "description": "",
+            "searchTerms": "",
             "kind": "toggle",
             "default": true,
             "choices": [],
@@ -2925,6 +3046,7 @@
             "group": "Find shells on this PC",
             "label": "MSYS2",
             "description": "",
+            "searchTerms": "",
             "kind": "toggle",
             "default": true,
             "choices": [],
@@ -2944,7 +3066,8 @@
             "section": "profiles",
             "group": "Find shells on this PC",
             "label": "Visual Studio developer shells",
-            "description": "Adds Developer PowerShell and Developer Command Prompt for each Visual Studio install, Build Tools included.",
+            "description": "Adds Developer PowerShell and Developer Command Prompt for each installation, including Build Tools.",
+            "searchTerms": "",
             "kind": "toggle",
             "default": false,
             "choices": [],
@@ -2965,6 +3088,7 @@
             "group": "Find shells on this PC",
             "label": "SSH hosts",
             "description": "Reads hosts from `~/.ssh/config`.",
+            "searchTerms": "",
             "kind": "toggle",
             "default": true,
             "choices": [],
@@ -2983,11 +3107,11 @@
     "fileOnly": [
         {
             "key": "colors.palette",
-            "text": "Palette colors by number (palette.1 = \"#AC4242\") are set in config.toml."
+            "text": "Set palette colors by number, as in palette.1 = \"#AC4242\"."
         },
         {
             "key": "shaders.folders",
-            "text": "Zinc offers the shaders in these folders to choose from. Add and remove folders on the shaders page, in the library's … menu."
+            "text": "Add folders to the shader library. You can also manage them from the Folders and files menu."
         }
     ],
     "profileFields": [
@@ -2996,7 +3120,8 @@
             "section": "profiles",
             "group": "General",
             "label": "Name",
-            "description": "Menus and tabs show this name.",
+            "description": "Shown in menus and tabs.",
+            "searchTerms": "",
             "kind": "text",
             "default": null,
             "choices": [],
@@ -3008,7 +3133,7 @@
             "nullLabel": null,
             "numbersAsNumbers": false,
             "example": null,
-            "defaultText": "The found shell's own name, or else the profile's id",
+            "defaultText": "The detected shell name or the profile ID",
             "profileOverridable": false
         },
         {
@@ -3016,7 +3141,8 @@
             "section": "profiles",
             "group": "General",
             "label": "Command",
-            "description": "The profile's tabs run this shell or other program.",
+            "description": "The shell or program to run when a tab opens.",
+            "searchTerms": "",
             "kind": "text",
             "default": null,
             "choices": [],
@@ -3028,7 +3154,7 @@
             "nullLabel": null,
             "numbersAsNumbers": false,
             "example": null,
-            "defaultText": "The found shell's own command, or else PowerShell 7, else Windows PowerShell, else Command Prompt",
+            "defaultText": "The detected command or the first available shell (PowerShell 7, Windows PowerShell, then Command Prompt)",
             "profileOverridable": false
         },
         {
@@ -3036,7 +3162,8 @@
             "section": "profiles",
             "group": "General",
             "label": "Starting folder",
-            "description": "The profile's tabs start in this folder. Write `~` for your home folder, or a path, which can use `%VARIABLES%`. In a WSL profile, `~` is your home folder in Linux, and a path that starts with `/` is a folder in the distro.",
+            "description": "Use `~` for your home folder or a path like `%USERPROFILE%\\Projects`. In WSL, `~` and paths starting with `/` refer to folders in the Linux distribution.",
+            "searchTerms": "",
             "kind": "text",
             "default": null,
             "choices": [],
@@ -3056,7 +3183,8 @@
             "section": "profiles",
             "group": "General",
             "label": "Icon",
-            "description": "The profile's tabs show this image file. Without one, they show the program's own icon.",
+            "description": "Enter the path to an image or leave this blank to use the program's icon.",
+            "searchTerms": "",
             "kind": "text",
             "default": null,
             "choices": [],
@@ -3075,8 +3203,9 @@
             "key": "hidden",
             "section": "profiles",
             "group": "General",
-            "label": "Hidden",
-            "description": "Keeps the profile out of the menus. Its tabs still reopen.",
+            "label": "Hide from menus",
+            "description": "Saved tabs using this profile still reopen.",
+            "searchTerms": "",
             "kind": "toggle",
             "default": false,
             "choices": [],
@@ -3103,7 +3232,7 @@
         {
             "key": "default-profile",
             "label": "Default profile",
-            "description": "New tabs open with the profile that has this id.",
+            "description": "The profile Zinc uses for new windows and workspaces.",
             "takes": "A profile id",
             "defaultText": "The first profile in the menu. That's your own first profile, or else the first shell Zinc finds, which is your default WSL distribution when you have one"
         },
